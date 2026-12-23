@@ -1,13 +1,13 @@
 # CellGemma inference-stack validation: `norman/both_genes_unseen` (N=10, slot 2 `cell` prior, M=16)
 
-**Report generated (UTC):** 2026-12-23T12:59:52Z  
+**Report generated (UTC):** 2026-12-23T13:25:54Z  
 **Branch:** `stack-validation` (not merged into `main`)  
 **Worktree:** `/home/bioarmbox/stuff/cellgemma-decoders-stack`  
 **Shared work data:** `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/`
 
 ## 1. Status summary
 
-**Full M=16 generation is still in progress at report time.** Completed draws: 8/160 (5.0%), completed conditions: 0/10, EOS/stop rate so far: 0.875, mean tokens so far: 2321.1. Runner PID: `1256114`, log: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/logs/full_m16.log`. A background post-processing watcher scores, verifies parity, and commits/pushes the final report when all 160 cached draws are present (see §10). The stack/prompt/sampler/precision/baseline checks below are complete.
+**Full M=16 generation is still in progress at report time.** Completed draws: 17/160 (10.6%), completed conditions: 1/10, EOS/stop rate so far: 0.882, mean tokens so far: 2303.4. Runner PID: `1256114`, log: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/logs/full_m16.log`. A background post-processing watcher scores, verifies parity, and commits/pushes the final report when all 160 cached draws are present (see §10). The stack/prompt/sampler/precision/baseline checks below are complete.
 
 **Pre-registered primary metric:** Population-control Pearson Δ (`Pop Δ`, Paper §M.3): `corr(mean_m(pred_expr_m) - mean_ctrl, mean_true_treated - mean_ctrl)` over all 18,149 decoder genes. All secondary diagnostics are reported alongside it.
 
@@ -102,7 +102,18 @@ Same condition 0 / draw 0 prompt (`norman|K562|CBL+PTPN12`, 5189 tokens, HF full
 
 ## 6. Full M=16 results
 
-_Pending: 8/160 draws completed at report time._ Partial generation status and per-condition progress are in `reports/generation_status.json`. When all 160 draws finish, the background watcher will run the official and custom decoders on the frozen cache, write `reports/norman_both_genes_unseen_scores.json`, `..._metrics_table.csv`, `..._m_curve.csv`, `..._per_condition.csv`, and re-render this section automatically.
+_Pending: 17/160 draws completed at report time._ Partial generation status and per-condition progress are in `reports/generation_status.json`. When all 160 draws finish, the background watcher will run the official and custom decoders on the frozen cache, write `reports/norman_both_genes_unseen_scores.json`, `..._metrics_table.csv`, `..._m_curve.csv`, `..._per_condition.csv`, and re-render this section automatically.
+
+**Preliminary complete-condition snapshot (condition 0 `norman|K562|CBL+PTPN12`, M=16/16 draws; NOT the full N=10 result):**
+
+| Decoder / mode | Pop Δ | Pair Δ | WS % | Dup % | EOS % | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| official / official | 0.410 | 0.511 | 0.383 | 0.050 | 0.875 | 2343.0 |
+| official / dedup | 0.419 | 0.516 | 0.389 | 0.050 | 0.875 | 2343.0 |
+| custom / official | 0.427 | 0.499 | 0.047 | 0.050 | 0.875 | 2343.0 |
+| custom / dedup | 0.445 | 0.515 | 0.051 | 0.050 | 0.875 | 2343.0 |
+
+Full scoring and reproduction-scorer/M-curve parity were also validated end-to-end on this single complete condition (`work/stack/evidence/partial_condition0_parity.json`: decoder/scorer/M-curve max abs diffs = 0.0).
 
 ## 7. Official vs custom decoder comparison
 
@@ -148,7 +159,7 @@ uvx ruff check src tests scripts/bf16_smoke.py scripts/verify_baselines.py scrip
 
 ### Raw artifact paths (not committed)
 
-- Full frozen cache: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/generations/norman_both_genes_unseen/main.jsonl` (SHA256 `4348b0bce530b25ba20b9133486f5a649f42d69a179555400e19f1a8b3a4efa3`, 8 records, 558820 bytes).
+- Full frozen cache: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/generations/norman_both_genes_unseen/main.jsonl` (SHA256 `bb8597369951eba13a87b2676a8a0e99dc811d337ee971af5312b3b95a337a18`, 17 records, 1186882 bytes).
 - Prompt manifest: `.../generations/norman_both_genes_unseen/prompt_manifest.jsonl`; preflight: `.../main.jsonl.preflight.json`.
 - Smoke caches: `.../smoke_cond0_m1_256.jsonl`, `.../smoke_cond0_m1_8192.jsonl`.
 - Scoring outputs: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/outputs/norman_both_genes_unseen/`.
@@ -157,7 +168,7 @@ uvx ruff check src tests scripts/bf16_smoke.py scripts/verify_baselines.py scrip
 
 ### Job status
 
-- Runner PID: `1256114`; log: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/logs/full_m16.log`; completed 8/160 draws (5.0%), conditions complete: 0/10.
+- Runner PID: `1256114`; log: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/logs/full_m16.log`; completed 17/160 draws (10.6%), conditions complete: 1/10.
 - Resume command:
 ```bash
 cd /home/bioarmbox/stuff/cellgemma-decoders-stack && PYTHONPATH=src /home/bioarmbox/stuff/cellgemma-decoders-work/stack/.venv/bin/python -m cellgemma_stack.runner --bundle-dir /home/bioarmbox/stuff/cellgemma-decoders-work/prepared/norman/both_genes_unseen --out-jsonl /home/bioarmbox/stuff/cellgemma-decoders-work/stack/generations/norman_both_genes_unseen/main.jsonl --max-tokens 8192 --temperature 0.7 --top-k 64 --top-p 0.95 --min-p 0.0 --base-seed 1000

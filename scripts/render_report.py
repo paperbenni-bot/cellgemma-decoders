@@ -566,6 +566,32 @@ def render(reports_dir: Path) -> str:
             "write `reports/norman_both_genes_unseen_scores.json`, `..._metrics_table.csv`, `..._m_curve.csv`, "
             "`..._per_condition.csv`, and re-render this section automatically."
         )
+        partial = _load(reports_dir / "partial_condition0_m16_summary.json")
+        if partial:
+            lines.append("")
+            lines.append(
+                "**Preliminary complete-condition snapshot (condition 0 `norman|K562|CBL+PTPN12`, M=16/16 draws; NOT the full N=10 result):**"
+            )
+            lines.append("")
+            lines.append(
+                "| Decoder / mode | Pop Δ | Pair Δ | WS % | Dup % | EOS % | Mean tokens |"
+            )
+            lines.append("|---|---:|---:|---:|---:|---:|---:|")
+            for decoder_label in ("official", "custom"):
+                for mode in ("official", "dedup"):
+                    m = (partial.get(decoder_label) or {}).get(mode)
+                    if not m:
+                        continue
+                    lines.append(
+                        f"| {decoder_label} / {mode} | {_f(m.get('cg_pop'))} | {_f(m.get('cg_paired'))} | "
+                        f"{_f(m.get('wrong_sign_frac'))} | {_f(m.get('duplicate_frac'))} | "
+                        f"{_f(m.get('eos_rate'))} | {_f(m.get('mean_tokens'), 1)} |"
+                    )
+            lines.append("")
+            lines.append(
+                "Full scoring and reproduction-scorer/M-curve parity were also validated end-to-end on this single complete "
+                "condition (`work/stack/evidence/partial_condition0_parity.json`: decoder/scorer/M-curve max abs diffs = 0.0)."
+            )
     lines.append("")
 
     lines.append("## 7. Official vs custom decoder comparison")
