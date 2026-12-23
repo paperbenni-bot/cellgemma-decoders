@@ -1,0 +1,572 @@
+{
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a1/per_pb_cap150_ot_zeroup_seed0": {
+    "variant": "asym_a1_per_pb_cap150_ot_zeroup",
+    "seed": 0,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2032,
+        "sha256": "24bd4f7562b0fcd7a1f9f79c11938acdf0fc253af90d2ae9093bdbc76d6767bb"
+      },
+      "run_summary.json": {
+        "bytes": 333,
+        "sha256": "d6f9cb1704157024a78631e3b3c21fde416b746551844bc3dd9a2ef8f94d6b5c"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "321ab3ae34141c9f0d1f5039d198bc6da8f7073c029436ca2e3e87df551f40e8"
+      },
+      "loss_curve.csv": {
+        "bytes": 6488,
+        "sha256": "fdfa644910d4ebc9926440358d8fca05fec9db873796ba7d57e383a973c8b7f6"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a1/per_pb_cap150_ot_zeroup_seed1": {
+    "variant": "asym_a1_per_pb_cap150_ot_zeroup",
+    "seed": 1,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2036,
+        "sha256": "2d9965dd22e9b8912935fdccf2571270376049d7e948ed7e2cd1035375b457ef"
+      },
+      "run_summary.json": {
+        "bytes": 336,
+        "sha256": "2f3b8f7f6d68418c1495fe0bfaf5fab1f3c25ab83ddef338373171466830c4f8"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "74514dc0c5dba9f74f31dcab101962048f49a3318ef2366d05b1c0eac45933d6"
+      },
+      "loss_curve.csv": {
+        "bytes": 6480,
+        "sha256": "aabf706befb7d5b5c8e5688d4ba9a5e96ecdf9ebdc743b6a7e80abe70845af34"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a1/per_pb_cap150_ot_zeroup_seed2": {
+    "variant": "asym_a1_per_pb_cap150_ot_zeroup",
+    "seed": 2,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2036,
+        "sha256": "3caf409557c9df282d678f9cdab4b5315bc59226638d9f8dd1b831badeb18900"
+      },
+      "run_summary.json": {
+        "bytes": 336,
+        "sha256": "4b3dbaffac07f101e5357d09e5da1661aa2871f73b5a1c1ebbe04d73b460e10a"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "74aa74b48b50eb9c4f6cb8e77120095b3e25ee9e8079b73e3554dc3321d1607e"
+      },
+      "loss_curve.csv": {
+        "bytes": 6495,
+        "sha256": "e85d73061ab528b4b7e1fc72de78a2a271ce01991b18c68313ad33aa79633906"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a1/per_pb_cap150_ot_zeroup_seed3": {
+    "variant": "asym_a1_per_pb_cap150_ot_zeroup",
+    "seed": 3,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2034,
+        "sha256": "cd5f0f017a6eafb13f9e1bdc44bee8e74a003888c80b86e13b139ea4a140949c"
+      },
+      "run_summary.json": {
+        "bytes": 334,
+        "sha256": "12e36f26d3eaee249ea7137a9d76b6f0ea1e8c78e99b3d8c8357af99fddede54"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "b3391c59b6922cca3319cd85d522c00b3efaea0e5ace53eba5e1a31dcfc5c7be"
+      },
+      "loss_curve.csv": {
+        "bytes": 6488,
+        "sha256": "f0613a30b41630b0f1d00f21b0d6acefbe5fe18ed542065623b01ef9f03dbead"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a1/per_pb_cap150_ot_zeroup_seed4": {
+    "variant": "asym_a1_per_pb_cap150_ot_zeroup",
+    "seed": 4,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2036,
+        "sha256": "f86250c4b113d7ede5b83fc114f28ad105445bf439e88f0bb75d77c763ab13fb"
+      },
+      "run_summary.json": {
+        "bytes": 336,
+        "sha256": "eaf2f0d29fef8176c90b3e7475873379b1ab76411add75d0212b6725b99d9fb6"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "d432ed4dd59427498561028a100e061458142e885550b49a6bbc281b4eb6e239"
+      },
+      "loss_curve.csv": {
+        "bytes": 6497,
+        "sha256": "62984346c702229bc07c3e1efc961b0acf7f3efd5a30c7e52e823672df2faf76"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a50/per_pb_cap150_ot_zeroup_seed0": {
+    "variant": "asym_a50_per_pb_cap150_ot_zeroup",
+    "seed": 0,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2038,
+        "sha256": "5dd75b3e41af1c369fc0a269c0609bf14b040f174f2e0bb3601c6e1db66ad583"
+      },
+      "run_summary.json": {
+        "bytes": 338,
+        "sha256": "0ad90619acf1e36bbf813bde8f16430c5cf8080c92593ede849b4e123a998d08"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "8243a0e3d7ec26a94e5748d533bc4310d00730c692a63e9eb64bfb2f25a495e2"
+      },
+      "loss_curve.csv": {
+        "bytes": 6414,
+        "sha256": "0797d21a48ad388c43ec660bb7972ffeaee3c5ea17f6992c8498775245b2a368"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a50/per_pb_cap150_ot_zeroup_seed1": {
+    "variant": "asym_a50_per_pb_cap150_ot_zeroup",
+    "seed": 1,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2038,
+        "sha256": "e7089bac61409eb496657f90ac585ae8caf868d7b88d2c50b894db3b5af71c5b"
+      },
+      "run_summary.json": {
+        "bytes": 338,
+        "sha256": "6dda4ac72299b22ba022e989bab3dba316cd0202901cef9ff04dbd7613633f2e"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "21813e40fed61c86901a47553e3f2869fe8f0a936e8173492dd195e7f6d270dd"
+      },
+      "loss_curve.csv": {
+        "bytes": 6427,
+        "sha256": "e511930a80dfb4805c613bca601eed26b84369ae07d3257c4f9824c1fe5f3c60"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a50/per_pb_cap150_ot_zeroup_seed2": {
+    "variant": "asym_a50_per_pb_cap150_ot_zeroup",
+    "seed": 2,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2036,
+        "sha256": "3bb8bb88975c87528ba4077005d575f8c12608ae2a7140ab024fc06cce634905"
+      },
+      "run_summary.json": {
+        "bytes": 337,
+        "sha256": "5af0dbe837219d5234f7857e42b4459a1281509d4bbb3d1c4ff22f2f3c578f13"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "cf28a71885139ca17e09b0e7fe51699ff4248c42482fb28b4e995afdb9a0ea20"
+      },
+      "loss_curve.csv": {
+        "bytes": 6437,
+        "sha256": "b7b42832605b63024f4269ad959136ab8d622a02ab650e8065497533d9575d2c"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a50/per_pb_cap150_ot_zeroup_seed3": {
+    "variant": "asym_a50_per_pb_cap150_ot_zeroup",
+    "seed": 3,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2035,
+        "sha256": "31b075f83b825729ea3368712ee7f923b50b8e42ade303c56f40a7ef1e437a3d"
+      },
+      "run_summary.json": {
+        "bytes": 336,
+        "sha256": "ad7cd3b139f1c711084fd925cecb1088c588df249b78b80bd906321a8947e044"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "8cd4931c39da79c8382662bb370fab4a08e16987e059d8b7a87d4a0906cd8052"
+      },
+      "loss_curve.csv": {
+        "bytes": 6411,
+        "sha256": "4e23e0b394c694a39ef96258b0fefac1dd02f1283f4bb6bc990c20ae7784f851"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a50/per_pb_cap150_ot_zeroup_seed4": {
+    "variant": "asym_a50_per_pb_cap150_ot_zeroup",
+    "seed": 4,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2035,
+        "sha256": "8204cc04cd19bcf4c5b641501c641595891a0cd78457103f43a6a8df0d123076"
+      },
+      "run_summary.json": {
+        "bytes": 336,
+        "sha256": "b2d8bbc9fe9300b730b0f48cee3e5f624eef2305d1a40e95c185d49e1dfc3f09"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "98df3cc988dd0cf5fad4f6b03ce036a92be4c5273739e840b0dcf55c79958e6b"
+      },
+      "loss_curve.csv": {
+        "bytes": 6414,
+        "sha256": "f91b49454fe3007112a9b41f9c1600a95918b92a8da8f26c0a1b965f50fdd323"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/condmean_a50/condition_mean_seed0": {
+    "variant": "condmean_a50_condition_mean",
+    "seed": 0,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1993,
+        "sha256": "6d44ec09fae1220ab989929ab3abf409912bd7bd9f9d2228ab9653bba4a8da05"
+      },
+      "run_summary.json": {
+        "bytes": 326,
+        "sha256": "136377cbcf9fb2e53918bc10a3c036107e177ec048fd5b0f41d73af6e48e20cd"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "99e29db28766bc7a392a031935957c5df90914e5531b9f3d19bc5f20b2f316cd"
+      },
+      "loss_curve.csv": {
+        "bytes": 85,
+        "sha256": "0ed227309e812fb2ad671074f61721e5fc49f6eb99e8785353a3f279f2b616c5"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/condmean_a50/condition_mean_seed1": {
+    "variant": "condmean_a50_condition_mean",
+    "seed": 1,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1991,
+        "sha256": "fb8d6d5cd33fc3b9c46c4814163df078ab134affdb7274886ffe75d32bed85d2"
+      },
+      "run_summary.json": {
+        "bytes": 324,
+        "sha256": "ea64aa9161add3679f5c25fcc5d4f54e4e88160d3bf1b7b108214544036f2020"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "e9b8de6e4f78fb1bc1d7558904a2e02c8d290f3985d3b3e5b3ad7644b7fee145"
+      },
+      "loss_curve.csv": {
+        "bytes": 85,
+        "sha256": "e4ba55cb7bcc31a8ffc9ed17496913a120604d6498f25edddaa26f7875e4db40"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/condmean_a50/condition_mean_seed2": {
+    "variant": "condmean_a50_condition_mean",
+    "seed": 2,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1991,
+        "sha256": "7dc2e1903cd974326de566e52d5f9a2ae9b4d36fd51279e626adfde1766b0713"
+      },
+      "run_summary.json": {
+        "bytes": 325,
+        "sha256": "c2f89f4fa77a0150dbea1cb4a054a4fc09fd2531e326a487c9bacc99233d0d41"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "7e50dcbf3ec5d5bc409555253e7e83eee60e4bcd356244d68c8f41ba8d94022c"
+      },
+      "loss_curve.csv": {
+        "bytes": 85,
+        "sha256": "09aeeab485d9da6f29e554ce6078fa7590a25d96e7fe38b049bdecfafde25dac"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/condmean_a50/condition_mean_seed3": {
+    "variant": "condmean_a50_condition_mean",
+    "seed": 3,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1993,
+        "sha256": "db0000e16885c638f04d1be1631098340460a293b60f467ec516805e48920c3f"
+      },
+      "run_summary.json": {
+        "bytes": 326,
+        "sha256": "ba25211a3235075103e822d687003c95e254e0c41e1389b3155bfd2bc479a9f3"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "54fd0ac1ed9a5adae228d3a7baf6499dd51f414ee24ac956fdf845e34d260712"
+      },
+      "loss_curve.csv": {
+        "bytes": 85,
+        "sha256": "f883c78bde2d77c7e87190c2e8900c8f0b4e22199acb0a536869599f9d75b997"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/condmean_a50/condition_mean_seed4": {
+    "variant": "condmean_a50_condition_mean",
+    "seed": 4,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1995,
+        "sha256": "b93e7657859e0941d6e181973538099fbf672562bd8aae9c315883f426453169"
+      },
+      "run_summary.json": {
+        "bytes": 327,
+        "sha256": "67fb71041931c38a32779b0b6ac89163c3bec765a474e4fce45e4ce42e9aa90f"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "f8d30ec1e79b0a28f16f3b50e44fdde4820fdc0f14298cbf8b5efe09c51ff388"
+      },
+      "loss_curve.csv": {
+        "bytes": 87,
+        "sha256": "31131f8baf2769eba61da0298c79339cae448f3a7d97cbb4a7682c047da5e7c7"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/condmean_a50_150ep/condition_mean_seed0": {
+    "variant": "condmean_a50_condition_mean_150ep_diag",
+    "seed": 0,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 5853,
+        "sha256": "8e9eed3c0fd267b23488a93c799c493418f9c119fadbc23582692b8cc62a3da0"
+      },
+      "run_summary.json": {
+        "bytes": 340,
+        "sha256": "e26efdbfb8682fc5652128923b533c9ad68f3e3e8b5bb639f28efa3066e1d3e1"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "0af58947a3ced0cc94d8be960b87fea3ac5f985a787a430ec52cbc5e4536e1d9"
+      },
+      "loss_curve.csv": {
+        "bytes": 294,
+        "sha256": "041c3d041888e9f4dbeb4e4e338b93399df58d0792b2ee1f5d3d74d993692326"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/zerodrop_a50/per_pb_cap150_ot_zerodrop_seed0": {
+    "variant": "zerodrop_a50_per_pb_cap150_ot_zerodrop",
+    "seed": 0,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2042,
+        "sha256": "a4e00c827821254991bac9374f117027f3288c1db6707c3546564594825b82f9"
+      },
+      "run_summary.json": {
+        "bytes": 343,
+        "sha256": "82fd0f445a6a29570fabb83a2e3e2efba04f2b31dc804a8c0dc9f0a01353497f"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "59a63fe63eb35b8e88b2a4638ddcb7e5256441d28033ac57c1429c5ead45e84c"
+      },
+      "loss_curve.csv": {
+        "bytes": 6063,
+        "sha256": "6367c3407d44aa0f62a57ee801c1f461f0636e9d5e152cf48f1a3ab11c6c4bd7"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/zerodrop_a50/per_pb_cap150_ot_zerodrop_seed1": {
+    "variant": "zerodrop_a50_per_pb_cap150_ot_zerodrop",
+    "seed": 1,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2043,
+        "sha256": "4f6bf5665c6b3b76007546e716a935ef420d4dfa192b40673c2b02d2d1bc2669"
+      },
+      "run_summary.json": {
+        "bytes": 342,
+        "sha256": "08e3365ad2c97efa773ee74c130ad8b60388549a0c641ff23434db8c6563ffe4"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "cc26eb76e42ba03c5caadabcc08f81e661f03216c54defece93affc2dbc69531"
+      },
+      "loss_curve.csv": {
+        "bytes": 6066,
+        "sha256": "9103ceaa3d3667b4c9b5caead1977e75aeed5d80ceee7d1a58f8324871c98153"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  },
+  "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/zerodrop_a50/per_pb_cap150_ot_zerodrop_seed2": {
+    "variant": "zerodrop_a50_per_pb_cap150_ot_zerodrop",
+    "seed": 2,
+    "files": {
+      "mean_delta_global.json": {
+        "bytes": 521568,
+        "sha256": "451d3417aafb51b72379d9da3d0882ffa8529eb7f5e867b42868465c4ec75fb8"
+      },
+      "decoder_metadata.json": {
+        "bytes": 2045,
+        "sha256": "977b5539848eb34f76265c04239a19536a6f9c89e43514442e1265cfc699aa6b"
+      },
+      "run_summary.json": {
+        "bytes": 344,
+        "sha256": "68df84271ab204171fff830459f89837f78df6f20170be877385e71ad1e7da80"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "d3cebb8bb17ae84d0aba57faaa156ed7f20b74ce4dda9620bb5cd743bc1433c0"
+      },
+      "loss_curve.csv": {
+        "bytes": 6058,
+        "sha256": "1251a243da4a06396ea9332cc2d7fdfe8cc75fccb62575c10c08ea92111cbbb0"
+      },
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      }
+    }
+  }
+}

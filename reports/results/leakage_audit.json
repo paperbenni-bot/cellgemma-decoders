@@ -1,0 +1,61 @@
+{
+  "generated_at_utc": "2026-12-23T13:06:26Z",
+  "train_eval_condition_overlap": [],
+  "train_eval_condition_disjoint": true,
+  "n_train_conditions": 101,
+  "n_eval_conditions": 135,
+  "n_train_conditions_expected": 101,
+  "n_eval_conditions_expected": 135,
+  "eval_split_counts": {
+    "both_genes_seen": 36,
+    "one_gene_seen": 89,
+    "both_genes_unseen": 10
+  },
+  "train_genes": 71,
+  "unseen_genes_in_train_conditions": [],
+  "unseen_gene_leak_absent": true,
+  "control_half_overlap": [],
+  "control_half_disjoint": true,
+  "control_half_a_size": 1975,
+  "control_half_b_size": 1976,
+  "pairing_control_indices_all_within_half_a_pool": true,
+  "pairing_control_pool_source": "ctrl_pbs_all[half_a_idx] (train-only half A; size 1975)",
+  "n_unique_pairing_control_pool_indices": 1975,
+  "pairing_lengths_all_150": true,
+  "train_pb_rows_used_for_priors": 17078,
+  "eval_pb_rows": 16044,
+  "control_pb_rows": 3951,
+  "de_train_condition_count": 101,
+  "de_eval_condition_count": 135,
+  "de_train_de_eval_overlap": [],
+  "prior_recompute_max_abs_diff_cell": 7.750383470961526e-06,
+  "prior_recompute_additive_max_abs_diff": 1.8352531246712545e-05,
+  "priors_use_control_half_a_only": true,
+  "eval_conditions_in_priors": 0,
+  "training_dataset_only_uses_train_files": "training_data.py:_load_core loads train_conditions/de_train/priors/control_split; pairings use half_a_idx only",
+  "training_dataset_metadata": {
+    "mode": "per_pb",
+    "n_rows": 40236900,
+    "slot_row_fractions": {
+      "0": 0.23259247108996967,
+      "1": 0.23259247108996967,
+      "2": 0.23259247108996967,
+      "6": 0.06963011564012138,
+      "7": 0.23259247108996967
+    },
+    "slot_sequences": {
+      "0": 15150,
+      "1": 15150,
+      "2": 15150,
+      "6": 4500,
+      "7": 15150
+    },
+    "zero_policy": "up",
+    "sample_cap": 150,
+    "slot6_eligible_train_combos": 30,
+    "slot6_train_combos_total": 30,
+    "all_train_combos_eligible_for_slot6": true
+  },
+  "official_decoder_bn_uses_no_eval": "Official decoder weights/BN are fixed released assets; custom decoder BN updated only on training slabs built from train conditions + control half A.",
+  "note": "Eval ground-truth profiles/sequences are exported separately under prepared/norman_decoder/eval_pbs.f32 + de_eval.npz and are only read by evaluation code."
+}

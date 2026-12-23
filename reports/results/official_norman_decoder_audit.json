@@ -1,0 +1,132 @@
+{
+  "generated_at_utc": "2026-12-23T13:07:51Z",
+  "config": {
+    "input_dim": 12,
+    "hidden_dims": [
+      32,
+      32,
+      32
+    ]
+  },
+  "state_dict_keys": [
+    "bn0.bias",
+    "bn0.num_batches_tracked",
+    "bn0.running_mean",
+    "bn0.running_var",
+    "bn0.weight",
+    "mlp.0.bias",
+    "mlp.0.num_batches_tracked",
+    "mlp.0.running_mean",
+    "mlp.0.running_var",
+    "mlp.0.weight",
+    "mlp.1.bias",
+    "mlp.1.weight",
+    "mlp.3.bias",
+    "mlp.3.weight",
+    "mlp.5.bias",
+    "mlp.5.weight",
+    "mlp.7.bias",
+    "mlp.7.weight"
+  ],
+  "duplicate_bn_aliases_present": true,
+  "state_dict_numel": 2699,
+  "trainable_params_unique": 2619,
+  "trainable_params_note": "BN weight/bias (26) + MLP linear weights/biases (2593) = 2619; state_dict_numel 2699 adds the duplicated shared BN alias copy (mlp.0.* = bn0.*) plus 2x num_batches_tracked.",
+  "bn_num_batches_tracked": 9459,
+  "implied_gene_rows_at_batch_4096": 38744064,
+  "active_task_slots": [
+    0,
+    1,
+    2,
+    6,
+    7
+  ],
+  "task_slot_bn_running_mean": {
+    "0": 0.23605003952980042,
+    "1": 0.2325001358985901,
+    "2": 0.23003575205802917,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.06806706637144089,
+    "7": 0.23334679007530212
+  },
+  "task_slot_bn_running_var": {
+    "0": 0.18033307790756226,
+    "1": 0.17846351861953735,
+    "2": 0.1770826280117035,
+    "3": 5.605193857299268e-45,
+    "4": 5.605193857299268e-45,
+    "5": 5.605193857299268e-45,
+    "6": 0.06343685835599899,
+    "7": 0.17890942096710205
+  },
+  "bn_running_mean_13": [
+    0.5378934741020203,
+    231.71914672851562,
+    454.0660400390625,
+    428.6891784667969,
+    0.23605003952980042,
+    0.2325001358985901,
+    0.23003575205802917,
+    0.0,
+    0.0,
+    0.0,
+    0.06806706637144089,
+    0.23334679007530212,
+    0.8936079740524292
+  ],
+  "bn_running_var_13": [
+    0.24859514832496643,
+    40327.9609375,
+    53622.4375,
+    80582.8203125,
+    0.18033307790756226,
+    0.17846351861953735,
+    0.1770826280117035,
+    5.605193857299268e-45,
+    5.605193857299268e-45,
+    5.605193857299268e-45,
+    0.06343685835599899,
+    0.17890942096710205,
+    1.0105116367340088
+  ],
+  "bn_weight": [
+    1.21503746509552,
+    1.329799771308899,
+    1.037790298461914,
+    1.0934553146362305,
+    0.6470901370048523,
+    0.7754113078117371,
+    0.8906568288803101,
+    1.0,
+    1.0,
+    1.0,
+    0.5854730606079102,
+    0.6920841932296753,
+    0.6052572131156921
+  ],
+  "bn_bias": [
+    -0.14211347699165344,
+    0.14528080821037292,
+    0.15255074203014374,
+    0.056016743183135986,
+    0.09280358999967575,
+    0.24625904858112335,
+    0.026609236374497414,
+    -0.02504926547408104,
+    0.12896062433719635,
+    -0.22433823347091675,
+    0.1499364823102951,
+    0.018247321248054504,
+    -0.05870784446597099
+  ],
+  "max_abs_global_delta": 0.38015472888946533,
+  "n_genes": 18149,
+  "notes": [
+    "config.json input_dim=12 but forward concatenates x_base => BatchNorm1d/Linear input = 13.",
+    "bn0 and mlp.0 are duplicate aliases of the same shared module in the official safetensors file.",
+    "Active slots from BN variance: 0,1,2,6,7; slots 3,4,5 dead (running_var underflowed subnormal).",
+    "Slot running means: ~0.2326 each for 0/1/2/7 and 0.0696 for slot 6, consistent with balanced per-condition-slot sampling."
+  ]
+}

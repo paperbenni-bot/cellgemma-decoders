@@ -1,0 +1,74 @@
+{
+  "generated_at_utc": "2026-12-23T13:07:48Z",
+  "repo_git_commit": "d430e6b1d5ba058567dd2e0c8d3619bb194188ba",
+  "reproduction_git_commit": "78083b1141a4c755b004719743bd5495bda8b6f6",
+  "split_manifest_path": "/home/bioarmbox/stuff/cellgemma-reproduction/splits/cellgemma_splits.json",
+  "split_manifest_sha256": "e6a45297e6322fc3649ea655ded5b42349213e2f43cc7da3d1257ac87a5b0244",
+  "model_dir": "/home/bioarmbox/models/cellgemma/weights",
+  "official_norman_decoder_files": {
+    "config.json": {
+      "bytes": 68,
+      "sha256": "d424d3f4e6637258a8dc82788c0d508d5cda845ce1c8eb2e77f368205a9714ce"
+    },
+    "model.safetensors": {
+      "bytes": 12100,
+      "sha256": "62db24f80bdbce448273bd8d7bde81b95b4b26db0e37c8e40189379bb253146c"
+    },
+    "mean_delta_global.json": {
+      "bytes": 574197,
+      "sha256": "7b7ac298f9e4e506406a24a46ba4bb38b0e8fde2fa55b2cc8a352a8e8ff8a09b"
+    }
+  },
+  "model_revision_note": "google/cellgemma-e4b local snapshot; protocol doc records revision 6212145e0131d3744171739ea5232afc6aaa7c76",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-6.8.12-1029-tegra-aarch64-with-glibc2.39",
+  "machine": "aarch64",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "pyarrow": "27.0.0",
+    "scikit-learn": "1.10.0",
+    "anndata": "0.13.5",
+    "h5py": "3.16.0",
+    "torch": "2.16.0",
+    "safetensors": "0.8.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.8",
+    "matplotlib": "3.11.2"
+  },
+  "raw_norman_files": {
+    "GSE133344_filtered_barcodes.tsv.gz": {
+      "bytes": 429928,
+      "sha256": "49529cff274aada5757e0b5ce320133437282398a22af14afc314e16eecade66"
+    },
+    "GSE133344_filtered_cell_identities.csv.gz": {
+      "bytes": 1956905,
+      "sha256": "daf30337e7f6f07096d57e0d81db784bef00c87bd1fc927f018792c2f7af81e4"
+    },
+    "GSE133344_filtered_genes.tsv.gz": {
+      "bytes": 264791,
+      "sha256": "0dcba3cf4f3095b3fc1fa31b402c562bca7eea8d7d9ffd753e7b446dc37b9e3d"
+    },
+    "GSE133344_filtered_matrix.mtx.gz": {
+      "bytes": 1130430845,
+      "sha256": "7af10888c29be7e5be0466af100dfd6c5f1bc87f6d7cbfcb48270248d3639120"
+    }
+  },
+  "prepared_norman_metadata_file": "/home/bioarmbox/stuff/cellgemma-decoders-work/decoder_outputs/prepared_norman_metadata.json",
+  "prepared_norman_metadata_sha256": "a74f65fc95394871bd198ee025342df4df6c098bacb783159d988b544dc6495c",
+  "extraction_metadata_sha256": "1dae42ba90d1204c3e72998a7d4a868471dafd04937fb3542e388ed6dd0109c6",
+  "de_train_sha256": "7e44fd661796850335237d2d4b7215be7b6ef3253b5e00ac90b350296d936d63",
+  "de_eval_sha256": "97a7b0c62c99d6e1ad549df934819733f452e1bff182773da82f1d2a0f9ca273",
+  "wandb_alignment_sha256": "085aa9217faab6fa44d50a86b7f4f33d70ad1545c01a38b180a698eabc3a18f6",
+  "wall_times_seconds": {
+    "download_norman": 272.72,
+    "prepare_all_norman_total": 145.16,
+    "prepare_all_builder_reported": 138.7,
+    "verify_inversion": 7.57,
+    "extract_norman_groundtruth": 89.71767520904541,
+    "compute_de_parallel_8": 180.05,
+    "pairing_ot_cap150_cache": 140.7,
+    "build_per_pb_cap150_dataset": 21.055800437927246
+  }
+}

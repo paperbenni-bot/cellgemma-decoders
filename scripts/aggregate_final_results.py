@@ -313,17 +313,17 @@ def main() -> int:
         sub = summary_df[summary_df["variant"] == variant]
         if sub.empty:
             continue
-        cm_metrics[variant] = {
-            split: {
-                metric: {
-                    k: float(row[k])
-                    for k in ("mean", "sem", "ci95_low", "ci95_high")
-                }
-                for metric in ("r_full", "r2_full", "r_seq", "r2_seq", "r_res", "r_delta_full", "sign_acc", "overpred_ratio")
-                if not (row := sub[(sub["split"] == split) & (sub["metric"] == metric)]).empty
-            }
-            for split in ("both_genes_seen", "one_gene_seen", "both_genes_unseen")
-        }
+        per_split = {}
+        for split in ("both_genes_seen", "one_gene_seen", "both_genes_unseen"):
+            per_metric = {}
+            for metric in ("r_full", "r2_full", "r_seq", "r2_seq", "r_res", "r_delta_full", "sign_acc", "overpred_ratio"):
+                row_df = sub[(sub["split"] == split) & (sub["metric"] == metric)]
+                if row_df.empty:
+                    continue
+                row = row_df.iloc[0]
+                per_metric[metric] = {k: float(row[k]) for k in ("mean", "sem", "ci95_low", "ci95_high")}
+            per_split[split] = per_metric
+        cm_metrics[variant] = per_split
     cm_vs_pb = {"variants": cm_metrics}
     for other in ("cm1", "cm150", "drop"):
         if other in set(primary["variant"]):

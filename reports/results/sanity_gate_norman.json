@@ -1,0 +1,100 @@
+{
+  "generated_at_utc": "2026-12-23T12:57:04.970528+00:00",
+  "fig_a4_target": {
+    "R2": 0.93,
+    "r": 0.96
+  },
+  "by_split": {
+    "both_genes_seen": {
+      "n": 36,
+      "r_full_mean": 0.9948997899349897,
+      "r2_full_mean": 0.98971129219598,
+      "r_seq_mean": 0.987755000691434,
+      "r2_seq_mean": 0.974661322304491,
+      "r_top100_mean": 0.9663383603879677,
+      "r2_top100_mean": 0.925639672187892,
+      "r_res_mean": 0.6660784163669886,
+      "sign_acc_mean": 0.5132572047612494,
+      "wrong_sign_frac_mean": 0.48674279523875064
+    },
+    "both_genes_unseen": {
+      "n": 10,
+      "r_full_mean": 0.9955493567078421,
+      "r2_full_mean": 0.9907699460304291,
+      "r_seq_mean": 0.991024782795256,
+      "r2_seq_mean": 0.9798726013152853,
+      "r_top100_mean": 0.9656637541988756,
+      "r2_top100_mean": 0.9235674278611088,
+      "r_res_mean": 0.7663255759005454,
+      "sign_acc_mean": 0.516142468480213,
+      "wrong_sign_frac_mean": 0.483857531519787
+    },
+    "one_gene_seen": {
+      "n": 89,
+      "r_full_mean": 0.9958495269484295,
+      "r2_full_mean": 0.9915583622414151,
+      "r_seq_mean": 0.9890211572215888,
+      "r2_seq_mean": 0.9752177496359684,
+      "r_top100_mean": 0.9632379003075668,
+      "r2_top100_mean": 0.9095689399546362,
+      "r_res_mean": 0.7142689096465761,
+      "sign_acc_mean": 0.5279375653671993,
+      "wrong_sign_frac_mean": 0.4720624346328008
+    }
+  },
+  "overall_appropriate_routing": {
+    "n": 135,
+    "r_full_mean": 0.9955740289122096,
+    "r2_full_mean": 0.9910074090284853,
+    "r_seq_mean": 0.9888319321893747,
+    "r2_seq_mean": 0.9754141728423387,
+    "r_top100_mean": 0.9642443825431782,
+    "r2_top100_mean": 0.9148913935802802,
+    "r_res_mean": 0.7052741607908319,
+    "sign_acc_mean": 0.5231490916584284,
+    "wrong_sign_frac_mean": 0.47685090834157157
+  },
+  "convention_sensitivity_one_gene_seen_slot2": {
+    "base": {
+      "residual_r_mean": 0.7142689096465761,
+      "sign_acc_mean": 0.5279375653671993,
+      "residual_rmse_mean": 0.1500669795224506
+    },
+    "isup_pm1": {
+      "residual_r_mean": 0.8412581172430081,
+      "sign_acc_mean": 0.6418929059228997,
+      "residual_rmse_mean": 0.12073310853892498
+    },
+    "rank_1based": {
+      "residual_r_mean": 0.6921334553442687,
+      "sign_acc_mean": 0.5209053685310754,
+      "residual_rmse_mean": 0.15074394304263458
+    },
+    "rank_half": {
+      "residual_r_mean": 0.8568122925876248,
+      "sign_acc_mean": 0.8073752014887695,
+      "residual_rmse_mean": 0.15479738282018832
+    },
+    "slot0": {
+      "residual_r_mean": 0.7542031024134176,
+      "sign_acc_mean": 0.5380470211926732,
+      "residual_rmse_mean": 0.1553581573822525
+    },
+    "slot7": {
+      "residual_r_mean": 0.7193586899250164,
+      "sign_acc_mean": 0.5266330108596216,
+      "residual_rmse_mean": 0.15534770714767862
+    },
+    "no_bounded_exponential": {
+      "residual_r_mean": 0.6050610297370618,
+      "sign_acc_mean": 0.21726425350794767,
+      "residual_rmse_mean": 0.14839629213629144
+    }
+  },
+  "notes": {
+    "full_vocab": "r/R2 of predicted expression vs ground-truth treated expression over all 18,149 decoder genes.",
+    "sequence_only": "r/R2 restricted to the oracle residual sequence genes.",
+    "top100": "r/R2 restricted to the condition's top-100 genes by |true delta|; closest to published Fig. A.4 (0.93/0.96).",
+    "official_wrong_sign": "Official decoder sign accuracy ~51-53% on oracle sequences (wrong-sign 47-49%), matching known release rank>50% inversion; halfrank convention raises sign accuracy."
+  }
+}

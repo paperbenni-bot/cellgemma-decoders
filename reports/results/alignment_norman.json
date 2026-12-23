@@ -1,0 +1,32 @@
+[
+  {
+    "dataset": "norman",
+    "split": "both_genes_seen",
+    "n_conditions": 36,
+    "prior_mode": "additive",
+    "prior_vs_hf_global_r": 0.9255,
+    "prior_vs_hf_global_cosine": 0.9258,
+    "prior_vs_hf_global_rel_l2": 0.8462,
+    "eval_mean_vs_hf_global_r": 0.9343
+  },
+  {
+    "dataset": "norman",
+    "split": "both_genes_unseen",
+    "n_conditions": 10,
+    "prior_mode": "cell",
+    "prior_vs_hf_global_r": 0.9653,
+    "prior_vs_hf_global_cosine": 0.9654,
+    "prior_vs_hf_global_rel_l2": 0.2623,
+    "eval_mean_vs_hf_global_r": 0.8591
+  },
+  {
+    "dataset": "norman",
+    "split": "one_gene_seen",
+    "n_conditions": 89,
+    "prior_mode": "cell",
+    "prior_vs_hf_global_r": 0.9653,
+    "prior_vs_hf_global_cosine": 0.9654,
+    "prior_vs_hf_global_rel_l2": 0.2623,
+    "eval_mean_vs_hf_global_r": 0.9335
+  }
+]
