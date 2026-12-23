@@ -72,8 +72,23 @@ def pick_custom_decoder(explicit: Path | None) -> Path:
                         cand = DEFAULT_CUSTOM_ROOT / cand
                     if (cand / "model.safetensors").exists():
                         return cand
-    if (DEFAULT_CUSTOM_FALLBACK / "model.safetensors").exists():
-        return DEFAULT_CUSTOM_FALLBACK
+    candidates = (
+        ()
+        if not DEFAULT_CUSTOM_ROOT.exists()
+        else tuple(p.parent for p in DEFAULT_CUSTOM_ROOT.rglob("model.safetensors"))
+    )
+    if candidates:
+        # Prefer the protocol-matching asymmetric alpha=50 per-PB decoder; seed 0 first.
+        preferred = sorted(
+            candidates,
+            key=lambda p: (
+                0 if "asym_a50" in str(p) else 1,
+                0 if "seed0" in str(p) else 1,
+                0 if "per_pb" in str(p) else 1,
+                str(p),
+            ),
+        )
+        return preferred[0]
     return DEFAULT_CUSTOM_FALLBACK
 
 
