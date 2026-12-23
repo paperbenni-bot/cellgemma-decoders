@@ -1,0 +1,114 @@
+{
+  "smoke_cond0_m1_256.jsonl": {
+    "path": "/home/bioarmbox/stuff/cellgemma-decoders-work/stack/generations/norman_both_genes_unseen/smoke_cond0_m1_256.jsonl",
+    "sha256": "da60bc7dbd0ee7ddda71a9d37c1c113ee298a9186e1af0fb1526468281e15103",
+    "records": [
+      {
+        "condition_id": "norman|K562|CBL+PTPN12",
+        "draw_index": 0,
+        "seed": 1000,
+        "n_tokens": 256,
+        "token_ids_count": 256,
+        "finish_reason": "length",
+        "stop_type": "limit",
+        "stopping_word": null,
+        "stopped_by_eos": false,
+        "prompt_token_count": 5189,
+        "llama_tokens_evaluated": 5189,
+        "prompt_sha256": "df2da834ca72bdf9dcecb403594d821c220fb3cdc2ae67ac063bf8f520e0da9e",
+        "prompt_sent_sha256": "ae480006dc2ae66c581fcc6ddba3e957076b5fb38dfd696d6b484fa8dbd392b1",
+        "hf_full_prompt_sha256": "d850a15fb3a3fb4e971c5a97f4091f1f0fb3205cc2e336f85009006c13ac1d62",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 17129.438,
+          "predicted_n": 256,
+          "predicted_per_second": 14.886653023876208,
+          "predicted_per_token_ms": 67.17426666666665,
+          "prompt_ms": 3300.013,
+          "prompt_n": 5189,
+          "prompt_per_second": 1572.4180480501136,
+          "prompt_per_token_ms": 0.6359631913663519
+        },
+        "elapsed_sec": 21.1642,
+        "decoder": {
+          "official": {
+            "n_up": 64,
+            "n_dn": 64,
+            "n_raw_up": 64,
+            "n_raw_dn": 64,
+            "duplicate_frac": 0.0,
+            "wrong_sign_frac": 0.5234375,
+            "pred_expr_min": 0.0,
+            "pred_expr_max": 5.212721347808838
+          },
+          "dedup": {
+            "n_up": 64,
+            "n_dn": 64,
+            "n_raw_up": 64,
+            "n_raw_dn": 64,
+            "duplicate_frac": 0.0,
+            "wrong_sign_frac": 0.5234375,
+            "pred_expr_min": 0.0,
+            "pred_expr_max": 5.212721347808838
+          }
+        }
+      }
+    ]
+  },
+  "smoke_cond0_m1_8192.jsonl": {
+    "path": "/home/bioarmbox/stuff/cellgemma-decoders-work/stack/generations/norman_both_genes_unseen/smoke_cond0_m1_8192.jsonl",
+    "sha256": "71a2fdbfa8f8b5d9953d07eacdb64a06cc8ccfc2332aa53fe3b95602562d7d3d",
+    "records": [
+      {
+        "condition_id": "norman|K562|CBL+PTPN12",
+        "draw_index": 0,
+        "seed": 1000,
+        "n_tokens": 3061,
+        "token_ids_count": 3061,
+        "finish_reason": "eos",
+        "stop_type": "eos",
+        "stopping_word": null,
+        "stopped_by_eos": true,
+        "prompt_token_count": 5189,
+        "llama_tokens_evaluated": 5189,
+        "prompt_sha256": "df2da834ca72bdf9dcecb403594d821c220fb3cdc2ae67ac063bf8f520e0da9e",
+        "prompt_sent_sha256": "ae480006dc2ae66c581fcc6ddba3e957076b5fb38dfd696d6b484fa8dbd392b1",
+        "hf_full_prompt_sha256": "d850a15fb3a3fb4e971c5a97f4091f1f0fb3205cc2e336f85009006c13ac1d62",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 223211.033,
+          "predicted_n": 3061,
+          "predicted_per_second": 13.708999769738085,
+          "predicted_per_token_ms": 72.94478202614378,
+          "prompt_ms": 3303.083,
+          "prompt_n": 5189,
+          "prompt_per_second": 1570.9565881329654,
+          "prompt_per_token_ms": 0.6365548275197533
+        },
+        "elapsed_sec": 227.2296,
+        "decoder": {
+          "official": {
+            "n_up": 339,
+            "n_dn": 1181,
+            "n_raw_up": 339,
+            "n_raw_dn": 1181,
+            "duplicate_frac": 0.1006578947368421,
+            "wrong_sign_frac": 0.12302631578947368,
+            "pred_expr_min": 0.0,
+            "pred_expr_max": 5.393124580383301
+          },
+          "dedup": {
+            "n_up": 335,
+            "n_dn": 1032,
+            "n_raw_up": 339,
+            "n_raw_dn": 1181,
+            "duplicate_frac": 0.1006578947368421,
+            "wrong_sign_frac": 0.1258229700073153,
+            "pred_expr_min": 0.0,
+            "pred_expr_max": 5.420467853546143
+          }
+        }
+      }
+    ]
+  }
+}

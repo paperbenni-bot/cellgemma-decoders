@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-12-23T12:34:39+00:00",
+  "bundle_manifest": {
+    "bundle_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/prepared/norman/both_genes_unseen",
+    "combined_sha256": "c43c38ca11fd09704c29649135b0add2e5669fe9041f84bc7198aaf827ea39d5",
+    "dataset": "norman",
+    "files": {
+      "arrays.npz": {
+        "sha256": "ae0459d0852166ee81a6bc08652df6dcc7ea14402ee000068236a190616a68a2",
+        "size_bytes": 10627770
+      },
+      "conditions.parquet": {
+        "sha256": "8ea51bc33bbc7bc7e118211e2cd6b2480e4a808d56873f53cac31482280212dd",
+        "size_bytes": 24881
+      },
+      "genes.json": {
+        "sha256": "b31482c850c6cd8e9bd38b1ac83361aa924d6e682b69b45481e5f5a911bae670",
+        "size_bytes": 171670
+      },
+      "metadata.json": {
+        "sha256": "f3b2bac9e4a8b6568b226fdc5770956a49d0600b02599086e0dd7f25127362f8",
+        "size_bytes": 696
+      }
+    },
+    "m_samples": 16,
+    "n_conditions": 10,
+    "n_genes": 18149,
+    "split": "both_genes_unseen"
+  },
+  "selected_prompt_count": 160,
+  "prompt_token_count_min": 4419,
+  "prompt_token_count_max": 5444,
+  "server": {
+    "default_params": {
+      "dry_multiplier": 0.0,
+      "min_p": 0.0,
+      "mirostat": 0,
+      "repeat_penalty": 1.0,
+      "samplers": [
+        "temperature",
+        "top_k",
+        "top_p"
+      ],
+      "temperature": 0.699999988079071,
+      "top_k": 64,
+      "top_n_sigma": -1.0,
+      "top_p": 0.949999988079071,
+      "typical_p": 1.0,
+      "xtc_probability": 0.0
+    },
+    "llama_binary": "/home/bioarmbox/.local/bin/llama",
+    "llama_url": "http://127.0.0.1:8120",
+    "llama_version": "version: 1.1.1-dev (build 13004, commit a105b1924)\nbuilt with Clang 19.1.7 for Linux aarch64",
+    "model_alias": "cellgemma-e4b-fixed",
+    "model_dir": "/home/bioarmbox/models/cellgemma/weights",
+    "model_ftype": "Q8_0",
+    "model_path": "/home/bioarmbox/models/cellgemma/gguf/cellgemma-e4b-Q8_0.gguf",
+    "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+    "n_ctx": 16384,
+    "sampling": {
+      "base_seed": 1000,
+      "max_new_tokens": 8192,
+      "min_p": 0.0,
+      "samplers": [
+        "temperature",
+        "top_k",
+        "top_p"
+      ],
+      "stop": [
+        "<eos>",
+        "<turn|>"
+      ],
+      "temperature": 0.7,
+      "top_k": 64,
+      "top_p": 0.95
+    }
+  },
+  "reproduction_parity": {
+    "prior_specs": {
+      "all_equal": true,
+      "compared_modes": 6,
+      "mismatches": []
+    },
+    "formatting": {
+      "all_equal": true,
+      "checked": [
+        "genetic_activation",
+        "genetic_knockdown",
+        "small_molecule",
+        "cytokine",
+        "clinical"
+      ],
+      "mismatches": []
+    },
+    "wrapper": {
+      "expected_suffix": true,
+      "hf_wrapper_equal": true,
+      "llama_wrapper_no_bos": true
+    },
+    "prompts": {
+      "all_equal": true,
+      "compared": 160,
+      "mismatches": [],
+      "n_mismatches": 0
+    }
+  },
+  "hf_vs_llama_tokenization": {
+    "all_equal": true,
+    "compared": 160,
+    "mismatches": [],
+    "n_mismatches": 0,
+    "sample_token_counts": [
+      5189,
+      5189,
+      5189,
+      5189,
+      5189
+    ]
+  }
+}

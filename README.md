@@ -10,3 +10,12 @@ Custom CellGemma `ExpressionDecoder` training, official-decoder comparison, and 
   python3 scripts/audit_protocol_assets.py
   ```
   Checks all 13 released decoder configs/weights, infers active task one-hot slots from BatchNorm statistics, and runs structural checks on the frozen 32-setting split manifest.
+- **Inference-stack validation (`norman/both_genes_unseen`, N=10, slot 2 `cell` prior, M=16):** [`reports/stack_validation_norman.md`](reports/stack_validation_norman.md)
+  - Reports dedicated fixed llama.cpp server command/version and sampler verification (`T=0.7, top_k=64, top_p=0.95, min_p=0, samplers=temperature;top_k;top_p`), Bifrost `x-bf-passthrough-extra-params` test, exact prompt/tokenizer contract vs `cellgemma-reproduction`, Q8-vs-BF16 probe, baseline/scorer parity, resumable frozen generation cache, and official/custom M=16 scores with M-curve.
+  - Code lives in `src/cellgemma_stack/` with tests in `tests/`; environment: `requirements/stack-validation.txt` (uv venv). Example commands:
+    ```bash
+    export PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1
+    .venv/bin/python -m cellgemma_stack.runner --bundle-dir <prepared/norman/both_genes_unseen> --out-jsonl <cache.jsonl>
+    .venv/bin/python -m cellgemma_stack.scoring --bundle-dir <prepared/norman/both_genes_unseen> --generations <cache.jsonl> --output-dir <scores> [--decoder-dir <custom>]
+    ```
+  - Raw generations and work evidence stay outside git under `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/`; committed machine-readable summaries and CSVs are under `reports/`.

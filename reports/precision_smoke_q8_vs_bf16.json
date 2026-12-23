@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-23T12:22:56Z",
+  "bundle_condition": {
+    "condition_id": "norman|K562|CBL+PTPN12",
+    "condition_index": 0,
+    "draw_index": 0,
+    "prompt_token_count": 5189,
+    "prompt_sha256": "df2da834ca72bdf9dcecb403594d821c220fb3cdc2ae67ac063bf8f520e0da9e",
+    "hf_full_prompt_sha256": "d850a15fb3a3fb4e971c5a97f4091f1f0fb3205cc2e336f85009006c13ac1d62"
+  },
+  "max_new_tokens": 128,
+  "q8_0_llama_cpp": {
+    "backend": "llama.cpp",
+    "model_ftype": "Q8_0",
+    "greedy_tokens": 128,
+    "greedy_elapsed_sec": 11.836,
+    "greedy_text_head": "+HBG2 -MTHFD2 +HBZ -DCTPP1 +HBG1 -MALSU1 +HBE1 -PKM +ALAS2 -DDX39A +BLVRB -FABP5 +HBA2 -ENO1 +HBA1 -PRMT1 +MYL4 -PGAM1 +GYPB -SNRPD3 +SMIM1 -ALYREF +GYPA -NDUFAF2 +UCP2 -PRDX1 +CD7 -RPL22L1 +BBLN -EXOSC8 +POLR3GL -CACYBP +REEP6 -HSP90AB1 +COL18A1 -EBNA1BP2 +SLC25A37 -PSMA3 +SLC2A1 -HNRNPDL +TXNIP -T",
+    "greedy_generation_settings": {
+      "temperature": 0.699999988079071,
+      "top_k": 1,
+      "top_p": 1.0,
+      "min_p": 0.0,
+      "samplers": [
+        "temperature",
+        "top_k",
+        "top_p"
+      ],
+      "seed": 0
+    }
+  },
+  "bf16_transformers": {
+    "backend": "transformers",
+    "precision": "bfloat16",
+    "device": "cuda:0",
+    "param_dtype": "torch.bfloat16",
+    "load_sec": 23.366,
+    "gpu_mem_allocated_gb": 15.461,
+    "torch_version": "2.16.0+cu132",
+    "transformers_version": "5.27.1",
+    "greedy_tokens": 128,
+    "greedy_elapsed_sec": 39.675,
+    "greedy_text_head": "+HBG2 -MTHFD2 +HBZ -DDX39A +HBG1 -SNRPD3 +HBE1 -UBE2S +HBA1 -TEX30 +HBA2 -ZNF593 +BLVRB -CTSL +MYL4 -MALSU1 +ALAS2 -BID +APOE -CTSH +GYPB -YBX3 +GYPA -HNRNPDL +CD7 -PRSS57 +HEMGN -RPL22L1 +SLC7A8 -ANP32E +SELENOP -RSL1D1 +BST2 -TCP1 +GSTP1 -UBE2N +RPS27L -CDK4 +LBH -FABP5 +SMIM1 -SRSF2 +TPP1 -SLIRP ",
+    "stochastic_m64": {
+      "tokens": 64,
+      "elapsed_sec": 20.362,
+      "tokens_per_sec": 3.143,
+      "text_head": "+HBG2 -S100A11 +HBZ -BID +H1-2 -SNRPD3 +HBG1 -PRSS57 +HEMGN -TEX30 +BLVRB -CTSH +ALAS2 -PSMG4 +HBE1 -YBX3 +HBA1 -PGAM1 +MYL4 -PMF1 +SNAPC5 -CHCHD10 +CHI3L2 -TXNDC17 +KLF1 -TUFM +HBA2 -SLIRP +APOE -HNRNPDL +C17ORF99 -PKM"
+    }
+  },
+  "greedy_comparison": {
+    "exact_equal_raw": false,
+    "common_prefix_len": 7,
+    "first_divergence_index": 7,
+    "position_match_fraction": 0.5546875,
+    "sequence_matcher_ratio": 0.34375,
+    "comparison_excluding_stop": {
+      "len_a": 128,
+      "len_b": 128,
+      "exact_equal": false,
+      "common_prefix_len": 7,
+      "first_divergence_index": 7,
+      "position_match_fraction": 0.5546875,
+      "sequence_matcher_ratio": 0.34375
+    }
+  }
+}
