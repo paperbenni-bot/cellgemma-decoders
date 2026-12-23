@@ -1,0 +1,267 @@
+{
+  "diagnostic": "per_pseudobulk_reconstruction_official_decoder",
+  "split": "both_genes_unseen",
+  "slot": 2,
+  "n_conditions": 10,
+  "n_pbs": 669,
+  "definition": "Exploratory, not the primary condition-level oracle definition. For each held-out condition, the official decoder condition-level reconstruction pred = x_base + delta_hat (x_base = condition-mean ctrl + train-only prior; delta_hat from the condition-level oracle sequence, zero off-sequence) is compared against each held-out ground-truth micro-pseudobulk profile in eval_pbs.f32. full_vocab: all 18,149 genes; sequence_genes: condition DE-sequence genes. r_mean/r2_mean average per-PB Pearson r / COD R2 over conditions (per_condition mean) and over all PBs (per_pb_summary). baseline_only uses prediction = x_base (no decoder).",
+  "r2_definition": "COD 1 - SSE/SST per profile; not squared Pearson.",
+  "note": "Earlier uncommitted scratch numbers r~0.935/R2~0.874 were not reproducible from a committed artifact; this committed diagnostic supersedes them and gives the values below.",
+  "per_condition_averaged": {
+    "pred_full": {
+      "r_mean": 0.9311383779692874,
+      "r2_mean": 0.8665766000857789,
+      "n_conditions": 10
+    },
+    "pred_seq": {
+      "r_mean": 0.9573006477167022,
+      "r2_mean": 0.913044217155137,
+      "n_conditions": 10
+    },
+    "base_full": {
+      "r_mean": 0.930397584671432,
+      "r2_mean": 0.8651599607838282,
+      "n_conditions": 10
+    },
+    "base_seq": {
+      "r_mean": 0.9531924321209815,
+      "r2_mean": 0.904313511566812,
+      "n_conditions": 10
+    }
+  },
+  "per_pb_averaged": {
+    "pred_full": {
+      "r_mean": 0.9302412954096899,
+      "r2_mean": 0.8649643832694583,
+      "n_pbs": 669
+    },
+    "pred_seq": {
+      "r_mean": 0.9520644437498654,
+      "r2_mean": 0.9035652828651662,
+      "n_pbs": 669
+    },
+    "base_full": {
+      "r_mean": 0.9294180772356144,
+      "r2_mean": 0.8633654230947869,
+      "n_pbs": 669
+    },
+    "base_seq": {
+      "r_mean": 0.9483320883517802,
+      "r2_mean": 0.8958417665393938,
+      "n_pbs": 669
+    }
+  },
+  "per_condition": [
+    {
+      "condition_id": "norman|K562|CBL+PTPN12",
+      "pert_id": "CBL+PTPN12",
+      "n_pbs": 111,
+      "pred_full": {
+        "r_mean": 0.9318968428874431,
+        "r2_mean": 0.8680175752758837
+      },
+      "pred_seq": {
+        "r_mean": 0.940695618652422,
+        "r2_mean": 0.881400175915371
+      },
+      "base_full": {
+        "r_mean": 0.9310607009980665,
+        "r2_mean": 0.8664473931407493
+      },
+      "base_seq": {
+        "r_mean": 0.9356507845283488,
+        "r2_mean": 0.8727748349882106
+      }
+    },
+    {
+      "condition_id": "norman|K562|CDKN1A+CDKN1B",
+      "pert_id": "CDKN1A+CDKN1B",
+      "n_pbs": 44,
+      "pred_full": {
+        "r_mean": 0.9415268148511003,
+        "r2_mean": 0.8850298146023636
+      },
+      "pred_seq": {
+        "r_mean": 0.972631794892597,
+        "r2_mean": 0.9417963462658728
+      },
+      "base_full": {
+        "r_mean": 0.9411157694702975,
+        "r2_mean": 0.8841085029818685
+      },
+      "base_seq": {
+        "r_mean": 0.9716497952998607,
+        "r2_mean": 0.9385905824380975
+      }
+    },
+    {
+      "condition_id": "norman|K562|CDKN1A+CDKN1C",
+      "pert_id": "CDKN1A+CDKN1C",
+      "n_pbs": 42,
+      "pred_full": {
+        "r_mean": 0.9419407322047274,
+        "r2_mean": 0.8863250927828132
+      },
+      "pred_seq": {
+        "r_mean": 0.9687235546603016,
+        "r2_mean": 0.934225121476948
+      },
+      "base_full": {
+        "r_mean": 0.9413117261539752,
+        "r2_mean": 0.8850618960922381
+      },
+      "base_seq": {
+        "r_mean": 0.9660410460708012,
+        "r2_mean": 0.9282264028022392
+      }
+    },
+    {
+      "condition_id": "norman|K562|CDKN1B+CDKN1C",
+      "pert_id": "CDKN1B+CDKN1C",
+      "n_pbs": 35,
+      "pred_full": {
+        "r_mean": 0.9437122729513677,
+        "r2_mean": 0.8892950913211759
+      },
+      "pred_seq": {
+        "r_mean": 0.9792455967234216,
+        "r2_mean": 0.9556700334038462
+      },
+      "base_full": {
+        "r_mean": 0.9430588324565402,
+        "r2_mean": 0.8882035384865207
+      },
+      "base_seq": {
+        "r_mean": 0.9762200746113793,
+        "r2_mean": 0.9505179808935884
+      }
+    },
+    {
+      "condition_id": "norman|K562|CEBPB+LYL1",
+      "pert_id": "CEBPB+LYL1",
+      "n_pbs": 64,
+      "pred_full": {
+        "r_mean": 0.9335211403273826,
+        "r2_mean": 0.871024554658332
+      },
+      "pred_seq": {
+        "r_mean": 0.9580857758629334,
+        "r2_mean": 0.9143664482344901
+      },
+      "base_full": {
+        "r_mean": 0.932796720268336,
+        "r2_mean": 0.8696769823748525
+      },
+      "base_seq": {
+        "r_mean": 0.9517923681258186,
+        "r2_mean": 0.9014407987069655
+      }
+    },
+    {
+      "condition_id": "norman|K562|CEBPB+PTPN12",
+      "pert_id": "CEBPB+PTPN12",
+      "n_pbs": 110,
+      "pred_full": {
+        "r_mean": 0.9321186034591459,
+        "r2_mean": 0.8686123842160606
+      },
+      "pred_seq": {
+        "r_mean": 0.9522482488086574,
+        "r2_mean": 0.904664370024932
+      },
+      "base_full": {
+        "r_mean": 0.9325218019544611,
+        "r2_mean": 0.8693795889478405
+      },
+      "base_seq": {
+        "r_mean": 0.9545547274557142,
+        "r2_mean": 0.9095791701479619
+      }
+    },
+    {
+      "condition_id": "norman|K562|FOXA3+FOXL2",
+      "pert_id": "FOXA3+FOXL2",
+      "n_pbs": 43,
+      "pred_full": {
+        "r_mean": 0.9127603076794983,
+        "r2_mean": 0.8333788250729233
+      },
+      "pred_seq": {
+        "r_mean": 0.9311000210701968,
+        "r2_mean": 0.8627955921700944
+      },
+      "base_full": {
+        "r_mean": 0.9114754146244205,
+        "r2_mean": 0.8311510919533627
+      },
+      "base_seq": {
+        "r_mean": 0.922002315013933,
+        "r2_mean": 0.8453215611237976
+      }
+    },
+    {
+      "condition_id": "norman|K562|FOXL2+FOXL2NB",
+      "pert_id": "FOXL2+FOXL2NB",
+      "n_pbs": 19,
+      "pred_full": {
+        "r_mean": 0.9239616256419217,
+        "r2_mean": 0.8534744215334878
+      },
+      "pred_seq": {
+        "r_mean": 0.9763500135311249,
+        "r2_mean": 0.9457593839337658
+      },
+      "base_full": {
+        "r_mean": 0.9237633751850794,
+        "r2_mean": 0.8531066131032902
+      },
+      "base_seq": {
+        "r_mean": 0.9694648039355475,
+        "r2_mean": 0.9279365890886124
+      }
+    },
+    {
+      "condition_id": "norman|K562|PTPN12+SNAI1",
+      "pert_id": "PTPN12+SNAI1",
+      "n_pbs": 94,
+      "pred_full": {
+        "r_mean": 0.9349437397309837,
+        "r2_mean": 0.873876266337597
+      },
+      "pred_seq": {
+        "r_mean": 0.9649768778976714,
+        "r2_mean": 0.9293989121513441
+      },
+      "base_full": {
+        "r_mean": 0.9349904615665673,
+        "r2_mean": 0.8739955801987851
+      },
+      "base_seq": {
+        "r_mean": 0.9650330288805482,
+        "r2_mean": 0.9302292935251175
+      }
+    },
+    {
+      "condition_id": "norman|K562|RHOXF2+SET",
+      "pert_id": "RHOXF2+SET",
+      "n_pbs": 107,
+      "pred_full": {
+        "r_mean": 0.9150016999593056,
+        "r2_mean": 0.8367319750571518
+      },
+      "pred_seq": {
+        "r_mean": 0.9289489750676967,
+        "r2_mean": 0.8603657879747041
+      },
+      "base_full": {
+        "r_mean": 0.9118810440365761,
+        "r2_mean": 0.8304684205587747
+      },
+      "base_seq": {
+        "r_mean": 0.9195153772878641,
+        "r2_mean": 0.8385179019535284
+      }
+    }
+  ],
+  "source": "prepared/norman_decoder/eval_pbs.f32 + prepared/norman/both_genes_unseen bundle condition means + official released norman decoder (/home/bioarmbox/models/cellgemma/weights/decoders/norman)"
+}
