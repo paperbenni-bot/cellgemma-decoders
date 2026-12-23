@@ -1,0 +1,42 @@
+{
+  "dataset": "sciplex3",
+  "deg_stat": "wilcoxon",
+  "deg_threshold": 3.7,
+  "n_train": 1286,
+  "n_eval": 956,
+  "n_genes": 18947,
+  "wall_seconds": 284.1055142879486,
+  "train_selected_deg_counts": {
+    "min": 3,
+    "median": 38.0,
+    "mean": 202.94167962674962,
+    "max": 4666
+  },
+  "eval_selected_deg_counts": {
+    "min": 4,
+    "median": 49.0,
+    "mean": 170.592050209205,
+    "max": 4329
+  },
+  "eval_selected_deg_counts_by_split": {
+    "unseen_drug": {
+      "min": 4,
+      "median": 49.0,
+      "mean": 166.30641025641026,
+      "max": 4189
+    },
+    "unseen_moa": {
+      "min": 14,
+      "median": 28.5,
+      "mean": 49.0,
+      "max": 243
+    },
+    "unseen_pert_cell": {
+      "min": 4,
+      "median": 51.5,
+      "mean": 199.8719512195122,
+      "max": 4329
+    }
+  },
+  "control_pools": "train=half A per cell line; eval=half B per cell line"
+}

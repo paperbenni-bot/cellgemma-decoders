@@ -97,6 +97,64 @@ def log_sinkhorn_pair(
     return rows.astype(np.int64), cols.astype(np.int64)
 
 
+
+def log_sinkhorn_pair_gram(
+    Y: np.ndarray,
+    X: np.ndarray,
+    *,
+    n_pcs: int = 50,
+    eps_frac: float = 0.05,
+    max_iter: int = 200,
+    tol: float = 1e-9,
+    random_state: int = 0,
+) -> tuple[np.ndarray, np.ndarray]:
+    """OT pairing identical to ``log_sinkhorn_pair`` but with a Gram-matrix PCA.
+
+    For ``m << d`` (e.g. 54 pseudobulks x 18,947 genes), the PCA embedding
+    ``U*S`` is obtained from the eigendecomposition of the centered ``m x m``
+    Gram matrix ``Z Z^T``. Pairwise Euclidean distances (and hence the OT cost
+    matrix and assignment) equal sklearn PCA up to eigenvector signs, without
+    the fragile/large full SVD. ``random_state`` is accepted for API parity.
+    """
+    del random_state
+    y = np.asarray(Y, dtype=np.float64)
+    x = np.asarray(X, dtype=np.float64)
+    m = len(y)
+    if len(x) != m:
+        raise ValueError(f"Y and X must have equal cardinality for OT pairing, got {len(y)} vs {len(x)}")
+    if m == 0:
+        return np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.int64)
+    if m == 1:
+        return np.array([0], dtype=np.int64), np.array([0], dtype=np.int64)
+    z = np.vstack([y, x])
+    z = z - z.mean(axis=0, keepdims=True, dtype=np.float64)
+    gram = z @ z.T
+    eigvals, eigvecs = np.linalg.eigh(gram)
+    order = np.argsort(eigvals)[::-1]
+    d = max(1, min(int(n_pcs), z.shape[0] - 1, z.shape[1]))
+    lam = np.maximum(eigvals[order[:d]], 0.0)
+    emb = eigvecs[:, order[:d]] * np.sqrt(lam)[None, :]
+    ey, ex = emb[:m], emb[m:]
+    cost = ((ey[:, None, :] - ex[None, :, :]) ** 2).sum(axis=-1)
+    c_mean = float(cost.mean())
+    if c_mean <= 1e-12:
+        return np.arange(m, dtype=np.int64), np.arange(m, dtype=np.int64)
+    eps = float(eps_frac) * c_mean
+    log_k = -(cost - cost.min()) / eps
+    log_marg = -np.log(m)
+    u = np.full(m, log_marg, dtype=np.float64)
+    v = np.full(m, log_marg, dtype=np.float64)
+    for _ in range(max_iter):
+        u_new = log_marg - logsumexp(log_k + v[None, :], axis=1)
+        v_new = log_marg - logsumexp(log_k + u_new[:, None], axis=0)
+        if max(np.max(np.abs(u_new - u)), np.max(np.abs(v_new - v))) < tol:
+            u, v = u_new, v_new
+            break
+        u, v = u_new, v_new
+    log_p = log_k + u[:, None] + v[None, :]
+    rows, cols = linear_sum_assignment(-np.exp(log_p))
+    return rows.astype(np.int64), cols.astype(np.int64)
+
 def pair_condition_pbs(
     condition_pbs: np.ndarray,
     control_pool: np.ndarray,

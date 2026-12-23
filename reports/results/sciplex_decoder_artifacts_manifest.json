@@ -1,0 +1,524 @@
+{
+  "asym_a1_per_pb_s0": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/asym_a1/per_pb_ot_cap26_27_up_seed0",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "62fd55b96ade8816d1e92518a9e88f5611d4510351d522889613c8d37459f937"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1970,
+        "sha256": "141c3bcd5ce6ef08133e09225e8ad4910f1fd957e00b5da11db3a63da52101e9"
+      },
+      "loss_curve.csv": {
+        "bytes": 2282,
+        "sha256": "c0a829c61048b976d5b221bca2642348bd20c42cbc72e1180f28ae78dd1ea110"
+      },
+      "run_summary.json": {
+        "bytes": 318,
+        "sha256": "1a26df97a2e122f269f09a07dee31d6c59d1527c21bac118e3b13d530dcbb25f"
+      }
+    }
+  },
+  "asym_a1_per_pb_s1": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/asym_a1/per_pb_ot_cap26_27_up_seed1",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "d8157936cbf32568bd98ccbd26019e92071ce999885c0c0dd92f9c8986a17ef8"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1970,
+        "sha256": "76ae789c4151e194ab14c8814c6b38674f2aa5a95ce5eb8063d8653d94d4dd71"
+      },
+      "loss_curve.csv": {
+        "bytes": 2296,
+        "sha256": "2f8a90ee2044a77d3d1dfa226382364549f724d1ed548150c0462396ab7255a9"
+      },
+      "run_summary.json": {
+        "bytes": 318,
+        "sha256": "86c1437e9ca1944c93320c4bb3bd9b7e1ce052022a8a0d726dd21e9b50cc9aae"
+      }
+    }
+  },
+  "asym_a1_per_pb_s2": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/asym_a1/per_pb_ot_cap26_27_up_seed2",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "462bff6a084cf7b77307b560a47c6baaa9f331cd33ce751bd0bdd1077c6fa682"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1970,
+        "sha256": "48bbe5da498f46c6af873f4dd08f24a183156a2a7733c8438ebfa1e9bb40dc79"
+      },
+      "loss_curve.csv": {
+        "bytes": 2291,
+        "sha256": "14ebbe74c9bed104593d78e208bd0ddf0286aa2e6a238c23c894332090810e27"
+      },
+      "run_summary.json": {
+        "bytes": 318,
+        "sha256": "68c0b292542a774ee5d45f77bdc80ff74332c76af661ecab9b90ee4e21e4d3c6"
+      }
+    }
+  },
+  "asym_a1_per_pb_s3": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/asym_a1/per_pb_ot_cap26_27_up_seed3",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "ff1092198d4344c357c2a5d7ccb579965b774f69cecc4b03dc306692f892ec6a"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1967,
+        "sha256": "e538b3651540ec74e4a3efe785ee02e6c5610a7ca8e99cca13693b6124401d02"
+      },
+      "loss_curve.csv": {
+        "bytes": 2287,
+        "sha256": "3b573806f863e29a83f061f434d76ea92c16976c5a5375ca677ae19118db5e64"
+      },
+      "run_summary.json": {
+        "bytes": 316,
+        "sha256": "d65b7e8febac7b0947da5b3308008db61898c274075260ca57612973d9a4ba67"
+      }
+    }
+  },
+  "asym_a1_per_pb_s4": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/asym_a1/per_pb_ot_cap26_27_up_seed4",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "d754c557559bcef958b54010d79f4ba67a42e4f5ff4cdc9243f3255baa6558de"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1969,
+        "sha256": "f95583343eb3cb89dd3a57292b74b0d13315b3d7700645493fda1a83ba8ddfeb"
+      },
+      "loss_curve.csv": {
+        "bytes": 2279,
+        "sha256": "dc2c75b5e714aeefdd7a4251f622f56a8fe9cc5c395832fbebf1ae5a81e3491d"
+      },
+      "run_summary.json": {
+        "bytes": 317,
+        "sha256": "e7426a1c53430ca404bc5d8152e85aec4b7db532ce2694558ff1ea1a1f119acc"
+      }
+    }
+  },
+  "asym_a50_per_pb_s0": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/asym_a50/per_pb_ot_cap26_27_up_seed0",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "defa66949f913923aee45e078917cc348bb6d30745e5a6f5cdfa1bf77c690eb3"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1965,
+        "sha256": "7886a8662dc09d9d84995efa9cedaa2a348af4d62d69e7d4ba1e26b7e4a0d9c8"
+      },
+      "loss_curve.csv": {
+        "bytes": 2249,
+        "sha256": "be44f376bd72fe60dd80f7df3dbdfb2687f471bf9f3c15a2ca788917ba809412"
+      },
+      "run_summary.json": {
+        "bytes": 316,
+        "sha256": "a715e3213393ae8afa4f6db9c6e491502f4f5e6a7b18533b813ad0a0da2de5da"
+      }
+    }
+  },
+  "asym_a50_per_pb_s1": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/asym_a50/per_pb_ot_cap26_27_up_seed1",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "ca20ec55aba8ff9af9371155e4918120e08cc5650e5c3463964ecbcee2d14a06"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1970,
+        "sha256": "c5c5a1a7696940c109fd6bca8200840f676569bf45f21b76c8255cd0002259fd"
+      },
+      "loss_curve.csv": {
+        "bytes": 2236,
+        "sha256": "ba64bf8958261b6c4089ee90bb39d1bdfea9f2e48bd87a8603d2f66418f9de3b"
+      },
+      "run_summary.json": {
+        "bytes": 319,
+        "sha256": "100f31cfb7a0772f7f1f1f2b8224cd6556b367029d9220afd432bc508e5900d7"
+      }
+    }
+  },
+  "asym_a50_per_pb_s2": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/asym_a50/per_pb_ot_cap26_27_up_seed2",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "fffd38999656dcdd7ee55b7a22ec8da54ad7513623c9f76a1da7e8f3ab4e5321"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1968,
+        "sha256": "3fd4ab251f13e58718c589d6f7c663d284a60d5bd2457658dbda4208e364ffcd"
+      },
+      "loss_curve.csv": {
+        "bytes": 2248,
+        "sha256": "02a51cbd7a620094c6d58aa9ba58070168daf8b38d0c99324a7d88c886ca0727"
+      },
+      "run_summary.json": {
+        "bytes": 318,
+        "sha256": "9a8edbd1ed2be21318e5dc000e121fcbaa9ba7c55f1bde3f4b0c74b1b82f8a2e"
+      }
+    }
+  },
+  "asym_a50_per_pb_s3": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/asym_a50/per_pb_ot_cap26_27_up_seed3",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "4a3b7c02f3c6392431d6d5de92f58afe91d08d82c20c524f97e5ac4cce6cc286"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1969,
+        "sha256": "c049ddb8b96cb64126dd1a7468f3a628164cfa75cc481ab872900fe400b34788"
+      },
+      "loss_curve.csv": {
+        "bytes": 2251,
+        "sha256": "2c8e02b7cd923ce1b36fabbabcac0c7b256b76dd7ed0d7ddce1bbe3339f4328b"
+      },
+      "run_summary.json": {
+        "bytes": 318,
+        "sha256": "cb962c62cbb225eb3a48bb43a1ab17cc2618777b813b493b850411c534a54a7d"
+      }
+    }
+  },
+  "asym_a50_per_pb_s4": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/asym_a50/per_pb_ot_cap26_27_up_seed4",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "1f0563702788abc713973e57f646ec4f9ad8cf2a81f23007f8c50e912456dc47"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1970,
+        "sha256": "e7174164a57a7a8a948872beaad412184cef351a812c81ade95dbfc24926eb21"
+      },
+      "loss_curve.csv": {
+        "bytes": 2243,
+        "sha256": "8197ace9ff53d5be53d087fd1872135c9b53f4a1ac4279eeaff5b9141ea10497"
+      },
+      "run_summary.json": {
+        "bytes": 319,
+        "sha256": "5480d658f30de5f82263f2ca32ccf8bd09b772f7412478a7b74b5a9667388c55"
+      }
+    }
+  },
+  "condmean_a50_s0": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/condmean_a50/condition_mean_up_seed0",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "3ed327681399e06096f613fbf604f7c46a2f0cae638faa588cf4775ed66f03e6"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1903,
+        "sha256": "0d20918516d0593eede3d5e700c37a9d9166916085afe4ad796ff43e6fc3becd"
+      },
+      "loss_curve.csv": {
+        "bytes": 214,
+        "sha256": "5023551583f40e63b43d141840be3e3ee8636dd8d9867a840fd41a4a427749ee"
+      },
+      "run_summary.json": {
+        "bytes": 313,
+        "sha256": "84f857ff21714a6df543ede8cc9d43a581bb286cc388d080bbcc8b3efccfcf0d"
+      }
+    }
+  },
+  "condmean_a50_s1": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/condmean_a50/condition_mean_up_seed1",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "0be75a18db51ea7cf7e69f5d14825262a714ffbbec519677d1a813f8657e145a"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1902,
+        "sha256": "5ae82ea6c5913c411fe7990962c8a2e7b2ae234f7088174650dfa21761d09491"
+      },
+      "loss_curve.csv": {
+        "bytes": 212,
+        "sha256": "9e685dfac93cb4e4b30f0295707bab6ab0c4dafd2904418304711c2c161f5a06"
+      },
+      "run_summary.json": {
+        "bytes": 313,
+        "sha256": "d7283f51220b57ca9223aaab9f4f3f2bc60575d295d37c335960b88cdba02315"
+      }
+    }
+  },
+  "condmean_a50_s2": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/condmean_a50/condition_mean_up_seed2",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "fe5fc271e08bee99a1f9d87bc9d252e932793f18afb5e7f46c1b1c1e97c37465"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1903,
+        "sha256": "477718c3c6bdf1bd146f8a4703e7b7a4f3e0985fb517c785c84140536719f025"
+      },
+      "loss_curve.csv": {
+        "bytes": 212,
+        "sha256": "68b1c00b5875944c0e63abbf436f211d78893bdb0cbcca4084cac05cc58dc707"
+      },
+      "run_summary.json": {
+        "bytes": 313,
+        "sha256": "5d5393739cce813a90527c97fe6b0f452a75b83bf9fce2d191696176b3262224"
+      }
+    }
+  },
+  "condmean_a50_s3": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/condmean_a50/condition_mean_up_seed3",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "02aadbbfdf1b003133c9bdea986d95a4c9e624fe95101ccc9c95acc551592e25"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1904,
+        "sha256": "15738e810248c7c6464139dbe895c1fb235c7ee18bc07901a3a538bd687bf24a"
+      },
+      "loss_curve.csv": {
+        "bytes": 214,
+        "sha256": "851033494a3489c9e25ad95e678d68b2f9d1209b8fe836c040bfef3d0fd2af0e"
+      },
+      "run_summary.json": {
+        "bytes": 314,
+        "sha256": "c1bf3bb42e4a85c6477a141eaa286d8d1790c15e92c9cfeaa58410d7d94e5604"
+      }
+    }
+  },
+  "condmean_a50_s4": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/condmean_a50/condition_mean_up_seed4",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "184be05082dba77fe4608ebee3b915407b2208a0bd4faf4c5918f1718f66f595"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1904,
+        "sha256": "435ef9be5e85dc9b72bcd7da566d026f2c5e0fa9d420dddb5e094bd6d595aa1f"
+      },
+      "loss_curve.csv": {
+        "bytes": 215,
+        "sha256": "032d79769134f398dd0fee4275381c7b754ab7f02f6fb67350333d66d5ef4642"
+      },
+      "run_summary.json": {
+        "bytes": 314,
+        "sha256": "8fa7a5dcda7bd776225001c234e8b47d2d6cb72329f56c172218b109eeb7cfbf"
+      }
+    }
+  },
+  "zerodrop_a50_per_pb_s0": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/zerodrop_a50/per_pb_ot_cap26_27_drop_seed0",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "e3c69f5c717d72a685a52454cca4804607caa607483de3ee413508d7f8d4748a"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1977,
+        "sha256": "315d0a36fc471b03ce9c1dd6d44931c215c7cf6c25bc7b37e9489b9b5512bd3c"
+      },
+      "loss_curve.csv": {
+        "bytes": 3904,
+        "sha256": "c3cf2a20a82fc354b7e5db7bbe776f94cc21ba3b077dd8c1defcb5d4a15f16d3"
+      },
+      "run_summary.json": {
+        "bytes": 325,
+        "sha256": "10f307713421e29197b55fc9f8ec24260d105c3e894f6fe146803c57fb3b7774"
+      }
+    }
+  },
+  "zerodrop_a50_per_pb_s1": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/zerodrop_a50/per_pb_ot_cap26_27_drop_seed1",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "e1fc5b0d0f19acc1635be892e89842a90add96e6b7e7ab09e1621a3ca6b9d8b8"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1974,
+        "sha256": "853564e0a8a170d416ac0926b951f03ad656829be901ed3879fbeb7b71ff826e"
+      },
+      "loss_curve.csv": {
+        "bytes": 3909,
+        "sha256": "f246fcb2f7c158132a4e617808530b8de738a0b5797a67b74977097081fdd4db"
+      },
+      "run_summary.json": {
+        "bytes": 322,
+        "sha256": "3fcfbee9066585b869d34abce61aa953be9103e20dad79f94d7b4cb5693e1ba3"
+      }
+    }
+  },
+  "zerodrop_a50_per_pb_s2": {
+    "run_dir": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/decoder/sciplex_custom/zerodrop_a50/per_pb_ot_cap26_27_drop_seed2",
+    "files": {
+      "config.json": {
+        "bytes": 69,
+        "sha256": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+      },
+      "model.safetensors": {
+        "bytes": 12100,
+        "sha256": "d204f86795ed0863b0e77505fc5630f26051024c07b7d8b50f65e61fccc84d4a"
+      },
+      "mean_delta_global.json": {
+        "bytes": 603011,
+        "sha256": "79463020de93ccfff99738b2991c372175fff73a36050c3b9da2c0e42586f019"
+      },
+      "decoder_metadata.json": {
+        "bytes": 1974,
+        "sha256": "74a7399fa5436af5a49cf31ac0ea17ca77b0ab6033a6c0ab4fd2b4d73b2311f3"
+      },
+      "loss_curve.csv": {
+        "bytes": 3908,
+        "sha256": "873dee878631d2d501a41b381eef71e1473d31dfb4378409b284ee26b1aaf873"
+      },
+      "run_summary.json": {
+        "bytes": 322,
+        "sha256": "2ccc3fe7acf535eb6b3bfb000c7904537d0ef34f472c381ec689e0e7619e0f87"
+      }
+    }
+  }
+}

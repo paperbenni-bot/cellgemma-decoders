@@ -1,0 +1,112 @@
+{
+  "config": {
+    "input_dim": 12,
+    "hidden_dims": [
+      32,
+      32,
+      32
+    ]
+  },
+  "state_dict_keys": [
+    "bn0.bias",
+    "bn0.num_batches_tracked",
+    "bn0.running_mean",
+    "bn0.running_var",
+    "bn0.weight",
+    "mlp.0.bias",
+    "mlp.0.num_batches_tracked",
+    "mlp.0.running_mean",
+    "mlp.0.running_var",
+    "mlp.0.weight",
+    "mlp.1.bias",
+    "mlp.1.weight",
+    "mlp.3.bias",
+    "mlp.3.weight",
+    "mlp.5.bias",
+    "mlp.5.weight",
+    "mlp.7.bias",
+    "mlp.7.weight"
+  ],
+  "n_state_dict_keys": 18,
+  "state_dict_numel_including_duplicate_bn_alias": 2699,
+  "unique_trainable_parameters": 2619,
+  "mean_delta_global_n_genes": 18947,
+  "first_genes": [
+    "TSPAN6",
+    "TNMD",
+    "DPM1",
+    "SCYL3",
+    "FGR"
+  ],
+  "last_genes": [
+    "Tomt",
+    "Ms4a18",
+    "Trbd1",
+    "Trbv12-3",
+    "Trbv18"
+  ],
+  "mean_delta_global_abs_mean": 0.0015349765308201313,
+  "bn_running_mean_13": [
+    0.5781750082969666,
+    584.3674926757812,
+    1134.78564453125,
+    1044.6356201171875,
+    0.24562127888202667,
+    0.2453547865152359,
+    0.2557094693183899,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25331419706344604,
+    0.14819377660751343
+  ],
+  "bn_running_var_13": [
+    0.24392224848270416,
+    474322.03125,
+    915434.0625,
+    1171970.375,
+    0.18531537055969238,
+    0.18515226244926453,
+    0.19031041860580444,
+    5.605193857299268e-45,
+    5.605193857299268e-45,
+    5.605193857299268e-45,
+    5.605193857299268e-45,
+    0.18913999199867249,
+    0.0623471699655056
+  ],
+  "bn_num_batches_tracked": 6828,
+  "active_task_slots_bn_var_gt_1e-6": [
+    0,
+    1,
+    2,
+    7
+  ],
+  "dead_task_slots": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "feature_means": {
+    "is_up": 0.5781750082969666,
+    "rank": 584.3674926757812,
+    "n_up": 1134.78564453125,
+    "n_down": 1044.6356201171875,
+    "slots": {
+      "0": 0.24562127888202667,
+      "1": 0.2453547865152359,
+      "2": 0.2557094693183899,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.25331419706344604
+    },
+    "x_base": 0.14819377660751343
+  },
+  "inferred_rows_batch4096": 27967488,
+  "inferred_sequences_mean_len": 12832.529650715065,
+  "bn_duplicate_alias_present": true
+}

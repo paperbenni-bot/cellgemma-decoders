@@ -79,6 +79,7 @@ def compute_condition_metrics(
     delta_target: np.ndarray,
     delta_pred: np.ndarray,
     gene_indices: np.ndarray,
+    include_full_rank_corr: bool = True,
 ) -> dict[str, float]:
     """Compute per-condition full-vocab and sequence-gene oracle metrics."""
     t = np.asarray(true_expr, dtype=np.float64)
@@ -106,7 +107,9 @@ def compute_condition_metrics(
     out["overpred_ratio_full"] = float(
         np.mean(np.abs(pred_delta)) / max(np.mean(np.abs(true_delta)), 1e-12)
     )
-    out["rank_corr_delta_full"] = _safe_spearman(true_delta, pred_delta)
+    out["rank_corr_delta_full"] = (
+        _safe_spearman(true_delta, pred_delta) if include_full_rank_corr else float("nan")
+    )
     out["r_base_full"] = _pearson(t, xb)
     out["r2_base_full"] = _cod(t, xb)
 
@@ -412,6 +415,10 @@ METRIC_KEYS = [
     "r2_delta_seq",
     "n_seq_genes",
     "duplicate_frac",
+    "r_top100",
+    "r2_top100",
+    "r2_pearson_top100",
+    "r_base_top100",
 ]
 
 

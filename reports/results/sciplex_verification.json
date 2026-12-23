@@ -1,0 +1,29 @@
+{
+  "unseen_drug": {
+    "n_conditions": 780,
+    "m_samples": 16,
+    "max_abs_true_treated_mean_diff": 0.0,
+    "max_abs_true_ctrl_mean_diff": 0.0,
+    "max_abs_prior_delta_diff": 0.0,
+    "max_abs_sampled_ctrls_diff": 0.0,
+    "max_abs_sampled_baselines_diff": 0.0
+  },
+  "unseen_moa": {
+    "n_conditions": 12,
+    "m_samples": 16,
+    "max_abs_true_treated_mean_diff": 0.0,
+    "max_abs_true_ctrl_mean_diff": 0.0,
+    "max_abs_prior_delta_diff": 0.0,
+    "max_abs_sampled_ctrls_diff": 0.0,
+    "max_abs_sampled_baselines_diff": 0.0
+  },
+  "unseen_pert_cell": {
+    "n_conditions": 164,
+    "m_samples": 16,
+    "max_abs_true_treated_mean_diff": 0.0,
+    "max_abs_true_ctrl_mean_diff": 0.0,
+    "max_abs_prior_delta_diff": 0.0,
+    "max_abs_sampled_ctrls_diff": 0.0,
+    "max_abs_sampled_baselines_diff": 0.0
+  }
+}

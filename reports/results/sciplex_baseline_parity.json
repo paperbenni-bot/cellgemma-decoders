@@ -1,0 +1,147 @@
+{
+  "leaderboard": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/outputs/mean_shift/leaderboard.json",
+  "tolerance": 0.004,
+  "scope": "Parity check covers reproduction RESULTS.md SciPlex columns (prior delta / bundle prior pop+pair / n) and cg_pop vs ms_paired only. It does NOT assert parity with Paper MS/CG/UB metrics; ub_hvf is displayed for reference and differs from Paper UB (e.g. unseen_moa 0.7797 vs 0.825, -0.045) due to reconstructed split/implementation.",
+  "paper_metric_parity_checked": false,
+  "splits": {
+    "unseen_drug": {
+      "expected_reproduction_results_md": {
+        "n": 780,
+        "prior_delta_ms_raw": 0.156,
+        "prior_pop_bundle": 0.071,
+        "prior_pair_bundle": 0.159,
+        "paper_ms": 0.088,
+        "paper_cg": 0.276,
+        "paper_ub": 0.818
+      },
+      "observed_mean_shift_leaderboard": {
+        "n": 780,
+        "ms_raw": 0.15603724296040725,
+        "cg_pop": 0.1561067238717452,
+        "prior_pop_deterministic": 0.1561067238717452,
+        "prior_paired_deterministic": 0.1561067238717452,
+        "bundle_prior_pop": 0.07075810414366722,
+        "bundle_prior_paired": 0.15875087450163503,
+        "bundle_ms_raw": 0.15603724296040725,
+        "ms_paired": 0.15610672532914024,
+        "ub_sh": 0.35794607136225887,
+        "ub_hvf": 0.8173995396765367,
+        "paper_ms": 0.088,
+        "paper_cg": 0.276,
+        "paper_ub": 0.818
+      },
+      "diffs": {
+        "prior_delta_ms_raw_diff": 3.724296040724662e-05,
+        "prior_pop_bundle_diff": 0.00024189585633277444,
+        "prior_pair_bundle_diff": 0.0002491254983649771,
+        "cg_pop_vs_ms_paired_diff": 1.45739503798481e-09,
+        "n_match": true
+      },
+      "checks": {
+        "n": true,
+        "prior_delta_ms_raw": true,
+        "prior_pop_bundle": true,
+        "prior_pair_bundle": true,
+        "cg_pop_consistent_with_ms_paired": true
+      },
+      "passed": true,
+      "ub_vs_paper_ub": {
+        "ub_hvf_minus_paper_ub": -0.000600460323463281,
+        "ub_sh_minus_paper_ub": -0.4600539286377411
+      }
+    },
+    "unseen_moa": {
+      "expected_reproduction_results_md": {
+        "n": 12,
+        "prior_delta_ms_raw": 0.128,
+        "prior_pop_bundle": 0.047,
+        "prior_pair_bundle": 0.127,
+        "paper_ms": 0.091,
+        "paper_cg": 0.236,
+        "paper_ub": 0.825
+      },
+      "observed_mean_shift_leaderboard": {
+        "n": 12,
+        "ms_raw": 0.1268168939460197,
+        "cg_pop": 0.126866771532706,
+        "prior_pop_deterministic": 0.126866771532706,
+        "prior_paired_deterministic": 0.126866771532706,
+        "bundle_prior_pop": 0.04539910868640228,
+        "bundle_prior_paired": 0.12530249285265763,
+        "bundle_ms_raw": 0.1268168939460197,
+        "ms_paired": 0.12686677010370193,
+        "ub_sh": 0.2488630271740202,
+        "ub_hvf": 0.7796513579036768,
+        "paper_ms": 0.091,
+        "paper_cg": 0.236,
+        "paper_ub": 0.825
+      },
+      "diffs": {
+        "prior_delta_ms_raw_diff": 0.0011831060539803095,
+        "prior_pop_bundle_diff": 0.0016008913135977174,
+        "prior_pair_bundle_diff": 0.0016975071473423753,
+        "cg_pop_vs_ms_paired_diff": 1.429004081732188e-09,
+        "n_match": true
+      },
+      "checks": {
+        "n": true,
+        "prior_delta_ms_raw": true,
+        "prior_pop_bundle": true,
+        "prior_pair_bundle": true,
+        "cg_pop_consistent_with_ms_paired": true
+      },
+      "passed": true,
+      "ub_vs_paper_ub": {
+        "ub_hvf_minus_paper_ub": -0.045348642096323166,
+        "ub_sh_minus_paper_ub": -0.5761369728259798
+      }
+    },
+    "unseen_pert_cell": {
+      "expected_reproduction_results_md": {
+        "n": 164,
+        "prior_delta_ms_raw": 0.109,
+        "prior_pop_bundle": 0.069,
+        "prior_pair_bundle": 0.117,
+        "paper_ms": 0.082,
+        "paper_cg": 0.229,
+        "paper_ub": 0.814
+      },
+      "observed_mean_shift_leaderboard": {
+        "n": 164,
+        "ms_raw": 0.10899686133304531,
+        "cg_pop": 0.1138494262789895,
+        "prior_pop_deterministic": 0.1138494262789895,
+        "prior_paired_deterministic": 0.1138494262789895,
+        "bundle_prior_pop": 0.06905279578358345,
+        "bundle_prior_paired": 0.11691857166490036,
+        "bundle_ms_raw": 0.10899686133304531,
+        "ms_paired": 0.11384942692199855,
+        "ub_sh": 0.37384421460279493,
+        "ub_hvf": 0.821451061945296,
+        "paper_ms": 0.082,
+        "paper_cg": 0.229,
+        "paper_ub": 0.814
+      },
+      "diffs": {
+        "prior_delta_ms_raw_diff": 3.138666954685676e-06,
+        "prior_pop_bundle_diff": 5.27957835834425e-05,
+        "prior_pair_bundle_diff": 8.142833509965086e-05,
+        "cg_pop_vs_ms_paired_diff": 6.430090487841156e-10,
+        "n_match": true
+      },
+      "checks": {
+        "n": true,
+        "prior_delta_ms_raw": true,
+        "prior_pop_bundle": true,
+        "prior_pair_bundle": true,
+        "cg_pop_consistent_with_ms_paired": true
+      },
+      "passed": true,
+      "ub_vs_paper_ub": {
+        "ub_hvf_minus_paper_ub": 0.0074510619452961,
+        "ub_sh_minus_paper_ub": -0.440155785397205
+      }
+    }
+  },
+  "passed": true
+}
