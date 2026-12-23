@@ -1,0 +1,309 @@
+{
+  "updated_at": "2026-12-23T20:39:59Z",
+  "generations_path": "/home/bioarmbox/stuff/cellgemma-decoders-work/stack/generations/norman_both_genes_unseen/main.jsonl",
+  "generations_exists": true,
+  "bundle_manifest_sha256": "c43c38ca11fd09704c29649135b0add2e5669fe9041f84bc7198aaf827ea39d5",
+  "n_records": 160,
+  "total_expected_draws": 160,
+  "completed_fraction": 1.0,
+  "conditions_completed": 10,
+  "conditions_expected": 10,
+  "n_tokens_total": 442249,
+  "n_tokens_mean": 2764.05625,
+  "n_tokens_max": 8192,
+  "eos_count": 138,
+  "eos_rate": 0.8625,
+  "finish_reason_counts": {
+    "eos": 138,
+    "length": 22
+  },
+  "stop_type_counts": {
+    "eos": 138,
+    "limit": 22
+  },
+  "per_condition": [
+    {
+      "condition_id": "norman|K562|CBL+PTPN12",
+      "n_draws_completed": 16,
+      "draws": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens_total": 37488,
+      "tokens_mean": 2343.0,
+      "finish_reasons": {
+        "eos": 14,
+        "length": 2
+      }
+    },
+    {
+      "condition_id": "norman|K562|CDKN1A+CDKN1B",
+      "n_draws_completed": 16,
+      "draws": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens_total": 53854,
+      "tokens_mean": 3365.875,
+      "finish_reasons": {
+        "eos": 13,
+        "length": 3
+      }
+    },
+    {
+      "condition_id": "norman|K562|CDKN1A+CDKN1C",
+      "n_draws_completed": 16,
+      "draws": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens_total": 43989,
+      "tokens_mean": 2749.3125,
+      "finish_reasons": {
+        "eos": 15,
+        "length": 1
+      }
+    },
+    {
+      "condition_id": "norman|K562|CDKN1B+CDKN1C",
+      "n_draws_completed": 16,
+      "draws": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens_total": 42944,
+      "tokens_mean": 2684.0,
+      "finish_reasons": {
+        "eos": 15,
+        "length": 1
+      }
+    },
+    {
+      "condition_id": "norman|K562|CEBPB+LYL1",
+      "n_draws_completed": 16,
+      "draws": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens_total": 3200,
+      "tokens_mean": 200.0,
+      "finish_reasons": {
+        "eos": 16
+      }
+    },
+    {
+      "condition_id": "norman|K562|CEBPB+PTPN12",
+      "n_draws_completed": 16,
+      "draws": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens_total": 56809,
+      "tokens_mean": 3550.5625,
+      "finish_reasons": {
+        "eos": 13,
+        "length": 3
+      }
+    },
+    {
+      "condition_id": "norman|K562|FOXA3+FOXL2",
+      "n_draws_completed": 16,
+      "draws": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens_total": 22410,
+      "tokens_mean": 1400.625,
+      "finish_reasons": {
+        "eos": 16
+      }
+    },
+    {
+      "condition_id": "norman|K562|FOXL2+FOXL2NB",
+      "n_draws_completed": 16,
+      "draws": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens_total": 68588,
+      "tokens_mean": 4286.75,
+      "finish_reasons": {
+        "length": 6,
+        "eos": 10
+      }
+    },
+    {
+      "condition_id": "norman|K562|PTPN12+SNAI1",
+      "n_draws_completed": 16,
+      "draws": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens_total": 57162,
+      "tokens_mean": 3572.625,
+      "finish_reasons": {
+        "eos": 13,
+        "length": 3
+      }
+    },
+    {
+      "condition_id": "norman|K562|RHOXF2+SET",
+      "n_draws_completed": 16,
+      "draws": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens_total": 55805,
+      "tokens_mean": 3487.8125,
+      "finish_reasons": {
+        "length": 3,
+        "eos": 13
+      }
+    }
+  ],
+  "generations_sha256": "bdc214e12c46cd66d7f0e9aec01648891a488a27c4eb11ea534df0bda7ffc6ea",
+  "generations_size_bytes": 11934848,
+  "runner_pid": "1256114",
+  "runner_log": "/home/bioarmbox/stuff/cellgemma-decoders-work/stack/logs/full_m16.log",
+  "resume_command": "cd /home/bioarmbox/stuff/cellgemma-decoders-stack && PYTHONPATH=src /home/bioarmbox/stuff/cellgemma-decoders-work/stack/.venv/bin/python -m cellgemma_stack.runner --bundle-dir /home/bioarmbox/stuff/cellgemma-decoders-work/prepared/norman/both_genes_unseen --out-jsonl /home/bioarmbox/stuff/cellgemma-decoders-work/stack/generations/norman_both_genes_unseen/main.jsonl --max-tokens 8192 --temperature 0.7 --top-k 64 --top-p 0.95 --min-p 0.0 --base-seed 1000"
+}
