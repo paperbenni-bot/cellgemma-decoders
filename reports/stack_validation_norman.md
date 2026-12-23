@@ -1,13 +1,13 @@
 # CellGemma inference-stack validation: `norman/both_genes_unseen` (N=10, slot 2 `cell` prior, M=16)
 
-**Report generated (UTC):** 2026-12-23T13:27:16Z  
+**Report generated (UTC):** 2026-12-23T20:40:01Z  
 **Branch:** `stack-validation` (not merged into `main`)  
 **Worktree:** `/home/bioarmbox/stuff/cellgemma-decoders-stack`  
 **Shared work data:** `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/`
 
 ## 1. Status summary
 
-**Full M=16 generation is still in progress at report time.** Completed draws: 17/160 (10.6%), completed conditions: 1/10, EOS/stop rate so far: 0.882, mean tokens so far: 2303.4. Runner PID: `1256114`, log: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/logs/full_m16.log`. A background post-processing watcher scores, verifies parity, and commits/pushes the final report when all 160 cached draws are present (see §10). The stack/prompt/sampler/precision/baseline checks below are complete.
+**Full M=16 generation and scoring complete.** Cache records: 160/160 (100.0%). Official decoder (raw-order `official` mode): Pop Δ = 0.432 ± 0.027 (95% CI [0.382, 0.480]), Pair Δ = 0.558 ± 0.025; `dedup` mode: Pop Δ = 0.440 ± 0.026, Pair Δ = 0.555 ± 0.025.
 
 **Pre-registered primary metric:** Population-control Pearson Δ (`Pop Δ`, Paper §M.3): `corr(mean_m(pred_expr_m) - mean_ctrl, mean_true_treated - mean_ctrl)` over all 18,149 decoder genes. All secondary diagnostics are reported alongside it.
 
@@ -102,26 +102,91 @@ Same condition 0 / draw 0 prompt (`norman|K562|CBL+PTPN12`, 5189 tokens, HF full
 
 ## 6. Full M=16 results
 
-_Pending: 17/160 draws completed at report time._ Partial generation status and per-condition progress are in `reports/generation_status.json`. When all 160 draws finish, the background watcher will run the official and custom decoders on the frozen cache, write `reports/norman_both_genes_unseen_scores.json`, `..._metrics_table.csv`, `..._m_curve.csv`, `..._per_condition.csv`, and re-render this section automatically.
+| Metric | official / official | official / dedup | custom / official | custom / dedup |
+|---|---:|---:|---:|---:|
+| Pop Δ (§M.3 primary) | 0.432 ± 0.027 | 0.440 ± 0.026 | 0.448 ± 0.031 | 0.457 ± 0.030 |
+| Pair Δ | 0.558 ± 0.025 | 0.555 ± 0.025 | 0.531 ± 0.029 | 0.536 ± 0.027 |
+| Prior m16 Pop | 0.336 ± 0.025 | 0.336 ± 0.025 | 0.336 ± 0.025 | 0.336 ± 0.025 |
+| Prior m16 Pair | 0.639 ± 0.023 | 0.639 ± 0.023 | 0.639 ± 0.023 | 0.639 ± 0.023 |
+| Prior Δ | 0.639 ± 0.023 | 0.639 ± 0.023 | 0.639 ± 0.023 | 0.639 ± 0.023 |
+| MS raw (Eq. M.12 computed) | 0.639 ± 0.023 | 0.639 ± 0.023 | 0.639 ± 0.023 | 0.639 ± 0.023 |
+| MS paired (mu clamp) | 0.639 ± 0.023 | 0.639 ± 0.023 | 0.639 ± 0.023 | 0.639 ± 0.023 |
+| MS paired (bundle all-ctrl PBs) | 0.640 ± 0.023 | 0.640 ± 0.023 | 0.640 ± 0.023 | 0.640 ± 0.023 |
+| UB_sh (bundle) | 0.696 ± 0.049 | 0.696 ± 0.049 | 0.696 ± 0.049 | 0.696 ± 0.049 |
+| UB_hvf (bundle) | 0.919 ± 0.014 | 0.919 ± 0.014 | 0.919 ± 0.014 | 0.919 ± 0.014 |
+| CoD@20 direct | 0.899 ± 0.021 | 0.897 ± 0.021 | 0.915 ± 0.018 | 0.914 ± 0.018 |
+| WS % | 0.413 ± 0.019 | 0.419 ± 0.018 | 0.068 ± 0.013 | 0.070 ± 0.012 |
+| Duplicate % | 0.069 ± 0.010 | 0.069 ± 0.010 | 0.069 ± 0.010 | 0.069 ± 0.010 |
+| EOS/stop % | 0.863 ± 0.036 | 0.863 ± 0.036 | 0.863 ± 0.036 | 0.863 ± 0.036 |
+| Mean tokens | 2764.1 ± 381.4 | 2764.1 ± 381.4 | 2764.1 ± 381.4 | 2764.1 ± 381.4 |
+| Max tokens (per-cond mean) | 6743.4 ± 971.6 | 6743.4 ± 971.6 | 6743.4 ± 971.6 | 6743.4 ± 971.6 |
 
-**Preliminary complete-condition snapshot (condition 0 `norman|K562|CBL+PTPN12`, M=16/16 draws; NOT the full N=10 result):**
+| Metric | official/official 95% bootstrap CI | custom/official 95% bootstrap CI |
+|---|---:|---:|
+| Pop Δ | [0.382, 0.480] | [0.389, 0.505] |
+| Pair Δ | [0.510, 0.605] | [0.474, 0.584] |
+| CoD@20 direct | [0.855, 0.935] | [0.881, 0.947] |
+| WS % | [0.385, 0.454] | [0.044, 0.092] |
+| Duplicate % | [0.049, 0.085] | [0.049, 0.085] |
+| EOS/stop % | [0.787, 0.925] | [0.787, 0.925] |
+| Mean tokens | [1988.462, 3414.050] | [1988.462, 3414.050] |
 
-| Decoder / mode | Pop Δ | Pair Δ | WS % | Dup % | EOS % | Mean tokens |
-|---|---:|---:|---:|---:|---:|---:|
-| official / official | 0.410 | 0.511 | 0.383 | 0.050 | 0.875 | 2343.0 |
-| official / dedup | 0.419 | 0.516 | 0.389 | 0.050 | 0.875 | 2343.0 |
-| custom / official | 0.427 | 0.499 | 0.047 | 0.050 | 0.875 | 2343.0 |
-| custom / dedup | 0.445 | 0.515 | 0.051 | 0.050 | 0.875 | 2343.0 |
+### 6.1 M-curve (first-M draws; paired Δ matches reproduction `evaluate_condition_predictions.m_curve`)
 
-Full scoring and reproduction-scorer/M-curve parity were also validated end-to-end on this single complete condition (`work/stack/evidence/partial_condition0_parity.json`: decoder/scorer/M-curve max abs diffs = 0.0).
+| Decoder / mode | Curve | M=1 | M=2 | M=4 | M=8 | M=16 |
+|---|---|---:|---:|---:|---:|---:|
+| official / official | paired (repro m_curve) | 0.433 | 0.472 | 0.511 | 0.547 | 0.558 |
+| official / official | pop (first-M draws) | 0.149 | 0.193 | 0.297 | 0.373 | 0.432 |
+| official / dedup | paired (repro m_curve) | 0.467 | 0.491 | 0.524 | 0.549 | 0.555 |
+| official / dedup | pop (first-M draws) | 0.170 | 0.213 | 0.318 | 0.387 | 0.440 |
+| custom / official | paired (repro m_curve) | 0.455 | 0.473 | 0.498 | 0.526 | 0.531 |
+| custom / official | pop (first-M draws) | 0.184 | 0.237 | 0.336 | 0.404 | 0.448 |
+| custom / dedup | paired (repro m_curve) | 0.477 | 0.494 | 0.514 | 0.534 | 0.536 |
+| custom / dedup | pop (first-M draws) | 0.202 | 0.255 | 0.353 | 0.416 | 0.457 |
+
+### 6.2 Per-condition values (official vs custom, raw-order `official` decode mode)
+
+| Condition | Official Pop | Official Pair | Official WS | Official EOS | Custom Pop | Custom Pair | Custom WS | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `norman|K562|CBL+PTPN12` | 0.410 | 0.511 | 0.383 | 0.875 | 0.427 | 0.499 | 0.047 | 2343.0 |
+| `norman|K562|CDKN1A+CDKN1B` | 0.427 | 0.524 | 0.409 | 0.812 | 0.434 | 0.483 | 0.087 | 3365.9 |
+| `norman|K562|CDKN1A+CDKN1C` | 0.526 | 0.560 | 0.427 | 0.938 | 0.534 | 0.533 | 0.077 | 2749.3 |
+| `norman|K562|CDKN1B+CDKN1C` | 0.497 | 0.586 | 0.402 | 0.938 | 0.521 | 0.570 | 0.052 | 2684.0 |
+| `norman|K562|CEBPB+LYL1` | 0.299 | 0.648 | 0.579 | 1.000 | 0.311 | 0.616 | 0.000 | 200.0 |
+| `norman|K562|CEBPB+PTPN12` | 0.531 | 0.608 | 0.372 | 0.812 | 0.560 | 0.596 | 0.063 | 3550.6 |
+| `norman|K562|FOXA3+FOXL2` | 0.482 | 0.681 | 0.416 | 1.000 | 0.557 | 0.674 | 0.033 | 1400.6 |
+| `norman|K562|FOXL2+FOXL2NB` | 0.306 | 0.397 | 0.389 | 0.625 | 0.289 | 0.336 | 0.141 | 4286.8 |
+| `norman|K562|PTPN12+SNAI1` | 0.462 | 0.508 | 0.360 | 0.812 | 0.482 | 0.504 | 0.066 | 3572.6 |
+| `norman|K562|RHOXF2+SET` | 0.378 | 0.561 | 0.398 | 0.812 | 0.371 | 0.502 | 0.113 | 3487.8 |
+
+Per-condition values for `dedup` mode and all diagnostics are in `reports/norman_both_genes_unseen_per_condition.csv`; full summary including bootstrap CIs is in `reports/norman_both_genes_unseen_scores.json`.
 
 ## 7. Official vs custom decoder comparison
 
-Pending full generation; CLI supports `--decoder-dir /home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/<variant>` to decode the same frozen generations with any custom artifact as soon as the cache is complete.
+Custom artifact used: `/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a50/per_pb_cap150_ot_zeroup_seed0`. Same frozen token cache, same slot 2, same `max(0, x_ctrl + prior_delta)` baselines and same token parse; paired differences are official minus custom across the same 10 conditions (95% percentile bootstrap CI over conditions).
+
+| Mode | Metric | Official mean | Custom mean | Official − custom | 95% bootstrap CI | Official wins |
+|---|---|---:|---:|---:|---:|---:|
+| official | cg_pop | 0.432 | 0.448 | -0.017 | [-0.033, -0.004] | 2/10 |
+| official | cg_paired | 0.558 | 0.531 | 0.027 | [0.015, 0.040] | 10/10 |
+| official | r2_20_cod_direct | 0.899 | 0.915 | -0.017 | [-0.027, -0.008] | 0/10 |
+| official | wrong_sign_frac | 0.413 | 0.068 | 0.345 | [0.301, 0.406] | 10/10 |
+| dedup | cg_pop | 0.440 | 0.457 | -0.017 | [-0.032, -0.003] | 2/10 |
+| dedup | cg_paired | 0.555 | 0.536 | 0.018 | [0.006, 0.031] | 8/10 |
+| dedup | r2_20_cod_direct | 0.897 | 0.914 | -0.018 | [-0.028, -0.010] | 0/10 |
+| dedup | wrong_sign_frac | 0.419 | 0.070 | 0.349 | [0.305, 0.409] | 10/10 |
 
 ## 8. Scorer and decoder parity validation
 
-_Full-run scorer parity file not generated yet (smoke scoring parity passed with max diff 0.0 for decoder reconstruction, reproduction scorer and M-curve on the single-draw smoke; see `work/stack/evidence/smoke_scorer_parity.json`)._
+- Decoder reconstruction parity vs reproduction `cellgemma_benchmark.decoder`: 160 generations × 2 modes = 320 decodes; max |Δpred_expr| = 0.0, max |Δpred_delta| = 0.0, field mismatches = 0; all_equal = `True`.
+- Reproduction `recipes.score_predictions.score_setting` parity for `official/dedup`: max abs diff over compared keys = 0.0 (all_equal_1e-9 = `True`).
+- Reproduction `recipes.score_predictions.score_setting` parity for `official/official`: max abs diff over compared keys = 0.0 (all_equal_1e-9 = `True`).
+- Reproduction `recipes.score_predictions.score_setting` parity for `custom/dedup`: max abs diff over compared keys = 0.0 (all_equal_1e-9 = `True`).
+- Reproduction `recipes.score_predictions.score_setting` parity for `custom/official`: max abs diff over compared keys = 0.0 (all_equal_1e-9 = `True`).
+- M-curve recomputation parity (`official/dedup`): max abs mean diff = 0.0 (all_equal_1e-9 = `True`).
+- M-curve recomputation parity (`official/official`): max abs mean diff = 0.0 (all_equal_1e-9 = `True`).
+- M-curve recomputation parity (`custom/dedup`): max abs mean diff = 0.0 (all_equal_1e-9 = `True`).
+- M-curve recomputation parity (`custom/official`): max abs mean diff = 0.0 (all_equal_1e-9 = `True`).
 
 ## 9. Caveats and limitations
 
@@ -159,7 +224,7 @@ uvx ruff check src tests scripts/bf16_smoke.py scripts/verify_baselines.py scrip
 
 ### Raw artifact paths (not committed)
 
-- Full frozen cache: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/generations/norman_both_genes_unseen/main.jsonl` (SHA256 `bb8597369951eba13a87b2676a8a0e99dc811d337ee971af5312b3b95a337a18`, 17 records, 1186882 bytes).
+- Full frozen cache: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/generations/norman_both_genes_unseen/main.jsonl` (SHA256 `bdc214e12c46cd66d7f0e9aec01648891a488a27c4eb11ea534df0bda7ffc6ea`, 160 records, 11934848 bytes).
 - Prompt manifest: `.../generations/norman_both_genes_unseen/prompt_manifest.jsonl`; preflight: `.../main.jsonl.preflight.json`.
 - Smoke caches: `.../smoke_cond0_m1_256.jsonl`, `.../smoke_cond0_m1_8192.jsonl`.
 - Scoring outputs: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/outputs/norman_both_genes_unseen/`.
@@ -168,7 +233,7 @@ uvx ruff check src tests scripts/bf16_smoke.py scripts/verify_baselines.py scrip
 
 ### Job status
 
-- Runner PID: `1256114`; log: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/logs/full_m16.log`; completed 17/160 draws (10.6%), conditions complete: 1/10.
+- Runner PID: `1256114`; log: `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/logs/full_m16.log`; completed 160/160 draws (100.0%), conditions complete: 10/10.
 - Resume command:
 ```bash
 cd /home/bioarmbox/stuff/cellgemma-decoders-stack && PYTHONPATH=src /home/bioarmbox/stuff/cellgemma-decoders-work/stack/.venv/bin/python -m cellgemma_stack.runner --bundle-dir /home/bioarmbox/stuff/cellgemma-decoders-work/prepared/norman/both_genes_unseen --out-jsonl /home/bioarmbox/stuff/cellgemma-decoders-work/stack/generations/norman_both_genes_unseen/main.jsonl --max-tokens 8192 --temperature 0.7 --top-k 64 --top-p 0.95 --min-p 0.0 --base-seed 1000
