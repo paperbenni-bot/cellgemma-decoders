@@ -9,6 +9,8 @@ Custom CellGemma `ExpressionDecoder` training, official-decoder oracle compariso
 - **Norman 2019 decoder training & oracle comparison report:** [`reports/decoder_training_norman.md`](reports/decoder_training_norman.md)
   - Prepared Norman bundles & split/prior alignment, exact ground-truth micro-pseudobulk extraction, train-only priors, leakage audit, official decoder sanity gate vs report Fig. A.4, 5-seed custom decoder training (asymmetric α=50, ablations α=1 / condition-mean / zero-policy), and decoder-only oracle reconstruction comparison on all 3 Norman splits + active-slot diagnostics.
   - Machine-readable results: [`reports/results/`](reports/results/); figures: [`reports/figures/`](reports/figures/).
+- **SciPlex 3 chemical decoder training & oracle comparison report:** [`reports/decoder_training_sciplex.md`](reports/decoder_training_sciplex.md)
+  - Chemical follow-up mirroring the Norman validation: 4 GEO files (3.0 GB), prepared EvalBundles for `unseen_drug`/`unseen_moa`/`unseen_pert_cell`, exact ground-truth extraction (1,286 train conditions, 956 eval conditions, train-only per-compound/cell-line/global priors), official `+1` gene-index shift audit, released `sciplex` decoder sanity gate vs Fig. A.4 (r=0.92 / R²=0.84), custom per-PB OT-paired decoders (α=50 5 seeds + α=1 ablation), and official-vs-custom oracle reconstruction with split-tier caveats.
 
 ## Repository layout
 
@@ -18,7 +20,12 @@ src/cellgemma_decoders/
                        asymmetric MSE (Eq. M.10), residual sequence + feature row construction (Eq. M.8)
   extract_norman.py    Exact read-only adapter reproducing build_norman: exports train/eval micro-pseudobulks,
                        train-only priors (Eq. M.4-M.7), verification against prepared EvalBundles
+  extract_sciplex.py   Exact adapter reproducing build_sciplex3 (k=10, S=1063, 3 cell-line controls,
+                       train-only compound/cell-line/global priors, +1 shift kept out of data)
   de.py                Tie-corrected Wilcoxon |z| per condition (Table M.4 threshold 4.2)
+  de_sciplex.py        SciPlex Wilcoxon DE masks (Table M.4 threshold 3.7) by cell-line control half
+  training_data_sciplex.py  SciPlex training slabs (per-PB OT pairs or condition-mean; slots 0/1/2/7)
+  evaluate_sciplex.py  SciPlex oracle eval: official +1-shift protocol vs custom clean protocol
   pairing.py           Deterministic PB sampling + Sinkhorn/linear-sum-assignment OT control pairing (§M.2.2)
   training_data.py     Gene-level training slabs: per-PB primary + condition-mean ablation
   train.py             Official-recipe trainer: Adam lr=1e-3, 1 epoch, batch 4096, HF artifact layout
@@ -30,8 +37,15 @@ scripts/
   run_final_evaluation.py         Consolidated multi-decoder oracle evaluation
   aggregate_final_results.py      Report-ready CSV/JSON summaries, paired CIs, training manifest
   collect_report_artifacts.py     Copy lightweight metadata/results/figures into reports/
+  sanity_gate_official_sciplex.py Official sciplex decoder sanity gate (+1 shift) & convention audit
+  verify_sciplex_export.py        Verify extracted SciPlex data against prepared EvalBundles
+  run_final_evaluation_sciplex.py SciPlex multi-decoder oracle evaluation
+  aggregate_sciplex_results.py    SciPlex report-ready CSV/JSON summaries, CIs, manifest
+  build_sciplex_audit_artifacts.py SciPlex leakage audit, environment/provenance, official decoder audit
+  check_sciplex_baseline_parity.py Compare MeanShift leaderboard to recipes/RESULTS.md columns
+  collect_sciplex_report_artifacts.py Copy lightweight SciPlex artifacts/figures into reports/
 tests/
-  test_protocol.py, test_training_data.py, test_evaluate.py
+  test_protocol.py, test_training_data.py, test_evaluate.py, test_official_parity.py, test_sciplex_protocol.py
 ```
 
 Non-git working data lives under `/home/bioarmbox/stuff/cellgemma-decoders-work/`:
@@ -93,6 +107,70 @@ WORK=/home/bioarmbox/stuff/cellgemma-decoders-work
   --eval-dir $WORK/decoder_outputs/final_eval --decoder-root $WORK/decoder/norman_custom \
   --work-dir $WORK --out-dir $WORK/decoder_outputs/final_eval
 .venv/bin/python scripts/collect_report_artifacts.py --repo . --work-dir $WORK
+```
+
+## SciPlex 3 chemical decoder validation (separate work dir)
+
+The SciPlex 3 follow-up mirrors the Norman validation under
+`/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/` (raw, prepared,
+decoder, outputs) and is documented in
+[`reports/decoder_training_sciplex.md`](reports/decoder_training_sciplex.md):
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH=/home/bioarmbox/stuff/cellgemma-reproduction
+SW=/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex
+MODEL=/home/bioarmbox/models/cellgemma/weights
+
+# 1) Download + prepare eval bundles + split/prior alignment + baseline parity
+.venv/bin/python -m cellgemma_benchmark.data.download --datasets sciplex3 --out-dir $SW/raw
+.venv/bin/python -m cellgemma_benchmark.data.prepare_all --raw-dir $SW/raw \
+  --prepared-dir $SW/prepared --datasets sciplex3 --model $MODEL --m-samples 16
+.venv/bin/python -m splits.verify_inversion --prepared-dir $SW/prepared --datasets sciplex3 \
+  --model $MODEL --out-json $SW/outputs/alignment_sciplex.json
+.venv/bin/python -m models.template_model --data-dir $SW/prepared \
+  --output-dir $SW/outputs/mean_shift --strategy mean_shift
+.venv/bin/python -m recipes.score_predictions --data-dir $SW/prepared \
+  --pred-dir $SW/outputs/mean_shift --model-name MeanShift \
+  --out-json $SW/outputs/mean_shift/leaderboard.json \
+  --out-md $SW/outputs/mean_shift/leaderboard.md
+.venv/bin/python scripts/check_sciplex_baseline_parity.py \
+  --leaderboard $SW/outputs/mean_shift/leaderboard.json \
+  --out-json $SW/outputs/baseline_parity_sciplex.json
+
+# 2) Ground-truth extraction + DE masks (Table M.4 Wilcoxon |z| >= 3.7)
+.venv/bin/python -m cellgemma_decoders.extract_sciplex --raw-dir $SW/raw/sciplex3 \
+  --out-dir $SW/prepared/sciplex_decoder --prepared-dir $SW/prepared --model $MODEL
+.venv/bin/python scripts/verify_sciplex_export.py --prepared-dir $SW/prepared \
+  --work-dir $SW/prepared/sciplex_decoder --out-json $SW/outputs/verification_sciplex.json
+.venv/bin/python -m cellgemma_decoders.de_sciplex \
+  --work-dir $SW/prepared/sciplex_decoder --workers 8
+
+# 3) Official +1-shift decoder sanity gate / audits
+.venv/bin/python scripts/sanity_gate_official_sciplex.py --prepared-dir $SW/prepared \
+  --work-dir $SW/prepared/sciplex_decoder --out-json $SW/outputs/sanity_gate_sciplex.json
+.venv/bin/python scripts/build_sciplex_audit_artifacts.py --repo . --work-dir $SW \
+  --out-dir $SW/outputs/audit
+
+# 4) Training slabs + custom decoder runs (per-PB OT cap 26/26/27/27, zero->up; alpha=50/1)
+.venv/bin/python -m cellgemma_decoders.training_data_sciplex \
+  --work-dir $SW/prepared/sciplex_decoder \
+  --out-dir $SW/decoder/sciplex_train_data/per_pb_ot_cap26_27_up \
+  --mode per_pb --sample-cap 27 --sample-caps "0:26,1:26,2:27,7:27" \
+  --pairing-method ot --zero-policy up
+.venv/bin/python -m cellgemma_decoders.train \
+  --data-dir $SW/decoder/sciplex_train_data/per_pb_ot_cap26_27_up \
+  --work-dir $SW/prepared/sciplex_decoder \
+  --out-dir $SW/decoder/sciplex_custom/asym_a50/per_pb_ot_cap26_27_up_seed0 \
+  --variant asym_a50_per_pb --dataset sciplex3 --seed 0 --alpha 50 --device cpu
+
+# 5) Consolidated oracle evaluation + aggregation + report artifacts
+.venv/bin/python scripts/run_final_evaluation_sciplex.py --prepared-dir $SW/prepared \
+  --work-dir $SW/prepared/sciplex_decoder --decoder-root $SW/decoder/sciplex_custom \
+  --out-dir $SW/outputs/final_eval --include-slot-diagnostics
+.venv/bin/python scripts/aggregate_sciplex_results.py --eval-dir $SW/outputs/final_eval \
+  --decoder-root $SW/decoder/sciplex_custom --work-dir $SW --out-dir $SW/outputs/final_eval
+.venv/bin/python scripts/collect_sciplex_report_artifacts.py --repo . --work-dir $SW
 ```
 
 ## Notes

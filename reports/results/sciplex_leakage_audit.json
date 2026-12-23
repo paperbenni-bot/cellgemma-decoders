@@ -1,0 +1,128 @@
+{
+  "generated_at_utc": "2026-12-23T14:45:27Z",
+  "dataset": "sciplex3",
+  "n_train_conditions": 1286,
+  "n_eval_conditions": 956,
+  "eval_split_counts": {
+    "unseen_drug": 780,
+    "unseen_moa": 12,
+    "unseen_pert_cell": 164
+  },
+  "train_eval_condition_overlap": [],
+  "train_eval_condition_disjoint": true,
+  "train_eval_cell_drug_pair_overlap": 0,
+  "train_eval_cell_drug_dose_overlap": 0,
+  "control_half_overlap": [],
+  "control_half_disjoint": true,
+  "control_half_a_size": 877,
+  "control_half_b_size": 879,
+  "control_pools_per_cell_line": {
+    "A549": {
+      "n_pbs": 585,
+      "half_a": 292,
+      "half_b": 293
+    },
+    "K562": {
+      "n_pbs": 393,
+      "half_a": 196,
+      "half_b": 197
+    },
+    "MCF7": {
+      "n_pbs": 778,
+      "half_a": 389,
+      "half_b": 389
+    }
+  },
+  "train_uses_half_a_only": true,
+  "eval_uses_half_b_only": true,
+  "de_train_ids_match_train": true,
+  "de_eval_ids_match_eval": true,
+  "de_train_eval_condition_overlap": [],
+  "priors_train_only": true,
+  "prior_tables_shapes": {
+    "delta_cell": [
+      3,
+      18947
+    ],
+    "delta_global": [
+      18947
+    ],
+    "delta_pert": [
+      121,
+      18947
+    ]
+  },
+  "pairing_cache_audit": {
+    "train_pairing_ot_cap27.npz": {
+      "n_conditions": 1286,
+      "n_pairs": 34722,
+      "control_indices_within_train_half_a": true,
+      "condition_ids_present_in_train": true
+    }
+  },
+  "top20_deg_parity_vs_prepared_bundles": {
+    "unseen_drug": {
+      "n_conditions": 780,
+      "top20_set_match": 780,
+      "top20_exact_order_match": 779
+    },
+    "unseen_moa": {
+      "n_conditions": 12,
+      "top20_set_match": 12,
+      "top20_exact_order_match": 12
+    },
+    "unseen_pert_cell": {
+      "n_conditions": 164,
+      "top20_set_match": 164,
+      "top20_exact_order_match": 164
+    }
+  },
+  "extraction_metadata_leakage": {
+    "train_condition_ids": 1286,
+    "eval_condition_ids": 956,
+    "train_eval_condition_id_overlap": 0,
+    "train_eval_cell_drug_pair_overlap": 0,
+    "train_eval_cell_drug_dose_overlap": 0,
+    "train_eval_cell_index_overlap": 0,
+    "train_cells_total": 412702,
+    "eval_cells_total": 329448,
+    "control_cells_overlap": 0,
+    "control_half_a_count": 877,
+    "control_half_b_count": 879,
+    "control_half_overlap": 0,
+    "train_uses_control_half": "A (per-cell-line disjoint vehicle micro-pseudobulks)",
+    "eval_uses_control_half": "B (per-cell-line disjoint vehicle micro-pseudobulks)",
+    "priors_train_only": true,
+    "eval_used_in_prior_tables": 0,
+    "router_leakage_violations": 0
+  },
+  "extraction_verification_vs_prepared_bundles": {
+    "unseen_drug": {
+      "n_conditions": 780,
+      "m_samples": 16,
+      "max_abs_true_treated_mean_diff": 0.0,
+      "max_abs_true_ctrl_mean_diff": 0.0,
+      "max_abs_prior_delta_diff": 0.0,
+      "max_abs_sampled_ctrls_diff": 0.0,
+      "max_abs_sampled_baselines_diff": 0.0
+    },
+    "unseen_moa": {
+      "n_conditions": 12,
+      "m_samples": 16,
+      "max_abs_true_treated_mean_diff": 0.0,
+      "max_abs_true_ctrl_mean_diff": 0.0,
+      "max_abs_prior_delta_diff": 0.0,
+      "max_abs_sampled_ctrls_diff": 0.0,
+      "max_abs_sampled_baselines_diff": 0.0
+    },
+    "unseen_pert_cell": {
+      "n_conditions": 164,
+      "m_samples": 16,
+      "max_abs_true_treated_mean_diff": 0.0,
+      "max_abs_true_ctrl_mean_diff": 0.0,
+      "max_abs_prior_delta_diff": 0.0,
+      "max_abs_sampled_ctrls_diff": 0.0,
+      "max_abs_sampled_baselines_diff": 0.0
+    }
+  }
+}

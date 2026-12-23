@@ -46,6 +46,7 @@ def train_decoder(
     variant: str,
     seed: int,
     alpha: float = 50.0,
+    dataset: str = "norman",
     epochs: int = 1,
     batch_size: int = 4096,
     lr: float = 1e-3,
@@ -142,7 +143,7 @@ def train_decoder(
     params_total = int(sum(p.numel() for p in model.parameters()))
     state_dict_numel = int(sum(v.numel() for v in model.state_dict().values()))
     metadata: dict[str, Any] = {
-        "dataset": "norman",
+        "dataset": dataset,
         "variant": variant,
         "seed": int(seed),
         "architecture": {
@@ -239,6 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--variant", type=str, required=True)
+    parser.add_argument("--dataset", type=str, default="norman")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--alpha", type=float, default=50.0)
     parser.add_argument("--epochs", type=int, default=1)
@@ -255,6 +257,7 @@ def main(argv: list[str] | None = None) -> int:
         variant=args.variant,
         seed=args.seed,
         alpha=args.alpha,
+        dataset=args.dataset,
         epochs=args.epochs,
         batch_size=args.batch_size,
         lr=args.lr,

@@ -1,0 +1,71 @@
+{
+  "unseen_drug": {
+    "dataset": "sciplex3",
+    "split": "unseen_drug",
+    "decoder_name": "sciplex",
+    "modality": "chemical",
+    "confidence_tier": "eqm6_partial",
+    "pseudobulk_k": 10,
+    "target_sum": 1063.0,
+    "deg_stat": "wilcoxon",
+    "deg_stat_used": "wilcoxon",
+    "prior_mode": "cell",
+    "task_slot": 2,
+    "source_info": {
+      "upstream": "NCBI GEO GSE139944 / GSM4150378",
+      "loader": "geo_gz",
+      "aligned_genes": 18947,
+      "sciplex_gene_index_shift_baked": false,
+      "disjoint_vehicle_halves": true
+    },
+    "n_conditions": 780,
+    "n_genes": 18947,
+    "m_samples": 16
+  },
+  "unseen_moa": {
+    "dataset": "sciplex3",
+    "split": "unseen_moa",
+    "decoder_name": "sciplex",
+    "modality": "chemical",
+    "confidence_tier": "eqm6_partial",
+    "pseudobulk_k": 10,
+    "target_sum": 1063.0,
+    "deg_stat": "wilcoxon",
+    "deg_stat_used": "wilcoxon",
+    "prior_mode": "cell",
+    "task_slot": 2,
+    "source_info": {
+      "upstream": "NCBI GEO GSE139944 / GSM4150378",
+      "loader": "geo_gz",
+      "aligned_genes": 18947,
+      "sciplex_gene_index_shift_baked": false,
+      "disjoint_vehicle_halves": true
+    },
+    "n_conditions": 12,
+    "n_genes": 18947,
+    "m_samples": 16
+  },
+  "unseen_pert_cell": {
+    "dataset": "sciplex3",
+    "split": "unseen_pert_cell",
+    "decoder_name": "sciplex",
+    "modality": "chemical",
+    "confidence_tier": "proxy",
+    "pseudobulk_k": 10,
+    "target_sum": 1063.0,
+    "deg_stat": "wilcoxon",
+    "deg_stat_used": "wilcoxon",
+    "prior_mode": "pert",
+    "task_slot": 1,
+    "source_info": {
+      "upstream": "NCBI GEO GSE139944 / GSM4150378",
+      "loader": "geo_gz",
+      "aligned_genes": 18947,
+      "sciplex_gene_index_shift_baked": false,
+      "disjoint_vehicle_halves": true
+    },
+    "n_conditions": 164,
+    "n_genes": 18947,
+    "m_samples": 16
+  }
+}

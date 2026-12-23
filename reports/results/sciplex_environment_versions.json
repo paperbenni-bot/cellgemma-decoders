@@ -1,0 +1,106 @@
+{
+  "generated_at_utc": "2026-12-23T14:45:27Z",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-6.8.12-1029-tegra-aarch64-with-glibc2.39",
+  "machine": "aarch64",
+  "repo_commit": "b91129e67407871977b1c98c283754e13f6735a1",
+  "reproduction_commit": "78083b1141a4c755b004719743bd5495bda8b6f6",
+  "reproduction_split_manifest_sha256": "e6a45297e6322fc3649ea655ded5b42349213e2f43cc7da3d1257ac87a5b0244",
+  "packages": {
+    "torch": "2.16.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "pyarrow": "27.0.0",
+    "scikit-learn": "1.10.0",
+    "anndata": "0.13.5",
+    "h5py": "3.16.0",
+    "safetensors": "0.8.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.8",
+    "matplotlib": "3.11.2"
+  },
+  "raw_files": {
+    "GSM4150378_sciPlex3_A549_MCF7_K562_screen_UMI.count.matrix.gz": {
+      "bytes": 3096224606,
+      "sha256": "7d632716aa6ed0fc1780996003d0abc440ff78340609bceaaa4c8ade9345d00a"
+    },
+    "GSM4150378_sciPlex3_A549_MCF7_K562_screen_cell.annotations.txt.gz": {
+      "bytes": 2770264,
+      "sha256": "5db11591747a49f07ceb90a070971d60816591911f1022171adba7d8d032f379"
+    },
+    "GSM4150378_sciPlex3_A549_MCF7_K562_screen_gene.annotations.txt.gz": {
+      "bytes": 806168,
+      "sha256": "fbe43028cfb75dc5ebf383cbbbb100da6b51e7be8e2e74f6354f7c59b9fda7c2"
+    },
+    "GSM4150378_sciPlex3_pData.txt.gz": {
+      "bytes": 84673357,
+      "sha256": "860ba5c21846e2cfe97c39c805895982ef9db4b108cdf8b841a4a91be65024c2"
+    }
+  },
+  "prepared_bundle_hashes": {
+    "unseen_drug": {
+      "metadata.json": "3ea8f8b1c0a01ffe3972c704a646947a718beed8d78cd46abfd2f7136b8099a8",
+      "genes.json": "3e9824304ecb3257f0bff8448eafc59db0293c9ef753548033bd3735272b7ed2",
+      "conditions.parquet": "202bbbc8a890e65373bf3766ff3321c9b2c0f4baaa6313523618174afdea0de7",
+      "arrays.npz": "677b1a17cdcc8b113526c8f18c2dc337445b8cdd99f855a3552150f4bfdef1c6"
+    },
+    "unseen_moa": {
+      "metadata.json": "bc6f81a67bbf3e7426addb71842c7aea4444771a7f3184bc5d89aa003c319a00",
+      "genes.json": "3e9824304ecb3257f0bff8448eafc59db0293c9ef753548033bd3735272b7ed2",
+      "conditions.parquet": "d9438a2f5e1e830f7e6d2ccea08fe054af9eb3e8b6b06313d5128a63bbc74b5b",
+      "arrays.npz": "71e5054a1717b89a4138e22a9edb626f0d19b6521c7c8418845e54312ff4bf9b"
+    },
+    "unseen_pert_cell": {
+      "metadata.json": "efaed731b15b0dd0626cf2023ffab1e1e1a08810f20521195e041045f2169400",
+      "genes.json": "3e9824304ecb3257f0bff8448eafc59db0293c9ef753548033bd3735272b7ed2",
+      "conditions.parquet": "642c1b29c024dcdf2dd047073c78057d88e854f886a1eaf20e36f303c8cb2249",
+      "arrays.npz": "56b7dfd71c556c2413440e8ed1d3bcf79584c34d1b9e94d3def91c0457cfa07b"
+    }
+  },
+  "extracted_files": {
+    "genes.json": {
+      "bytes": 179429,
+      "sha256": "3e9824304ecb3257f0bff8448eafc59db0293c9ef753548033bd3735272b7ed2"
+    },
+    "train_pbs.f32": {
+      "bytes": 3084723176,
+      "sha256": "69a03eed7c989d3cb86f437406341bbb1a4c8035289a3109f704bbe02637cd25"
+    },
+    "eval_pbs.f32": {
+      "bytes": 2463488940,
+      "sha256": "30b3771f6f5d113cc6e3b87ede754009e0147c845eb1bd12cfbf7108cf8f5f28"
+    },
+    "control_pbs_all.f32": {
+      "bytes": 133083728,
+      "sha256": "029cab4ccee59d6a81d647d0b3cfe2ed33667bc57ed518da0343e8f485f3760f"
+    },
+    "train_conditions.parquet": {
+      "bytes": 100678,
+      "sha256": "81f2efabef2adc7d620494b18184e2c872961ce6d38d22d406a6c1818fb60642"
+    },
+    "eval_conditions.parquet": {
+      "bytes": 80361,
+      "sha256": "cac9c6acb0d019db6fbbcfa21256818e33d24c0515e242d933e4240c7ff2da78"
+    },
+    "control_split.npz": {
+      "bytes": 364726,
+      "sha256": "4eb4098a4f57d06bd13a0f59727ab038ddfbfd75f5202da351bb74e3a657d265"
+    },
+    "priors.npz": {
+      "bytes": 9474282,
+      "sha256": "5d9fe3bfe14698de5025a2b8e44c56da71eea980da01edeaf8fab3f40b5c18e9"
+    },
+    "prior_names.json": {
+      "bytes": 6696,
+      "sha256": "f3b3b1011ecda6856538b715aabd112e9abbcdc6970b000cb000ec51c11fa11b"
+    }
+  },
+  "n_genes": 18947,
+  "active_train_slots": [
+    0,
+    1,
+    2,
+    7
+  ]
+}

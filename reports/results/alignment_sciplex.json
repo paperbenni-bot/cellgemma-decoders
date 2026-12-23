@@ -1,0 +1,35 @@
+[
+  {
+    "dataset": "sciplex3",
+    "split": "unseen_drug",
+    "n_conditions": 780,
+    "prior_mode": "cell",
+    "prior_vs_hf_global_r": 0.8118,
+    "prior_vs_hf_global_cosine": 0.8115,
+    "prior_vs_hf_global_rel_l2": 0.7724,
+    "eval_mean_vs_hf_global_r": 0.7511,
+    "sciplex_unshifted_r": 0.0083
+  },
+  {
+    "dataset": "sciplex3",
+    "split": "unseen_moa",
+    "n_conditions": 12,
+    "prior_mode": "cell",
+    "prior_vs_hf_global_r": 0.8118,
+    "prior_vs_hf_global_cosine": 0.8115,
+    "prior_vs_hf_global_rel_l2": 0.7724,
+    "eval_mean_vs_hf_global_r": 0.1871,
+    "sciplex_unshifted_r": 0.0083
+  },
+  {
+    "dataset": "sciplex3",
+    "split": "unseen_pert_cell",
+    "n_conditions": 164,
+    "prior_mode": "pert",
+    "prior_vs_hf_global_r": 0.7686,
+    "prior_vs_hf_global_cosine": 0.7684,
+    "prior_vs_hf_global_rel_l2": 0.8085,
+    "eval_mean_vs_hf_global_r": 0.6592,
+    "sciplex_unshifted_r": 0.0046
+  }
+]

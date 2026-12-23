@@ -1,0 +1,232 @@
+{
+  "dataset": "sciplex3",
+  "source": "NCBI GEO GSE139944 / GSM4150378 (raw .gz files)",
+  "loader": "geo_gz",
+  "reproduction_commit": "78083b1141a4c755b004719743bd5495bda8b6f6",
+  "split_manifest": "/home/bioarmbox/stuff/cellgemma-reproduction/splits/cellgemma_splits.json",
+  "split_manifest_sha256": "e6a45297e6322fc3649ea655ded5b42349213e2f43cc7da3d1257ac87a5b0244",
+  "seed": 20261201,
+  "pseudobulk_k": 10,
+  "target_sum": 1063.0,
+  "deg_stat": "wilcoxon",
+  "deg_threshold": 3.7,
+  "n_genes": 18947,
+  "genes_order": "clean unshifted official sciplex decoder vocabulary; +1 shift NOT baked",
+  "official_decoder_shift": "+1 index shift isolated to official-decoder evaluation only",
+  "n_cells_total_filtered_cell_lines": 762795,
+  "n_cells_control_vehicle": 17578,
+  "n_control_pbs": 1756,
+  "n_control_pbs_by_cell_line": {
+    "A549": 585,
+    "K562": 393,
+    "MCF7": 778
+  },
+  "control_half_a_count": 877,
+  "control_half_b_count": 879,
+  "half_a_by_cell_line": {
+    "A549": 292,
+    "K562": 196,
+    "MCF7": 389
+  },
+  "half_b_by_cell_line": {
+    "A549": 293,
+    "K562": 197,
+    "MCF7": 389
+  },
+  "n_train_conditions": 1286,
+  "n_train_cells": 412702,
+  "n_train_pbs": 40702,
+  "n_eval_conditions": 956,
+  "n_eval_cells": 329448,
+  "n_eval_pbs": 32505,
+  "eval_counts": {
+    "unseen_drug": 780,
+    "unseen_moa": 12,
+    "unseen_pert_cell": 164
+  },
+  "eval_pbs_by_split": {
+    "unseen_drug": 26027,
+    "unseen_moa": 331,
+    "unseen_pert_cell": 6147
+  },
+  "eval_prior_modes_by_split": {
+    "unseen_drug": {
+      "cell": 780
+    },
+    "unseen_moa": {
+      "cell": 12
+    },
+    "unseen_pert_cell": {
+      "pert": 164
+    }
+  },
+  "train_by_cell_line": {
+    "K562": 436,
+    "MCF7": 426,
+    "A549": 424
+  },
+  "train_conditions_by_cell_line": {
+    "K562": 436,
+    "MCF7": 426,
+    "A549": 424
+  },
+  "eval_by_cell_line": {
+    "A549": 324,
+    "MCF7": 320,
+    "K562": 312
+  },
+  "train_unique_compounds": 121,
+  "eval_unique_compounds": 103,
+  "n_train_prior_pert_keys": 121,
+  "active_train_slots": [
+    0,
+    1,
+    2,
+    7
+  ],
+  "slot6_present": false,
+  "prior_shapes": {
+    "delta_cell": [
+      3,
+      18947
+    ],
+    "delta_global": [
+      18947
+    ],
+    "delta_pert": [
+      121,
+      18947
+    ]
+  },
+  "prior_tables": {
+    "cell_keys": [
+      "A549",
+      "K562",
+      "MCF7"
+    ],
+    "n_pert_keys": 121,
+    "pert_key_examples": [
+      "inchi:AELCINSCMGFISI",
+      "inchi:AJRGHIGYPXNABY",
+      "inchi:AOCCBINRVIKJHY",
+      "inchi:AXRCEOKUDYDWLF",
+      "inchi:AYUNIORJHRXIBJ"
+    ]
+  },
+  "leakage_audit": {
+    "train_condition_ids": 1286,
+    "eval_condition_ids": 956,
+    "train_eval_condition_id_overlap": 0,
+    "train_eval_cell_drug_pair_overlap": 0,
+    "train_eval_cell_drug_dose_overlap": 0,
+    "train_eval_cell_index_overlap": 0,
+    "train_cells_total": 412702,
+    "eval_cells_total": 329448,
+    "control_cells_overlap": 0,
+    "control_half_a_count": 877,
+    "control_half_b_count": 879,
+    "control_half_overlap": 0,
+    "train_uses_control_half": "A (per-cell-line disjoint vehicle micro-pseudobulks)",
+    "eval_uses_control_half": "B (per-cell-line disjoint vehicle micro-pseudobulks)",
+    "priors_train_only": true,
+    "eval_used_in_prior_tables": 0,
+    "router_leakage_violations": 0
+  },
+  "verification_against_prepared_bundles": {
+    "unseen_drug": {
+      "n_conditions": 780,
+      "m_samples": 16,
+      "max_abs_true_treated_mean_diff": 0.0,
+      "max_abs_true_ctrl_mean_diff": 0.0,
+      "max_abs_prior_delta_diff": 0.0,
+      "max_abs_sampled_ctrls_diff": 0.0,
+      "max_abs_sampled_baselines_diff": 0.0
+    },
+    "unseen_moa": {
+      "n_conditions": 12,
+      "m_samples": 16,
+      "max_abs_true_treated_mean_diff": 0.0,
+      "max_abs_true_ctrl_mean_diff": 0.0,
+      "max_abs_prior_delta_diff": 0.0,
+      "max_abs_sampled_ctrls_diff": 0.0,
+      "max_abs_sampled_baselines_diff": 0.0
+    },
+    "unseen_pert_cell": {
+      "n_conditions": 164,
+      "m_samples": 16,
+      "max_abs_true_treated_mean_diff": 0.0,
+      "max_abs_true_ctrl_mean_diff": 0.0,
+      "max_abs_prior_delta_diff": 0.0,
+      "max_abs_sampled_ctrls_diff": 0.0,
+      "max_abs_sampled_baselines_diff": 0.0
+    }
+  },
+  "verification_m_samples_default": 16,
+  "raw_files": {
+    "GSM4150378_sciPlex3_A549_MCF7_K562_screen_UMI.count.matrix.gz": {
+      "bytes": 3096224606,
+      "sha256": "7d632716aa6ed0fc1780996003d0abc440ff78340609bceaaa4c8ade9345d00a"
+    },
+    "GSM4150378_sciPlex3_A549_MCF7_K562_screen_cell.annotations.txt.gz": {
+      "bytes": 2770264,
+      "sha256": "5db11591747a49f07ceb90a070971d60816591911f1022171adba7d8d032f379"
+    },
+    "GSM4150378_sciPlex3_A549_MCF7_K562_screen_gene.annotations.txt.gz": {
+      "bytes": 806168,
+      "sha256": "fbe43028cfb75dc5ebf383cbbbb100da6b51e7be8e2e74f6354f7c59b9fda7c2"
+    },
+    "GSM4150378_sciPlex3_pData.txt.gz": {
+      "bytes": 84673357,
+      "sha256": "860ba5c21846e2cfe97c39c805895982ef9db4b108cdf8b841a4a91be65024c2"
+    }
+  },
+  "source_info": {
+    "upstream": "NCBI GEO GSE139944 / GSM4150378",
+    "loader": "geo_gz",
+    "aligned_genes": 18947,
+    "sciplex_gene_index_shift_baked": false,
+    "disjoint_vehicle_halves": true,
+    "h5ad_present": false
+  },
+  "files": {
+    "genes.json": {
+      "bytes": 179429,
+      "sha256": "3e9824304ecb3257f0bff8448eafc59db0293c9ef753548033bd3735272b7ed2"
+    },
+    "train_pbs.f32": {
+      "bytes": 3084723176,
+      "sha256": "69a03eed7c989d3cb86f437406341bbb1a4c8035289a3109f704bbe02637cd25"
+    },
+    "eval_pbs.f32": {
+      "bytes": 2463488940,
+      "sha256": "30b3771f6f5d113cc6e3b87ede754009e0147c845eb1bd12cfbf7108cf8f5f28"
+    },
+    "control_pbs_all.f32": {
+      "bytes": 133083728,
+      "sha256": "029cab4ccee59d6a81d647d0b3cfe2ed33667bc57ed518da0343e8f485f3760f"
+    },
+    "train_conditions.parquet": {
+      "bytes": 100678,
+      "sha256": "81f2efabef2adc7d620494b18184e2c872961ce6d38d22d406a6c1818fb60642"
+    },
+    "eval_conditions.parquet": {
+      "bytes": 80361,
+      "sha256": "cac9c6acb0d019db6fbbcfa21256818e33d24c0515e242d933e4240c7ff2da78"
+    },
+    "control_split.npz": {
+      "bytes": 364726,
+      "sha256": "4eb4098a4f57d06bd13a0f59727ab038ddfbfd75f5202da351bb74e3a657d265"
+    },
+    "priors.npz": {
+      "bytes": 9474282,
+      "sha256": "5d9fe3bfe14698de5025a2b8e44c56da71eea980da01edeaf8fab3f40b5c18e9"
+    },
+    "prior_names.json": {
+      "bytes": 6696,
+      "sha256": "f3b3b1011ecda6856538b715aabd112e9abbcdc6970b000cb000ec51c11fa11b"
+    }
+  },
+  "generated_at_utc": "2026-12-23T13:49:16Z",
+  "wall_seconds": 440.8966019153595,
+  "wall_seconds_pb_generation": 68.31340384483337
+}
