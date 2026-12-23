@@ -397,6 +397,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
         choices=["official", "dedup", "signclamp", "halfrank"],
     )
     p.add_argument("--m-samples", type=int, default=None)
+    p.add_argument(
+        "--conditions",
+        nargs="*",
+        default=None,
+        help="Condition indices or IDs for partial scoring.",
+    )
     p.add_argument("--allow-incomplete", action="store_true")
     p.add_argument("--n-boot", type=int, default=10000)
     p.add_argument("--bootstrap-seed", type=int, default=20261223)
@@ -420,6 +426,26 @@ def main(argv: list[str] | None = None) -> int:
     args = build_arg_parser().parse_args(argv)
     bundle = load_bundle(args.bundle_dir)
     records = load_generation_records(args.generations)
+    if args.conditions:
+        all_cids = bundle.conditions["condition_id"].astype(str).tolist()
+        perts = (
+            bundle.conditions.get("pert_id", bundle.conditions["condition_id"])
+            .astype(str)
+            .tolist()
+        )
+        keep: set[str] = set()
+        for raw in args.conditions:
+            token = str(raw).strip()
+            if token.isdigit() and 0 <= int(token) < bundle.n_conditions:
+                keep.add(all_cids[int(token)])
+            else:
+                matches = {
+                    cid for cid, pert in zip(all_cids, perts) if token in (cid, pert)
+                }
+                if not matches:
+                    raise ValueError(f"Condition {token!r} not found in bundle")
+                keep.update(matches)
+        records = {k: v for k, v in records.items() if k[0] in keep}
     out_dir = args.output_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     bundle_manifest = bundle.manifest()
