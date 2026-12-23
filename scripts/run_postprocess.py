@@ -241,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
                 "-c",
                 repro_script,
                 "--prepared-dir",
-                str(bundle_dir),
+                str(bundle_dir.parent.parent),
                 "--pred-dir",
                 str(pred_root),
                 "--model-name",
