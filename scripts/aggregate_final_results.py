@@ -16,7 +16,6 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
-import time
 from pathlib import Path
 
 import numpy as np
@@ -261,8 +260,6 @@ def main() -> int:
     for meta_path in sorted(args.decoder_root.rglob("decoder_metadata.json")):
         meta = json.loads(meta_path.read_text())
         dec_dir = meta_path.parent
-        run_path = dec_dir / "run_summary.json"
-        run = json.loads(run_path.read_text()) if run_path.exists() else {}
         hp = meta.get("hyperparameters", {})
         files = {}
         for f in dec_dir.iterdir():
@@ -355,6 +352,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    import argparse
-
     sys.exit(main())

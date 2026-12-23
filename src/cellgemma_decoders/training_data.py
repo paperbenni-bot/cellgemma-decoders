@@ -424,12 +424,12 @@ def build_training_dataset(
             str(k): float(v / n_rows) if n_rows else 0.0 for k, v in sorted(slot_rows.items())
         },
         "slot_sequences": {str(k): int(v) for k, v in sorted(slot_sequences.items())},
-        "feature_means": [float(v) for v in features.mean(axis=0)] if n_rows else [],
-        "feature_vars": [float(v) for v in features.var(axis=0)] if n_rows else [],
-        "x_base_mean": float(x_base_arr.mean()) if n_rows else 0.0,
-        "x_base_var": float(x_base_arr.var()) if n_rows else 0.0,
-        "target_mean": float(target_arr.mean()) if n_rows else 0.0,
-        "target_abs_mean": float(np.abs(target_arr).mean()) if n_rows else 0.0,
+        "feature_means": [float(v) for v in features.mean(axis=0, dtype=np.float64)] if n_rows else [],
+        "feature_vars": [float(v) for v in features.var(axis=0, dtype=np.float64)] if n_rows else [],
+        "x_base_mean": float(x_base_arr.mean(dtype=np.float64)) if n_rows else 0.0,
+        "x_base_var": float(x_base_arr.var(dtype=np.float64)) if n_rows else 0.0,
+        "target_mean": float(target_arr.mean(dtype=np.float64)) if n_rows else 0.0,
+        "target_abs_mean": float(np.abs(target_arr).mean(dtype=np.float64)) if n_rows else 0.0,
         "wall_seconds": time.time() - t0,
         "rows_per_condition_slot": cond_slot_rows,
     }

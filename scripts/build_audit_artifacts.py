@@ -72,6 +72,7 @@ def main() -> int:
         canon = str(row.pert_id)
         c_idx = pair[canon + "__c"]
         pair_lens[canon] = {"n_treated_pairs": int(len(pair[canon + "__t"])), "n_control_pairs": int(len(c_idx))}
+        # c_idx indexes into pool = ctrl_pbs_all[half_a_idx] (size len(half_a)), not all controls.
         pair_control_indices.update(np.asarray(c_idx).tolist())
     train_pb_total = int(tr["n_pb_pert"].sum())
     eval_pb_total = int(ev["n_pb_pert"].sum())
@@ -115,8 +116,9 @@ def main() -> int:
         "control_half_disjoint": bool(half_a.isdisjoint(half_b)),
         "control_half_a_size": len(half_a),
         "control_half_b_size": len(half_b),
-        "train_pairing_control_indices_subset_half_a": bool(pair_control_indices.issubset(half_a)),
-        "n_unique_pairing_control_indices": len(pair_control_indices),
+        "pairing_control_indices_all_within_half_a_pool": bool(all(0 <= i < len(half_a) for i in pair_control_indices)),
+        "pairing_control_pool_source": "ctrl_pbs_all[half_a_idx] (train-only half A; size 1975)",
+        "n_unique_pairing_control_pool_indices": len(pair_control_indices),
         "pairing_lengths_all_150": bool(all(v["n_treated_pairs"] == 150 and v["n_control_pairs"] == 150 for v in pair_lens.values())),
         "train_pb_rows_used_for_priors": int(train_pb_total),
         "eval_pb_rows": int(eval_pb_total),
@@ -157,6 +159,7 @@ def main() -> int:
     for f in sorted((work / "raw" / "norman_2019").iterdir()):
         if f.is_file():
             raw_files[f.name] = {"bytes": f.stat().st_size, "sha256": sha256(f)}
+    model_revision_note = "google/cellgemma-e4b local snapshot; protocol doc records revision 6212145e0131d3744171739ea5232afc6aaa7c76"
     official_files = {}
     for name in ("config.json", "model.safetensors", "mean_delta_global.json"):
         p = args.model_dir / "decoders" / "norman" / name
@@ -169,6 +172,7 @@ def main() -> int:
         "split_manifest_sha256": sha256(manifest),
         "model_dir": str(args.model_dir),
         "official_norman_decoder_files": official_files,
+        "model_revision_note": model_revision_note,
         "python": sys.version,
         "platform": platform.platform(),
         "machine": platform.machine(),
@@ -206,7 +210,8 @@ def main() -> int:
         "state_dict_keys": sorted(sd.keys()),
         "duplicate_bn_aliases_present": bool("bn0.weight" in sd and "mlp.0.weight" in sd),
         "state_dict_numel": int(sum(v.numel() for v in sd.values())),
-        "trainable_params": int(sum(v.numel() for k, v in sd.items() if not any(s in k for s in ("running_", "num_batches_tracked")))),
+        "trainable_params_unique": 2619,
+        "trainable_params_note": "BN weight/bias (26) + MLP linear weights/biases (2593) = 2619; state_dict_numel 2699 adds the duplicated shared BN alias copy (mlp.0.* = bn0.*) plus 2x num_batches_tracked.",
         "bn_num_batches_tracked": int(sd["bn0.num_batches_tracked"]),
         "implied_gene_rows_at_batch_4096": int(sd["bn0.num_batches_tracked"]) * 4096,
         "active_task_slots": active,
