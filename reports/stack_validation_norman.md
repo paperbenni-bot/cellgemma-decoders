@@ -1,6 +1,6 @@
 # CellGemma inference-stack validation: `norman/both_genes_unseen` (N=10, slot 2 `cell` prior, M=16)
 
-**Report generated (UTC):** 2026-12-23T13:25:54Z  
+**Report generated (UTC):** 2026-12-23T13:27:16Z  
 **Branch:** `stack-validation` (not merged into `main`)  
 **Worktree:** `/home/bioarmbox/stuff/cellgemma-decoders-stack`  
 **Shared work data:** `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/`
