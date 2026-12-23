@@ -206,4 +206,4 @@ protocol/provenance clarifications are included in
 - All custom decoder artifacts are stored outside git under
   `$WORK/decoder/norman_custom/<variant>/<run>/` with `config.json`, `model.safetensors`,
   `mean_delta_global.json` (train-only), `decoder_metadata.json`, `run_summary.json`, and `loss_curve.csv`.
-- No LLM generation is performed in this workstream; decoder-only oracle evaluation uses ground-truth held-out serialized residual sequences.
+- The decoder-training workstreams perform no LLM generation; decoder-only oracle evaluation uses ground-truth held-out serialized residual sequences. LLM generation is used only in the separate inference-stack validation (`src/cellgemma_stack/`) for `norman/both_genes_unseen`.
