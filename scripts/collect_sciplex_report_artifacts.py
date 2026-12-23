@@ -65,6 +65,32 @@ def main() -> int:
         ),
         (final_eval / "ablation_a50_vs_a1.csv", res / "sciplex_ablation_a50_vs_a1.csv"),
         (final_eval / "ablation_a50_vs_a1.json", res / "sciplex_ablation_a50_vs_a1.json"),
+        (
+            final_eval / "ablation_zerodrop_vs_zeroup.csv",
+            res / "sciplex_ablation_zerodrop_vs_zeroup.csv",
+        ),
+        (
+            final_eval / "ablation_zerodrop_vs_zeroup.json",
+            res / "sciplex_ablation_zerodrop_vs_zeroup.json",
+        ),
+        (final_eval / "baselines_metrics.csv", res / "sciplex_baselines_metrics.csv"),
+        (final_eval / "baselines_metrics.json", res / "sciplex_baselines_metrics.json"),
+        (
+            final_eval / "cluster_bootstrap_sensitivity.csv",
+            res / "sciplex_cluster_bootstrap_sensitivity.csv",
+        ),
+        (
+            final_eval / "cluster_bootstrap_sensitivity.json",
+            res / "sciplex_cluster_bootstrap_sensitivity.json",
+        ),
+        (
+            final_eval / "baseline_paired_diff_vs_xbase.csv",
+            res / "sciplex_baseline_paired_diff_vs_xbase.csv",
+        ),
+        (
+            final_eval / "baseline_paired_diff_vs_xbase.json",
+            res / "sciplex_baseline_paired_diff_vs_xbase.json",
+        ),
         (final_eval / "slot_diagnostics.csv", res / "sciplex_slot_diagnostics.csv"),
         (final_eval / "slot_diagnostics.json", res / "sciplex_slot_diagnostics.json"),
         (final_eval / "training_runs.csv", res / "sciplex_training_runs.csv"),
@@ -124,7 +150,11 @@ def main() -> int:
         summ_path = final_eval / "oracle_metrics_primary.csv"
         if summ_path.exists():
             s = pd.read_csv(summ_path)
-            variants = [v for v in ["official", "a50", "a1", "cm1", "cm150", "drop"] if v in set(s["variant"])]
+            variants = [
+                v
+                for v in ["official", "a50", "a1", "cm1", "cm150", "drop"]
+                if v in set(s["variant"])
+            ]
             splits = ["unseen_drug", "unseen_moa", "unseen_pert_cell"]
             metrics = [("r2_seq", "R2 seq-gene"), ("r_res", "residual r"), ("sign_acc", "sign accuracy")]
             fig, axes = plt.subplots(1, 3, figsize=(16, 4))

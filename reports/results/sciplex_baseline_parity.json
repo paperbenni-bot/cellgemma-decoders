@@ -1,6 +1,8 @@
 {
   "leaderboard": "/home/bioarmbox/stuff/cellgemma-decoders-work/sciplex/outputs/mean_shift/leaderboard.json",
   "tolerance": 0.004,
+  "scope": "Parity check covers reproduction RESULTS.md SciPlex columns (prior delta / bundle prior pop+pair / n) and cg_pop vs ms_paired only. It does NOT assert parity with Paper MS/CG/UB metrics; ub_hvf is displayed for reference and differs from Paper UB (e.g. unseen_moa 0.7797 vs 0.825, -0.045) due to reconstructed split/implementation.",
+  "paper_metric_parity_checked": false,
   "splits": {
     "unseen_drug": {
       "expected_reproduction_results_md": {

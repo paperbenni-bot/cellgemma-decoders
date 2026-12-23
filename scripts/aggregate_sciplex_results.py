@@ -163,6 +163,14 @@ def main() -> int:
             if s:
                 rows.append({"variant": variant, "split": split, "metric": metric, **s})
     summary_df = pd.DataFrame(rows)
+    baseline_metrics_path = args.eval_dir / "baselines_metrics.csv"
+    if baseline_metrics_path.exists():
+        baseline_df = pd.read_csv(baseline_metrics_path)
+        for col in summary_df.columns:
+            if col not in baseline_df.columns:
+                baseline_df[col] = None
+        baseline_df = baseline_df[summary_df.columns]
+        summary_df = pd.concat([summary_df, baseline_df], ignore_index=True)
     summary_df.to_csv(out / "oracle_metrics_primary.csv", index=False)
     (out / "oracle_metrics_primary.json").write_text(
         json.dumps(summary_df.to_dict(orient="records"), indent=2) + "\n"
@@ -246,6 +254,47 @@ def main() -> int:
     abl_df = pd.DataFrame(ablation_rows)
     abl_df.to_csv(out / "ablation_a50_vs_a1.csv", index=False)
     (out / "ablation_a50_vs_a1.json").write_text(json.dumps(abl_df.to_dict(orient="records"), indent=2) + "\n")
+
+    # ---- zero-drop vs zero-up alpha=50 ablation ----
+    zd_rows = []
+    if {"drop", "a50"}.issubset(set(primary["variant"])):
+        drop_df = primary[primary["variant"] == "drop"]
+        up_df = primary[primary["variant"] == "a50"]
+        for split in (*SCIPLEX_SPLITS, "ALL"):
+            if split == "ALL":
+                ds = drop_df.groupby(["split", "condition_id"])[PRIMARY_METRICS].mean()
+                us = up_df.groupby(["split", "condition_id"])[PRIMARY_METRICS].mean()
+            else:
+                ds = drop_df[drop_df.split == split].groupby("condition_id")[PRIMARY_METRICS].mean()
+                us = up_df[up_df.split == split].groupby("condition_id")[PRIMARY_METRICS].mean()
+            for metric in PRIMARY_METRICS:
+                if metric not in ds or metric not in us:
+                    continue
+                idx = ds.index.intersection(us.index)
+                d = (ds.loc[idx, metric] - us.loc[idx, metric]).to_numpy(dtype=np.float64)
+                d = d[np.isfinite(d)]
+                if d.size == 0:
+                    continue
+                lo, hi = bootstrap_ci(d, n_boot=args.n_boot, seed=9876)
+                zd_rows.append(
+                    {
+                        "comparison": "zerodrop_minus_zeroup_a50",
+                        "split": split,
+                        "metric": metric,
+                        "mean_diff": float(d.mean()),
+                        "sem_diff": float(d.std(ddof=1) / np.sqrt(d.size)) if d.size > 1 else 0.0,
+                        "ci95_low": lo,
+                        "ci95_high": hi,
+                        "n_conditions": int(d.size),
+                        "n_drop_gt_up": int(np.sum(d > 0)),
+                        "n_up_gt_drop": int(np.sum(d < 0)),
+                    }
+                )
+    zd_df = pd.DataFrame(zd_rows)
+    zd_df.to_csv(out / "ablation_zerodrop_vs_zeroup.csv", index=False)
+    (out / "ablation_zerodrop_vs_zeroup.json").write_text(
+        json.dumps(zd_df.to_dict(orient="records"), indent=2) + "\n"
+    )
 
     # ---- slot diagnostics ----
     diag_rows_out = []
@@ -333,6 +382,7 @@ def main() -> int:
                 "summary_rows": int(len(summary_df)),
                 "paired_rows": int(len(paired_df)),
                 "ablation_rows": int(len(abl_df)),
+                "zerodrop_ablation_rows": int(len(zd_df)),
                 "slot_diag_rows": int(len(diag_df)),
                 "training_runs": int(len(runs_df)),
             },

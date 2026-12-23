@@ -399,8 +399,9 @@ def build_training_dataset(
             for slot, prior_full in slots:
                 x_base = np.maximum(0.0, ctrl_mean + prior_full.astype(np.float64)).astype(np.float32)
                 delta = (ybar - x_base.astype(np.float64)).astype(np.float32)
-                # For single-condition compounds slot 1 prior == own condition delta;
-                # x_base equals max(0, ybar) so residual is zero. Keep literal behavior.
+                # Keep literal train-only prior behavior for all slots. Every train
+                # prior_pert_key covers 4-12 conditions, so slot-1 residuals are
+                # generally nonzero (only 17/260,983 slot-1 rows are exact zeros).
                 sf = build_sequence_features(
                     delta,
                     x_base,

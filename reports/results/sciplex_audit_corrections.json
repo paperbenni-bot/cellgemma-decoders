@@ -1,0 +1,114 @@
+{
+  "audit_reference": {
+    "report": "reports/independent_audit_sciplex.md",
+    "branch": "audit-sciplex-decoder",
+    "commit": "fc99b74",
+    "summary_json": "reports/audit_sciplex/independent_audit_summary.json",
+    "audited_commit": "19ad31c"
+  },
+  "verdict": "Credible, leakage-clean, reproducible decoder-only validation on reconstructed splits with documented protocol deviations; no high/critical integrity, leakage, shift, artifact or fabrication defect. Report corrected for omitted baselines, zero-policy magnitude, effective-unit/pairing caveats, numeric/wording errors, and provenance caveats.",
+  "corrections": [
+    {
+      "id": "F1",
+      "severity": "Medium",
+      "status": "addressed",
+      "title": "Expression-reconstruction tables omitted x_base and split-mean baselines",
+      "applied": "Added x_base-only, split-mean-profile, transductive split-mean-delta-on-control and ctrl_only baseline rows per split to the report (§4.3, §6.1, §7) and results; realigned paired baseline comparisons vs x_base; qualified official sequence COD trailing x_base on unseen_drug/unseen_pert_cell with paired CIs spanning 0, official full/top-100 beating x_base, custom alpha=50 beating x_base significantly on all three expression metrics/splits, and the transductive split-mean-delta MoA N=12 single-drug caveat.",
+      "artifacts": [
+        "reports/results/sciplex_baselines_metrics.csv",
+        "reports/results/sciplex_baselines_metrics.json",
+        "reports/results/sciplex_baseline_paired_diff_vs_xbase.csv",
+        "reports/results/sciplex_baseline_paired_diff_vs_xbase.json",
+        "reports/results/sciplex_oracle_metrics_primary.csv",
+        "reports/results/sciplex_oracle_metrics_primary.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "Medium",
+      "status": "addressed",
+      "title": "Zero->up training slab distortion understated; train up vs eval drop mismatch",
+      "applied": "Documented 3,323,586/27,664,198 (12.01%) exact-zero targets labeled is_up=1 with target 0; slot-0 2,075,686/6,785,558 (30.59%) zeros; feature/rank/target impact; drop slab retains 24,340,612 rows and slot-0 share 19.35% (corrected from ~21%); evaluation drop footprint is 5/163,086 gene rows (0.0031%, all unseen_pert_cell). Built the zero-drop slab (same OT pairing cache/caps) and trained 3 alpha=50 seeds on CPU; drop ablation raises sign accuracy to 99.7/100.0/98.2% but overprediction ratio to 1.30/1.18/1.06, leaves R2_full/top100 unchanged, and gives unstable unseen_drug sequence COD (0.0535 vs 0.7817 up; seed means -0.068/0.150/0.079), confirming training-policy sensitivity; primary zero->up retained with caveats.",
+      "artifacts": [
+        "reports/results/dataset_metadata_per_pb_ot_cap26_27_drop.json",
+        "reports/results/sciplex_ablation_zerodrop_vs_zeroup.csv",
+        "reports/results/sciplex_ablation_zerodrop_vs_zeroup.json",
+        "reports/results/sciplex_oracle_metrics_primary.csv",
+        "reports/results/sciplex_training_runs.csv"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "Medium",
+      "status": "addressed",
+      "title": "Effective split units / pseudoreplication understated",
+      "applied": "Documented unseen_moa N=12 = one compound Lapatinib (one MoA) x 3 cell lines x 4 doses; unseen_pert_cell N=164 = 41 cell-drug pairs x 4 doses; unseen_drug N=780 = 65 drugs x 3 lines x 4 doses; condition bootstrap ignores clustering. Added cluster-aware bootstrap sensitivity (drug clusters for unseen_drug, pair clusters for unseen_pert_cell, degenerate single cluster for unseen_moa).",
+      "artifacts": [
+        "reports/results/sciplex_cluster_bootstrap_sensitivity.csv",
+        "reports/results/sciplex_cluster_bootstrap_sensitivity.json"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "Low",
+      "status": "addressed",
+      "title": "Pairing replacement/duplication magnitude not reported",
+      "applied": "Documented 696/1,286 (54.1%) train conditions using treated replacement to cap 27 (median 26, min 2, max 86; 624 <26) and 32,386/136,316 (23.76%) duplicate treated sequence slots after 26/26/27/27 caps; controls remain distinct; row-budget/slot match is heuristic.",
+      "artifacts": [
+        "reports/decoder_training_sciplex.md"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "Low",
+      "status": "addressed",
+      "title": "Report numeric/wording/interpretation errors",
+      "applied": "Fixed §7 custom a50 drug sequence r=0.9833 (0.946 is r_res), per-split labels and r2 values; condition-mean sign range 87.6-89.8%; paired-table CIs realigned to committed CSV; dose intersections corrected to (cell line, drug, dose) triples; slot-7 diagnostics relabeled as slot7+global-prior with same-prior sanity convention values noted; shifted/unshifted max diff 1.45e-6 sign_acc / 1.22e-6 r2_seq due to TSPAN6 DE in 2/956 conditions (max per-condition r2_seq diff 0.00119), not general invariance; narrowed 'no significant official advantage' (tiny signed bias_full exception and lower frac_overpred due to under-scaling); removed references to uncommitted scratch probes.",
+      "artifacts": [
+        "reports/decoder_training_sciplex.md",
+        "reports/results/sciplex_paired_diff_official_minus_custom.csv",
+        "reports/results/sciplex_paired_diff_official_minus_custom.json"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "Low",
+      "status": "addressed",
+      "title": "Protocol/provenance caveats not explicit",
+      "applied": "Added BN momentum-0.1 EMA and batch-4096/1-epoch/no-accumulation row-budget caveats; random-permutation micro-pseudobulking vs paper PCA-balanced k-means; full control-half DE pools; baseline parity is reproduction-column parity only, not Paper MS/CG/UB (ub_hvf MoA 0.7797 vs Paper 0.825). Refreshed environment_versions repo_commit from pre-SciPlex b91129e to SciPlex base 19ad31c and added audit reference and corrections summary.",
+      "artifacts": [
+        "reports/results/sciplex_environment_versions.json",
+        "reports/results/sciplex_baseline_parity.json",
+        "reports/results/sciplex_audit_corrections.json"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "Low",
+      "status": "addressed",
+      "title": "Stale code comment about condition-mean slot-1 collapse",
+      "applied": "Corrected training_data_sciplex.py comment; no numeric change. All 121 train perturbation prior keys cover 4-12 conditions; condition-mean slab has 18/1,043,932 exact-zero targets (17 in slot1, 1 in slot7).",
+      "artifacts": [
+        "src/cellgemma_decoders/training_data_sciplex.py"
+      ]
+    }
+  ],
+  "new_artifacts": [
+    "scripts/evaluate_sciplex_baselines.py",
+    "scripts/cluster_bootstrap_sciplex.py",
+    "reports/results/sciplex_baselines_metrics.csv",
+    "reports/results/sciplex_baselines_metrics.json",
+    "reports/results/sciplex_baseline_paired_diff_vs_xbase.csv",
+    "reports/results/sciplex_baseline_paired_diff_vs_xbase.json",
+    "reports/results/sciplex_cluster_bootstrap_sensitivity.csv",
+    "reports/results/sciplex_cluster_bootstrap_sensitivity.json",
+    "reports/results/sciplex_ablation_zerodrop_vs_zeroup.csv",
+    "reports/results/sciplex_ablation_zerodrop_vs_zeroup.json",
+    "reports/results/sciplex_audit_corrections.json"
+  ],
+  "verification": {
+    "ruff": "uvx ruff check src scripts tests (clean)",
+    "pytest": "pytest tests -q (16 passed)",
+    "report_json_csv_consistency": "Paired CIs and metrics regenerated from committed CSVs; baseline and zero-drop ablation rows included in report and primary result files."
+  }
+}

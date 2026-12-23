@@ -126,6 +126,83 @@ def main() -> int:
             in ("r2_seq", "r_res", "r_delta_full", "sign_acc", "overpred_ratio", "rmse_seq", "r2_full", "r_top100", "r2_top100")
         }
 
+    zd_p = res / "sciplex_ablation_zerodrop_vs_zeroup.csv"
+    if zd_p.exists():
+        df = pd.read_csv(zd_p)
+        out["ablation_zerodrop_minus_zeroup"] = {
+            f"{r['split']}|{r['metric']}": {
+                "mean_diff": float(r["mean_diff"]),
+                "sem": float(r["sem_diff"]),
+                "ci95": [float(r["ci95_low"]), float(r["ci95_high"])],
+                "n_drop_gt_up": int(r["n_drop_gt_up"]),
+                "n_up_gt_drop": int(r["n_up_gt_drop"]),
+                "n": int(r["n_conditions"]),
+            }
+            for r in df.to_dict("records")
+            if str(r["metric"])
+            in (
+                "r2_seq",
+                "r_res",
+                "r_delta_full",
+                "sign_acc",
+                "overpred_ratio",
+                "rmse_seq",
+                "r2_full",
+                "r_top100",
+                "r2_top100",
+            )
+        }
+
+    bm_p = res / "sciplex_baselines_metrics.csv"
+    if bm_p.exists():
+        df = pd.read_csv(bm_p)
+        out["baselines"] = {}
+        for (variant, split), sub in df.groupby(["variant", "split"]):
+            out["baselines"].setdefault(str(variant), {})[str(split)] = {
+                str(r["metric"]): {
+                    "mean": float(r["mean"]),
+                    "sem": float(r["sem"]),
+                    "ci95": [float(r["ci95_low"]), float(r["ci95_high"])],
+                    "n": int(r["n_conditions"]),
+                }
+                for r in sub.to_dict("records")
+                if str(r["metric"])
+                in ("r_full", "r2_full", "r_seq", "r2_seq", "r_top100", "r2_top100", "r_res", "sign_acc", "rmse_seq")
+            }
+
+    bp_p = res / "sciplex_baseline_paired_diff_vs_xbase.csv"
+    if bp_p.exists():
+        df = pd.read_csv(bp_p)
+        out["baseline_paired_diff_vs_xbase"] = {
+            f"{r['variant']}|{r['split']}|{r['metric']}": {
+                "mean_diff": float(r["mean_diff"]),
+                "sem": float(r["sem_diff"]),
+                "ci95": [float(r["ci95_low"]), float(r["ci95_high"])],
+                "n_variant_gt_base": int(r["n_variant_gt_base"]),
+                "n_base_gt_variant": int(r["n_base_gt_variant"]),
+                "n": int(r["n_conditions"]),
+            }
+            for r in df.to_dict("records")
+            if str(r["metric"]) in ("r2_full", "r2_seq", "r2_top100", "rmse_seq")
+        }
+
+    cb_p = res / "sciplex_cluster_bootstrap_sensitivity.json"
+    if cb_p.exists():
+        out["cluster_bootstrap_sensitivity"] = json.loads(cb_p.read_text())
+
+    out["independent_audit"] = {
+        "report": "reports/independent_audit_sciplex.md",
+        "branch": "audit-sciplex-decoder",
+        "commit": "fc99b74",
+        "summary_json": "reports/audit_sciplex/independent_audit_summary.json",
+        "corrections_file": "reports/results/sciplex_audit_corrections.json",
+        "verdict": (
+            "Credible, leakage-clean, reproducible; no high/critical defect. "
+            "Corrections applied for baselines, zero-policy distortion, effective "
+            "units/pairing, numeric/wording errors, and provenance caveats."
+        ),
+    }
+
     runs_p = res / "sciplex_training_runs.csv"
     if runs_p.exists():
         runs = pd.read_csv(runs_p)

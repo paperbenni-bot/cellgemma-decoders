@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-23T14:45:27Z",
+  "generated_at_utc": "2026-12-23T15:51:17Z",
   "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
   "platform": "Linux-6.8.12-1029-tegra-aarch64-with-glibc2.39",
   "machine": "aarch64",
-  "repo_commit": "b91129e67407871977b1c98c283754e13f6735a1",
+  "repo_commit": "19ad31c845fc7de1eb389859e0f3bbb972096520",
   "reproduction_commit": "78083b1141a4c755b004719743bd5495bda8b6f6",
   "reproduction_split_manifest_sha256": "e6a45297e6322fc3649ea655ded5b42349213e2f43cc7da3d1257ac87a5b0244",
   "packages": {
@@ -102,5 +102,13 @@
     1,
     2,
     7
-  ]
+  ],
+  "independent_audit": {
+    "report": "reports/independent_audit_sciplex.md",
+    "branch": "audit-sciplex-decoder",
+    "commit": "fc99b74",
+    "summary_json": "reports/audit_sciplex/independent_audit_summary.json",
+    "verdict": "Credible, leakage-clean, reproducible; no high/critical integrity, leakage, shift, artifact or fabrication defect. Corrections applied in the sciplex-decoder follow-up.",
+    "corrections_summary": "reports/results/sciplex_audit_corrections.json"
+  }
 }

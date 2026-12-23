@@ -152,26 +152,51 @@ MODEL=/home/bioarmbox/models/cellgemma/weights
 .venv/bin/python scripts/build_sciplex_audit_artifacts.py --repo . --work-dir $SW \
   --out-dir $SW/outputs/audit
 
-# 4) Training slabs + custom decoder runs (per-PB OT cap 26/26/27/27, zero->up; alpha=50/1)
+# 4) Training slabs + custom decoder runs (per-PB OT cap 26/26/27/27; zero->up primary, zero-drop ablation; alpha=50/1)
 .venv/bin/python -m cellgemma_decoders.training_data_sciplex \
   --work-dir $SW/prepared/sciplex_decoder \
   --out-dir $SW/decoder/sciplex_train_data/per_pb_ot_cap26_27_up \
   --mode per_pb --sample-cap 27 --sample-caps "0:26,1:26,2:27,7:27" \
   --pairing-method ot --zero-policy up
+.venv/bin/python -m cellgemma_decoders.training_data_sciplex \
+  --work-dir $SW/prepared/sciplex_decoder \
+  --out-dir $SW/decoder/sciplex_train_data/per_pb_ot_cap26_27_drop \
+  --mode per_pb --sample-cap 27 --sample-caps "0:26,1:26,2:27,7:27" \
+  --pairing-method ot --pairing-cache $SW/prepared/sciplex_decoder/train_pairing_ot_cap27.npz \
+  --zero-policy drop
 .venv/bin/python -m cellgemma_decoders.train \
   --data-dir $SW/decoder/sciplex_train_data/per_pb_ot_cap26_27_up \
   --work-dir $SW/prepared/sciplex_decoder \
   --out-dir $SW/decoder/sciplex_custom/asym_a50/per_pb_ot_cap26_27_up_seed0 \
   --variant asym_a50_per_pb --dataset sciplex3 --seed 0 --alpha 50 --device cpu
+# zero-drop ablation: seeds 0-2, variant zerodrop_a50_per_pb, data-dir per_pb_ot_cap26_27_drop
 
-# 5) Consolidated oracle evaluation + aggregation + report artifacts
+# 5) Consolidated oracle evaluation + baselines + aggregation + report artifacts
 .venv/bin/python scripts/run_final_evaluation_sciplex.py --prepared-dir $SW/prepared \
   --work-dir $SW/prepared/sciplex_decoder --decoder-root $SW/decoder/sciplex_custom \
   --out-dir $SW/outputs/final_eval --include-slot-diagnostics
+.venv/bin/python scripts/evaluate_sciplex_baselines.py --prepared-dir $SW/prepared \
+  --work-dir $SW/prepared/sciplex_decoder --out-dir $SW/outputs/final_eval
 .venv/bin/python scripts/aggregate_sciplex_results.py --eval-dir $SW/outputs/final_eval \
   --decoder-root $SW/decoder/sciplex_custom --work-dir $SW --out-dir $SW/outputs/final_eval
+.venv/bin/python scripts/cluster_bootstrap_sciplex.py \
+  --eval-primary $SW/outputs/final_eval/per_condition_metrics_primary.parquet \
+  --baselines-per-condition $SW/outputs/final_eval/baselines_per_condition.parquet \
+  --out-csv $SW/outputs/final_eval/cluster_bootstrap_sensitivity.csv \
+  --out-json $SW/outputs/final_eval/cluster_bootstrap_sensitivity.json
 .venv/bin/python scripts/collect_sciplex_report_artifacts.py --repo . --work-dir $SW
+.venv/bin/python scripts/summarize_sciplex_results.py --results-dir reports/results \
+  --out-json $SW/outputs/report_summary.json
+cp $SW/outputs/report_summary.json reports/results/sciplex_report_summary.json
 ```
+
+The SciPlex report has been corrected in response to the independent audit
+(`reports/independent_audit_sciplex.md`, branch `audit-sciplex-decoder` commit
+`fc99b74`): no-decoder baselines, zero-drop α=50 ablation, effective-unit /
+cluster-bootstrap caveats, pairing duplication rates, numeric/CI fixes, and
+protocol/provenance clarifications are included in
+`reports/decoder_training_sciplex.md` §10 and
+`reports/results/sciplex_audit_corrections.json`.
 
 ## Notes
 

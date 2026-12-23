@@ -239,6 +239,18 @@ def main() -> int:
         "extracted_files": mt.get("files", {}),
         "n_genes": n_genes,
         "active_train_slots": mt.get("active_train_slots", [0, 1, 2, 7]),
+        "independent_audit": {
+            "report": "reports/independent_audit_sciplex.md",
+            "branch": "audit-sciplex-decoder",
+            "commit": "fc99b74",
+            "summary_json": "reports/audit_sciplex/independent_audit_summary.json",
+            "verdict": (
+                "Credible, leakage-clean, reproducible; no high/critical integrity, "
+                "leakage, shift, artifact or fabrication defect. Corrections applied "
+                "in the sciplex-decoder follow-up."
+            ),
+            "corrections_summary": "reports/results/sciplex_audit_corrections.json",
+        },
     }
     (out / "environment_versions.json").write_text(json.dumps(env, indent=2) + "\n", encoding="utf-8")
 

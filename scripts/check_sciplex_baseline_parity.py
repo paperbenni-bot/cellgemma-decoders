@@ -50,7 +50,20 @@ def main() -> int:
     args = parser.parse_args()
     rows = json.loads(args.leaderboard.read_text())
     by_split = {str(r["split"]): r for r in rows if str(r.get("dataset")) == "sciplex3"}
-    out = {"leaderboard": str(args.leaderboard), "tolerance": args.tol, "splits": {}, "passed": True}
+    out = {
+        "leaderboard": str(args.leaderboard),
+        "tolerance": args.tol,
+        "scope": (
+            "Parity check covers reproduction RESULTS.md SciPlex columns "
+            "(prior delta / bundle prior pop+pair / n) and cg_pop vs ms_paired only. "
+            "It does NOT assert parity with Paper MS/CG/UB metrics; ub_hvf is "
+            "displayed for reference and differs from Paper UB (e.g. unseen_moa "
+            "0.7797 vs 0.825, -0.045) due to reconstructed split/implementation."
+        ),
+        "paper_metric_parity_checked": False,
+        "splits": {},
+        "passed": True,
+    }
     for split, exp in EXPECTED.items():
         if split not in by_split:
             raise RuntimeError(f"Missing split {split} in leaderboard")
