@@ -1,7 +1,7 @@
 # CellGemma inference-stack validation: `norman/both_genes_unseen` (N=10, slot 2 `cell` prior, M=16)
 
-**Report generated (UTC):** 2026-12-23T20:40:01Z  
-**Branch:** `stack-validation` (not merged into `main`)  
+**Report generated (UTC):** 2026-12-23T21:09:23Z  
+**Provenance:** originally generated on branch `stack-validation` (merged into `main` at `54bdd15`; independent audit merged at `543db5a`)  
 **Worktree:** `/home/bioarmbox/stuff/cellgemma-decoders-stack`  
 **Shared work data:** `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/`
 
@@ -68,7 +68,7 @@ Without the header, `top_k=1` runs differed (`repeat_identical_text=False`), i.e
 ### 4.1 Prepared `norman/both_genes_unseen` EvalBundle
 
 - Source: `/home/bioarmbox/stuff/cellgemma-decoders-work/prepared/norman/both_genes_unseen` (prepared by sibling workstream with `prepare_all --datasets norman --m-samples 16`; `READY` present). 10 conditions, 18,149 genes, M=16 sampled controls, train-only `cell` prior (slot 2), `eqm6_locked` tier; 101 train conditions (71 singles), 17,170 overlapping raw genes; split manifest SHA256 `e6a45297e6322fc3649ea655ded5b42349213e2f43cc7da3d1257ac87a5b0244`; `splits.audit_splits` PASSED (32 settings, 0 violations); `splits.verify_inversion` reproduced `r(prior, HF global)=0.9653` for `both_genes_unseen`.
-- Structural checks: all 10 rows `prior_mode=cell`, `prior_delta` identical across conditions (cell prior), `sampled_baselines == max(0, sampled_ctrls + prior_delta)` (max abs diff 0.0), all arrays finite/nonnegative, 16 distinct sampled control draws per condition; raw input file SHA256 hashes match prepared metadata.
+- Structural checks: all 10 rows `prior_mode=cell`, `prior_delta` identical across conditions (cell prior), `sampled_baselines == max(0, sampled_ctrls + prior_delta)` (max abs diff 0.0), all arrays finite; expression, control, and baseline arrays are nonnegative, while `prior_delta` is signed (60,240 negative entries; range [-0.227025, 0.397217]); 16 distinct sampled control draws per condition; raw input file SHA256 hashes match prepared metadata.
 
 ### 4.2 Baselines computed on the bundle vs reproduction
 
@@ -77,11 +77,11 @@ Without the header, `top_k=1` runs differed (`repeat_identical_text=False`), i.e
 | Prior m16 Pop | 0.335541 | 0.335541 (`recipes/RESULTS.md` 0.336) | exact parity ≤ 6.6e-15 |
 | Prior m16 Pair | 0.639364 | 0.639364 (RESULTS 0.639) | exact parity |
 | Prior Δ (deterministic) | 0.638739 | 0.638739 (RESULTS 0.639) | = computed MS raw |
-| MS paired (bundle all control PBs) | 0.640218 | — | evaluator `ms_paired` (μ-clamp) 0.638744 |
-| Split-half UB (`ub_sh`, stored by builder) | 0.696341 | 0.696341 in repro leaderboard; Paper Table A.9 UB 0.937 | different UB definitions/published reference; see caveats |
-| UB_hvf (stored) | 0.919307 | 0.919307 | |
+| MS paired (bundle all control PBs) | 0.640218 | — | copied from builder metadata (all-control-PB definition), not recomputed from bundle arrays; deterministic evaluator `ms_paired` (μ-clamp) 0.638744 |
+| Split-half UB (`ub_sh`, stored by builder) | 0.696341 | 0.696341 in repro leaderboard; Paper Table A.9 UB 0.937 | unresolved difference vs Paper UB (see caveats); `ub_hvf` 0.919307 is closer |
+| UB_hvf (stored) | 0.919307 | 0.919307 | stored builder diagnostic |
 
-Reproduction `recipes.score_predictions.score_setting` on the frozen MeanShift predictions matches the bundle prior baselines to float precision (`parity_diffs max = 6.55e-15`); full detail in `reports/baselines_parity.json`. Paper Table A.9 reference values for this setting: CG `0.550 ± 0.025`, MS `0.492`, UB `0.937`; independent H100/BF16/vLLM reproduction: CG Pop `0.435`, Pair `0.565`, Prior Pop `0.336`, Prior Pair `0.639`, EOS `86.9%`, WS `41.8%` (official mode).
+Reproduction `recipes.score_predictions.score_setting` on the frozen MeanShift predictions matches the bundle prior baselines to float precision: scorer parity for the prior keys is exact (0.0); `parity_diffs max = 6.55e-15` in `reports/baselines_parity.json` includes the direct-formula check. `ms_paired_bundle = 0.640218` is copied from builder metadata (all-control-PB definition) and differs from deterministic reproduction `ms_paired` (μ-clamp) `0.638744`. Stored split-half `ub_sh = 0.696341` vs Paper Table A.9 UB `0.937` remains unresolved (`ub_hvf = 0.919307` is closer). Paper Table A.9 reference values for this setting: CG `0.550 ± 0.025`, MS `0.492`, UB `0.937`; independent H100/BF16/vLLM reproduction: CG Pop `0.435`, Pair `0.565`, Prior Pop `0.336`, Prior Pair `0.639`, EOS `86.9%`, WS `41.8%` (official mode).
 
 ## 5. Smokes: generation/stop/decoder parse, Q8 vs BF16, precision caveat
 
@@ -95,10 +95,11 @@ Reproduction `recipes.score_predictions.score_setting` on the frozen MeanShift p
 
 Same condition 0 / draw 0 prompt (`norman|K562|CBL+PTPN12`, 5189 tokens, HF full-prompt SHA256 `d850a15fb3a3fb4e971c5a97f4091f1f0fb3205cc2e336f85009006c13ac1d62`), `max_new_tokens=128`, greedy (`top_k=1`/T-scaling → argmax for Q8; `do_sample=False` for BF16). The NVIDIA vLLM container image `ghcr.io/nvidia-ai-iot/vllm:gemma4-jetson-orin` exists locally, but the container path requires the `vllm_patch/gemma4.py` k_norm-loading patch and is slower single-stream; Transformers BF16 from the local BF16 snapshot was used for the same-checkpoint precision probe.
 
-- Q8_0 greedy: 128 tokens in 11.8 s; head `+HBG2 -MTHFD2 +HBZ -DCTPP1 +HBG1 -MALSU1 +HBE1 -PKM +ALAS2 -DDX39A +BLVRB -FABP5 +HBA2 -ENO1 +HBA1 -PRMT1 +MYL4 -PGAM1 +`.
-- BF16 (`cuda:0`, `torch.bfloat16`, load 23.4 s, 15.461 GB): greedy 128 tokens in 39.7 s; stochastic T=0.7/64 tokens 3.143 tok/s; head `+HBG2 -MTHFD2 +HBZ -DDX39A +HBG1 -SNRPD3 +HBE1 -UBE2S +HBA1 -TEX30 +HBA2 -ZNF593 +BLVRB -CTSL +MYL4 -MALSU1 +ALAS2 -BID `.
-- Greedy agreement Q8 vs BF16: exact=`False`, shared prefix **7 tokens**, first divergence at token index **7**, position match **0.555**, SequenceMatcher ratio **0.344**. Both outputs start with the same erythroid/MYC-axis genes and diverge on near-ties; the Q8 vs BF16 gap is therefore non-trivial for token-level reproducibility but preserves top-gene structure on this probe.
-- Full M=16 primary run uses Q8_0 llama.cpp (fast path) with fixed sampling; BF16 full evaluation would be ~3–4× slower on Transformers and is not used for the headline run. All Q8/quantization caveats are explicit in §8.
+- Q8_0 greedy: 128 tokens in 11.8 s; head `+HBG2 -MTHFD2 +HBZ -DCTPP1 +HBG1 -MALSU1 +HBE1 -PKM +ALAS2 -DDX39A +BLVRB -FABP5 +HBA2 -ENO1 +HBA1 -PRMT1 +MYL4 -PGAM1 +…`.
+- BF16 (`cuda:0`, `torch.bfloat16`, load 23.4 s, 15.461 GB): greedy 128 tokens in 39.7 s; stochastic T=0.7/64 tokens 3.143 tok/s; head `+HBG2 -MTHFD2 +HBZ -DDX39A +HBG1 -SNRPD3 +HBE1 -UBE2S +HBA1 -TEX30 +HBA2 -ZNF593 +BLVRB -CTSL +MYL4 -MALSU1 +ALAS2 -BID …`.
+- The displayed head snippets are prefix-truncated mid-token (120 chars in this report; 300 chars in `reports/precision_smoke_q8_vs_bf16.json`); full token lists remain intact in the raw evidence (`work/stack/evidence/bf16_smoke*.json`).
+- Greedy agreement Q8 vs BF16: exact=`False`, shared prefix **7 tokens**, first divergence at token index **7**, position match **0.555**, SequenceMatcher ratio **0.344**. Both outputs share the same 7-token erythroid/MYC-axis prefix and then diverge. This single-prompt greedy smoke demonstrates token-level divergence between Q8_0 llama.cpp and BF16 Transformers; it does NOT establish distributional-metric preservation or quantify score parity, and no BF16 score comparison exists on this split.
+- Full M=16 primary run uses Q8_0 llama.cpp (fast path) with fixed sampling; BF16 full evaluation would be ~3–4× slower on Transformers and is not used for the headline run. All Q8/quantization caveats are explicit in §9.
 
 ## 6. Full M=16 results
 
@@ -115,9 +116,9 @@ Same condition 0 / draw 0 prompt (`norman|K562|CBL+PTPN12`, 5189 tokens, HF full
 | UB_sh (bundle) | 0.696 ± 0.049 | 0.696 ± 0.049 | 0.696 ± 0.049 | 0.696 ± 0.049 |
 | UB_hvf (bundle) | 0.919 ± 0.014 | 0.919 ± 0.014 | 0.919 ± 0.014 | 0.919 ± 0.014 |
 | CoD@20 direct | 0.899 ± 0.021 | 0.897 ± 0.021 | 0.915 ± 0.018 | 0.914 ± 0.018 |
-| WS % | 0.413 ± 0.019 | 0.419 ± 0.018 | 0.068 ± 0.013 | 0.070 ± 0.012 |
-| Duplicate % | 0.069 ± 0.010 | 0.069 ± 0.010 | 0.069 ± 0.010 | 0.069 ± 0.010 |
-| EOS/stop % | 0.863 ± 0.036 | 0.863 ± 0.036 | 0.863 ± 0.036 | 0.863 ± 0.036 |
+| WS frac | 0.413 ± 0.019 | 0.419 ± 0.018 | 0.068 ± 0.013 | 0.070 ± 0.012 |
+| Duplicate frac | 0.069 ± 0.010 | 0.069 ± 0.010 | 0.069 ± 0.010 | 0.069 ± 0.010 |
+| EOS/stop frac | 0.863 ± 0.036 | 0.863 ± 0.036 | 0.863 ± 0.036 | 0.863 ± 0.036 |
 | Mean tokens | 2764.1 ± 381.4 | 2764.1 ± 381.4 | 2764.1 ± 381.4 | 2764.1 ± 381.4 |
 | Max tokens (per-cond mean) | 6743.4 ± 971.6 | 6743.4 ± 971.6 | 6743.4 ± 971.6 | 6743.4 ± 971.6 |
 
@@ -126,10 +127,12 @@ Same condition 0 / draw 0 prompt (`norman|K562|CBL+PTPN12`, 5189 tokens, HF full
 | Pop Δ | [0.382, 0.480] | [0.389, 0.505] |
 | Pair Δ | [0.510, 0.605] | [0.474, 0.584] |
 | CoD@20 direct | [0.855, 0.935] | [0.881, 0.947] |
-| WS % | [0.385, 0.454] | [0.044, 0.092] |
-| Duplicate % | [0.049, 0.085] | [0.049, 0.085] |
-| EOS/stop % | [0.787, 0.925] | [0.787, 0.925] |
+| WS frac | [0.385, 0.454] | [0.044, 0.092] |
+| Duplicate frac | [0.049, 0.085] | [0.049, 0.085] |
+| EOS/stop frac | [0.787, 0.925] | [0.787, 0.925] |
 | Mean tokens | [1988.462, 3414.050] | [1988.462, 3414.050] |
+
+Fraction columns are shown as fractions (e.g., official/official WS 0.413 = 41.3%, official/dedup 0.419 = 41.9%, custom/official 0.068 = 6.8%, custom/dedup 0.070 = 7.0%; duplicate frac 0.0685 = 6.85%; EOS/stop frac 0.8625 = 86.3%).
 
 ### 6.1 M-curve (first-M draws; paired Δ matches reproduction `evaluate_condition_predictions.m_curve`)
 
@@ -148,22 +151,24 @@ Same condition 0 / draw 0 prompt (`norman|K562|CBL+PTPN12`, 5189 tokens, HF full
 
 | Condition | Official Pop | Official Pair | Official WS | Official EOS | Custom Pop | Custom Pair | Custom WS | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `norman|K562|CBL+PTPN12` | 0.410 | 0.511 | 0.383 | 0.875 | 0.427 | 0.499 | 0.047 | 2343.0 |
-| `norman|K562|CDKN1A+CDKN1B` | 0.427 | 0.524 | 0.409 | 0.812 | 0.434 | 0.483 | 0.087 | 3365.9 |
-| `norman|K562|CDKN1A+CDKN1C` | 0.526 | 0.560 | 0.427 | 0.938 | 0.534 | 0.533 | 0.077 | 2749.3 |
-| `norman|K562|CDKN1B+CDKN1C` | 0.497 | 0.586 | 0.402 | 0.938 | 0.521 | 0.570 | 0.052 | 2684.0 |
-| `norman|K562|CEBPB+LYL1` | 0.299 | 0.648 | 0.579 | 1.000 | 0.311 | 0.616 | 0.000 | 200.0 |
-| `norman|K562|CEBPB+PTPN12` | 0.531 | 0.608 | 0.372 | 0.812 | 0.560 | 0.596 | 0.063 | 3550.6 |
-| `norman|K562|FOXA3+FOXL2` | 0.482 | 0.681 | 0.416 | 1.000 | 0.557 | 0.674 | 0.033 | 1400.6 |
-| `norman|K562|FOXL2+FOXL2NB` | 0.306 | 0.397 | 0.389 | 0.625 | 0.289 | 0.336 | 0.141 | 4286.8 |
-| `norman|K562|PTPN12+SNAI1` | 0.462 | 0.508 | 0.360 | 0.812 | 0.482 | 0.504 | 0.066 | 3572.6 |
-| `norman|K562|RHOXF2+SET` | 0.378 | 0.561 | 0.398 | 0.812 | 0.371 | 0.502 | 0.113 | 3487.8 |
+| `norman\|K562\|CBL+PTPN12` | 0.410 | 0.511 | 0.383 | 0.875 | 0.427 | 0.499 | 0.047 | 2343.0 |
+| `norman\|K562\|CDKN1A+CDKN1B` | 0.427 | 0.524 | 0.409 | 0.812 | 0.434 | 0.483 | 0.087 | 3365.9 |
+| `norman\|K562\|CDKN1A+CDKN1C` | 0.526 | 0.560 | 0.427 | 0.938 | 0.534 | 0.533 | 0.077 | 2749.3 |
+| `norman\|K562\|CDKN1B+CDKN1C` | 0.497 | 0.586 | 0.402 | 0.938 | 0.521 | 0.570 | 0.052 | 2684.0 |
+| `norman\|K562\|CEBPB+LYL1` | 0.299 | 0.648 | 0.579 | 1.000 | 0.311 | 0.616 | 0.000 | 200.0 |
+| `norman\|K562\|CEBPB+PTPN12` | 0.531 | 0.608 | 0.372 | 0.812 | 0.560 | 0.596 | 0.063 | 3550.6 |
+| `norman\|K562\|FOXA3+FOXL2` | 0.482 | 0.681 | 0.416 | 1.000 | 0.557 | 0.674 | 0.033 | 1400.6 |
+| `norman\|K562\|FOXL2+FOXL2NB` | 0.306 | 0.397 | 0.389 | 0.625 | 0.289 | 0.336 | 0.141 | 4286.8 |
+| `norman\|K562\|PTPN12+SNAI1` | 0.462 | 0.508 | 0.360 | 0.812 | 0.482 | 0.504 | 0.066 | 3572.6 |
+| `norman\|K562\|RHOXF2+SET` | 0.378 | 0.561 | 0.398 | 0.812 | 0.371 | 0.502 | 0.113 | 3487.8 |
 
 Per-condition values for `dedup` mode and all diagnostics are in `reports/norman_both_genes_unseen_per_condition.csv`; full summary including bootstrap CIs is in `reports/norman_both_genes_unseen_scores.json`.
 
 ## 7. Official vs custom decoder comparison
 
 Custom artifact used: `/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/norman_custom/asym_a50/per_pb_cap150_ot_zeroup_seed0`. Same frozen token cache, same slot 2, same `max(0, x_ctrl + prior_delta)` baselines and same token parse; paired differences are official minus custom across the same 10 conditions (95% percentile bootstrap CI over conditions).
+
+**Provenance and seed selection:** this custom decoder (`asym_a50/per_pb_cap150_ot_zeroup_seed0`, 2,619 trainable parameters, 12-input/3×32 ReLU MLP with the same bounded-exp expression decoder) was locally trained on `norman_train_data/per_pb_cap150_ot_zeroup` (101 train conditions, 40,236,900 gene-level rows). Its train `pert_id`s have zero overlap with the 10 eval conditions; train/eval condition disjointness and train-half-A-only priors are recorded in the sibling leakage audit. It is one of multiple trained variants/seeds; seed 0 was chosen, not selected as best. Across the five `asym_a50/per_pb_cap150_ot_zeroup_seed{0..4}` artifacts on the same frozen cache (official mode), Pop Δ ranges 0.4445–0.4669, Pair Δ 0.5268–0.5449, and WS 3.87–7.79% (dedup mode: Pop 0.4569–0.4708, Pair 0.5358–0.5462). Reported seed 0 (Pop 0.4485, Pair 0.5314, WS 6.79%) is near the low end for Pop/Pair and high for WS among these five, so it is not cherry-picked as the best; the qualitative direction vs official holds across seeds. Paired differences at N=10 are exploratory diagnostics, not a definitive model ranking: custom has higher Pop Δ and CoD@20 and far lower WS, but lower Pair Δ, so the direction is not a uniform improvement.
 
 | Mode | Metric | Official mean | Custom mean | Official − custom | 95% bootstrap CI | Official wins |
 |---|---|---:|---:|---:|---:|---:|
@@ -191,11 +196,13 @@ Custom artifact used: `/home/bioarmbox/stuff/cellgemma-decoders-work/decoder/nor
 ## 9. Caveats and limitations
 
 - **Split tier:** `norman/both_genes_unseen` is `eqm6_locked` (recovered via Eq. M.6 inversion), not paper-named exact; Google's private split/eval code was not released. Frame comparisons as independent-reproduction/stack validation, not decimal Table A.9 reproduction.
-- **Precision:** headline generation is Q8_0 GGUF via llama.cpp, while paper and H100 reproduction used BF16. The greedy probe above shows exact prefix agreement of only 7/128 tokens (position match 0.555), so Q8-vs-BF16 token-level variance is a real confound; top-gene structure and distributional metrics are the meaningful comparison target.
-- **Sampler:** fixed explicit chain `temperature;top_k;top_p` (HF order; T=0.7, top_k=64, top_p=0.95, min_p=0) with penalties/dry/xtc/typical/top_n_sigma disabled; old `:8090` defaults differed substantially (0/3 seeds equal, ~52% per-position token match). Seeds match reproduction formula `base_seed(1000) + condition_index*max(100,M=16) + draw`.
-- **M assumption:** M=16 is the independent reproduction default; the extracted report text does not explicitly state M=16 for the 32-setting benchmark. Report M-curve for M∈{1,2,4,8,16}.
+- **Precision:** headline generation is Q8_0 GGUF via llama.cpp, while paper and H100 reproduction used BF16. The only Q8-vs-BF16 probe is a single prompt / 128 greedy tokens (shared prefix 7/128, position match 0.555); it demonstrates token-level divergence but does NOT establish distributional-metric preservation or quantify score parity, and no BF16 score comparison exists on this split. Q8-vs-BF16 shifts in Pop/Pair/WS/CoD remain unquantified.
+- **Sampler:** fixed explicit chain `temperature;top_k;top_p` (HF order; T=0.7, top_k=64, top_p=0.95, min_p=0) with penalties/dry/xtc/typical/top_n_sigma disabled; old `:8090` defaults differed substantially (0/3 seeds equal, ~52% per-position token match). Seeds match reproduction formula `base_seed(1000) + condition_index*max(100,M=16) + draw = 1000 + 100*condition_index + draw` (range 1000–1915; matches 160/160 cache records; `condition_index*16` matches 0/160).
+- **M assumption:** M=16 is the independent reproduction default; the extracted report text does not explicitly state M=16 for the 32-setting benchmark (Paper defines M as all pseudobulks per condition, floor(N_cells/k); this split has 19–111 treated PBs). Report M-curve for grid M∈{1,2,4,8,16} only (not every integer 1..16).
+- **Truncation:** 22/160 (13.75%) draws hit the 8192-token cap (`finish_reason=length`, `stop_type=limit`) and are included in all scores from partial token lists; EOS/stop rate is 86.25% (138/160) vs 86.9% in the H100/BF16 reference. Truncation sensitivity is untested.
+- **Custom decoder provenance/selection:** the custom artifact is locally trained on train-only data with zero condition overlap with the 10 eval conditions; seed 0 was chosen among five `asym_a50` seeds (audit sensitivity across seeds 0–4, official mode: Pop 0.4445–0.4669, Pair 0.5268–0.5449, WS 3.87–7.79%; seed 0 is near the low end, not cherry-picked as best). Single-seed/variant paired differences are exploratory.
 - **Decoding modes:** raw-order `official` preserves duplicates (release behavior); `dedup` removes duplicate genes by first occurrence. Both are reported with duplicate fraction and wrong-sign fraction; never mixed in one table.
-- **Baselines / UB:** computed bundle Prior m16 Pop/Pair and Prior Δ match reproduction RESULTS (0.336 / 0.639 / 0.639). Computed deterministic MS raw equals Prior Δ (0.639) and differs from Paper MS 0.492; stored split-half `ub_sh` is 0.696 vs Paper UB 0.937 (different definition/evaluation granularity).
+- **Baselines / UB:** computed bundle Prior m16 Pop/Pair and Prior Δ match reproduction RESULTS (0.336 / 0.639 / 0.639). `ms_paired_bundle = 0.640218` is copied from builder metadata (all-control-PB definition) and differs from deterministic evaluator `ms_paired` (μ-clamp) `0.638744`; computed deterministic MS raw equals Prior Δ (0.638739) and differs from Paper MS 0.492. Stored split-half `ub_sh = 0.696341` vs Paper Table A.9 UB `0.937` remains unresolved (stored `ub_hvf = 0.919307` is closer); treat UB numbers as builder-specific diagnostics, not directly comparable to Paper UB.
 - **Controls / priors:** bundle uses disjoint control half B with 16 sampled controls per condition and train-only `cell` prior (slot 2, no leakage); no test statistics used for priors.
 - **Hardware/throughput:** Orin 50W; GPU ~99% load single-stream at ~14–16 tok/s. Generation cache is deterministic/resumable; n_tokens includes terminating stop token from llama.cpp.
 
@@ -239,4 +246,22 @@ uvx ruff check src tests scripts/bf16_smoke.py scripts/verify_baselines.py scrip
 cd /home/bioarmbox/stuff/cellgemma-decoders-stack && PYTHONPATH=src /home/bioarmbox/stuff/cellgemma-decoders-work/stack/.venv/bin/python -m cellgemma_stack.runner --bundle-dir /home/bioarmbox/stuff/cellgemma-decoders-work/prepared/norman/both_genes_unseen --out-jsonl /home/bioarmbox/stuff/cellgemma-decoders-work/stack/generations/norman_both_genes_unseen/main.jsonl --max-tokens 8192 --temperature 0.7 --top-k 64 --top-p 0.95 --min-p 0.0 --base-seed 1000
 ```
 - Dedicated fixed llama.cpp server on `:8120` should be stopped when idle (`kill $(cat /home/bioarmbox/stuff/cellgemma-decoders-work/stack/logs/llama_8120.pid)`); existing `:8090`/`:8091`/`:8081` services were not modified.
+
+## 11. Independent audit and corrections summary
+
+**Audit reference:** `reports/independent_audit_stack_validation.md` (branch `audit-stack-validation`, commit `c46ee78`, merged into `main` at `543db5a`); machine-readable summary `reports/audit_stack/audit_summary.json`. Verdict: **PASS with minor report issues**; headline numbers, CIs, M-curve, prompt/token/bundle integrity, sampler/precision evidence, and parity checks were independently reproduced to 0.0 absolute difference. No headline result changed in this revision.
+
+Documentation corrections applied:
+
+- **Seed formula:** documented actual seeds `base_seed(1000) + condition_index*max(100,M=16) + draw = 1000 + 100*condition_index + draw` (range 1000–1915; 160/160 cache records; `condition_index*16` matches 0/160), and corrected the stale `i*16` seed mention in `docs/protocol-and-feasibility.md`.
+- **§4.1 wording:** clarified that `prior_delta` is signed (60,240 negative entries; min -0.227025) and only expression/control/baseline arrays are nonnegative.
+- **§6.2 formatting:** escaped `|` in condition IDs so the GFM per-condition table renders with the intended columns.
+- **Table labels:** renamed fraction columns to `WS frac`, `Duplicate frac`, and `EOS/stop frac`, added explicit percentage equivalents in §6 (41.3%/41.9%/6.8%/7.0%, duplicate 6.85%, EOS/stop 86.3%), and kept values consistent with JSON/CSV.
+- **§5.2 truncation:** marked displayed head snippets with ellipses and noted that they are truncated mid-token at 120 chars in the report (300 chars in `precision_smoke_q8_vs_bf16.json`); full token lists remain intact in raw evidence.
+- **Precision caveat scope:** narrowed the Q8-vs-BF16 claim to token-level divergence on the single-prompt/128-token greedy smoke (7/128 shared prefix, position match 0.555); it does not establish distributional-metric preservation or quantify score parity, and no BF16 score comparison exists on this split.
+- **Missing caveats:** added custom decoder local provenance and seed-selection disclosure (seed 0 chosen; audit sensitivity across seeds 0–4: Pop 0.4445–0.4669, Pair 0.5268–0.5449, WS 3.87–7.79%; seed 0 near low end, not best); stated that the 22/160 length-capped draws are included in scores; noted `ms_paired_bundle = 0.640218` is copied from builder metadata and differs from deterministic μ-clamp `ms_paired = 0.638744`; noted stored `ub_sh = 0.696341` vs Paper UB 0.937 remains unresolved (`ub_hvf = 0.919307` is closer).
+- **Stale artifacts:** removed superseded `reports/partial_condition0_m16_{summary,parity}.json` from git and removed the partial-snapshot generator/fallback references from the reporting scripts.
+- **README:** updated with the stack validation report and independent audit links (plus machine-readable audit summary).
+
+**Verification:** report regenerated from the committed JSON/CSV artifacts with no headline numeric changes; `uvx ruff check` on touched scripts and the stack prompt/sampler tests pass.
 

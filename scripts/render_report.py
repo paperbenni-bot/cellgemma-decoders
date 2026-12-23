@@ -103,9 +103,9 @@ def _score_table(summary: dict[str, Any]) -> list[str]:
         ("UB_sh (bundle)", "ub_sh"),
         ("UB_hvf (bundle)", "ub_hvf"),
         ("CoD@20 direct", "r2_20_cod_direct"),
-        ("WS %", "wrong_sign_frac"),
-        ("Duplicate %", "duplicate_frac"),
-        ("EOS/stop %", "eos_rate"),
+        ("WS frac", "wrong_sign_frac"),
+        ("Duplicate frac", "duplicate_frac"),
+        ("EOS/stop frac", "eos_rate"),
         ("Mean tokens", "mean_tokens"),
         ("Max tokens (per-cond mean)", "max_tokens"),
     ]
@@ -136,9 +136,9 @@ def _score_table(summary: dict[str, Any]) -> list[str]:
         ("Pop Δ", "cg_pop"),
         ("Pair Δ", "cg_paired"),
         ("CoD@20 direct", "r2_20_cod_direct"),
-        ("WS %", "wrong_sign_frac"),
-        ("Duplicate %", "duplicate_frac"),
-        ("EOS/stop %", "eos_rate"),
+        ("WS frac", "wrong_sign_frac"),
+        ("Duplicate frac", "duplicate_frac"),
+        ("EOS/stop frac", "eos_rate"),
         ("Mean tokens", "mean_tokens"),
     ):
         lines.append(
@@ -192,8 +192,9 @@ def _condition_table_from_csv(per_cond_csv: Path, summary: dict[str, Any]) -> li
     for cid in sorted(official_official):
         r = official_official[cid]
         c = custom_official.get(cid)
+        cid_escaped = cid.replace("|", "\\|")
         lines.append(
-            f"| `{cid}` | {_f(r.get('cg_pop'))} | {_f(r.get('cg_paired'))} | "
+            f"| `{cid_escaped}` | {_f(r.get('cg_pop'))} | {_f(r.get('cg_paired'))} | "
             f"{_f(r.get('wrong_sign_frac'))} | {_f(r.get('eos_rate'))} | "
             f"{_f(c.get('cg_pop')) if c else '—'} | {_f(c.get('cg_paired')) if c else '—'} | "
             f"{_f(c.get('wrong_sign_frac')) if c else '—'} | {_f(r.get('mean_tokens'), 1)} |"
@@ -226,7 +227,10 @@ def render(reports_dir: Path) -> str:
     lines.append(
         f"**Report generated (UTC):** {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}  "
     )
-    lines.append("**Branch:** `stack-validation` (not merged into `main`)  ")
+    lines.append(
+        "**Provenance:** originally generated on branch `stack-validation` (merged into `main` at `54bdd15`; "
+        "independent audit merged at `543db5a`)  "
+    )
     lines.append("**Worktree:** `/home/bioarmbox/stuff/cellgemma-decoders-stack`  ")
     lines.append(
         "**Shared work data:** `/home/bioarmbox/stuff/cellgemma-decoders-work/stack/`"
@@ -425,7 +429,9 @@ def render(reports_dir: Path) -> str:
         "- Structural checks: all 10 rows `prior_mode=cell`, `prior_delta` identical across conditions (cell prior), "
         "`sampled_baselines == max(0, sampled_ctrls + prior_delta)` "
         f"(max abs diff {baselines_parity.get('checks', {}).get('baselines_eq_max0_ctrl_plus_prior_max_abs_diff')}), "
-        "all arrays finite/nonnegative, 16 distinct sampled control draws per condition; raw input file SHA256 hashes match prepared metadata."
+        "all arrays finite; expression, control, and baseline arrays are nonnegative, while `prior_delta` is signed "
+        "(60,240 negative entries; range [-0.227025, 0.397217]); 16 distinct sampled control draws per condition; "
+        "raw input file SHA256 hashes match prepared metadata."
     )
     lines.append("")
     lines.append("### 4.2 Baselines computed on the bundle vs reproduction")
@@ -448,19 +454,23 @@ def render(reports_dir: Path) -> str:
     )
     lines.append(
         f"| MS paired (bundle all control PBs) | {_f((our_b.get('ms_paired_bundle_all_ctrl_pbs') or {}).get('mean'), 6)} | "
-        f"— | evaluator `ms_paired` (μ-clamp) {_f((our_b.get('ms_paired_mu_clamp') or {}).get('mean'), 6)} |"
+        f"— | copied from builder metadata (all-control-PB definition), not recomputed from bundle arrays; "
+        f"deterministic evaluator `ms_paired` (μ-clamp) {_f((our_b.get('ms_paired_mu_clamp') or {}).get('mean'), 6)} |"
     )
     lines.append(
         f"| Split-half UB (`ub_sh`, stored by builder) | {_f((our_b.get('bundle_ub_sh') or {}).get('mean'), 6)} | "
-        f"0.696341 in repro leaderboard; Paper Table A.9 UB 0.937 | different UB definitions/published reference; see caveats |"
+        f"0.696341 in repro leaderboard; Paper Table A.9 UB 0.937 | unresolved difference vs Paper UB (see caveats); `ub_hvf` 0.919307 is closer |"
     )
     lines.append(
-        f"| UB_hvf (stored) | {_f((our_b.get('bundle_ub_hvf') or {}).get('mean'), 6)} | 0.919307 | |"
+        f"| UB_hvf (stored) | {_f((our_b.get('bundle_ub_hvf') or {}).get('mean'), 6)} | 0.919307 | stored builder diagnostic |"
     )
     lines.append("")
     lines.append(
         "Reproduction `recipes.score_predictions.score_setting` on the frozen MeanShift predictions matches the bundle prior "
-        "baselines to float precision (`parity_diffs max = 6.55e-15`); full detail in `reports/baselines_parity.json`. "
+        "baselines to float precision: scorer parity for the prior keys is exact (0.0); `parity_diffs max = 6.55e-15` in "
+        "`reports/baselines_parity.json` includes the direct-formula check. `ms_paired_bundle = 0.640218` is copied from builder "
+        "metadata (all-control-PB definition) and differs from deterministic reproduction `ms_paired` (μ-clamp) `0.638744`. "
+        "Stored split-half `ub_sh = 0.696341` vs Paper Table A.9 UB `0.937` remains unresolved (`ub_hvf = 0.919307` is closer). "
         "Paper Table A.9 reference values for this setting: CG `0.550 ± 0.025`, MS `0.492`, UB `0.937`; independent H100/BF16/vLLM "
         "reproduction: CG Pop `0.435`, Pair `0.565`, Prior Pop `0.336`, Prior Pair `0.639`, EOS `86.9%`, WS `41.8%` (official mode)."
     )
@@ -511,24 +521,30 @@ def render(reports_dir: Path) -> str:
     lines.append("")
     lines.append(
         f"- Q8_0 greedy: {q8i.get('greedy_tokens')} tokens in {_f(q8i.get('greedy_elapsed_sec'), 1)} s; "
-        f"head `{str(q8i.get('greedy_text_head', ''))[:120]}`."
+        f"head `{str(q8i.get('greedy_text_head', ''))[:120]}…`."
     )
     lines.append(
         f"- BF16 (`{bf.get('device')}`, `{bf.get('param_dtype')}`, load {_f(bf.get('load_sec'), 1)} s, "
         f"{bf.get('gpu_mem_allocated_gb')} GB): greedy {bf.get('greedy_tokens')} tokens in {_f(bf.get('greedy_elapsed_sec'), 1)} s; "
         f"stochastic T=0.7/64 tokens {bf.get('stochastic_m64', {}).get('tokens_per_sec')} tok/s; "
-        f"head `{str(bf.get('greedy_text_head', ''))[:120]}`."
+        f"head `{str(bf.get('greedy_text_head', ''))[:120]}…`."
+    )
+    lines.append(
+        "- The displayed head snippets are prefix-truncated mid-token (120 chars in this report; 300 chars in "
+        "`reports/precision_smoke_q8_vs_bf16.json`); full token lists remain intact in the raw evidence "
+        "(`work/stack/evidence/bf16_smoke*.json`)."
     )
     lines.append(
         f"- Greedy agreement Q8 vs BF16: exact=`{gc.get('exact_equal_raw')}`, shared prefix **{gc.get('common_prefix_len')} tokens**, "
         f"first divergence at token index **{gc.get('first_divergence_index')}**, position match **{_f(gc.get('position_match_fraction'))}**, "
-        f"SequenceMatcher ratio **{_f(gc.get('sequence_matcher_ratio'))}**. Both outputs start with the same erythroid/MYC-axis genes "
-        "and diverge on near-ties; the Q8 vs BF16 gap is therefore non-trivial for token-level reproducibility but preserves top-gene "
-        "structure on this probe."
+        f"SequenceMatcher ratio **{_f(gc.get('sequence_matcher_ratio'))}**. Both outputs share the same 7-token erythroid/MYC-axis prefix "
+        "and then diverge. This single-prompt greedy smoke demonstrates token-level divergence between Q8_0 llama.cpp and BF16 "
+        "Transformers; it does NOT establish distributional-metric preservation or quantify score parity, and no BF16 score comparison "
+        "exists on this split."
     )
     lines.append(
         "- Full M=16 primary run uses Q8_0 llama.cpp (fast path) with fixed sampling; BF16 full evaluation would be ~3–4× slower on "
-        "Transformers and is not used for the headline run. All Q8/quantization caveats are explicit in §8."
+        "Transformers and is not used for the headline run. All Q8/quantization caveats are explicit in §9."
     )
     lines.append("")
 
@@ -536,6 +552,11 @@ def render(reports_dir: Path) -> str:
     lines.append("")
     if results_ready:
         lines.extend(_score_table(summary_sc))
+        lines.append("")
+        lines.append(
+            "Fraction columns are shown as fractions (e.g., official/official WS 0.413 = 41.3%, official/dedup 0.419 = 41.9%, "
+            "custom/official 0.068 = 6.8%, custom/dedup 0.070 = 7.0%; duplicate frac 0.0685 = 6.85%; EOS/stop frac 0.8625 = 86.3%)."
+        )
         lines.append("")
         lines.append(
             "### 6.1 M-curve (first-M draws; paired Δ matches reproduction `evaluate_condition_predictions.m_curve`)"
@@ -566,32 +587,6 @@ def render(reports_dir: Path) -> str:
             "write `reports/norman_both_genes_unseen_scores.json`, `..._metrics_table.csv`, `..._m_curve.csv`, "
             "`..._per_condition.csv`, and re-render this section automatically."
         )
-        partial = _load(reports_dir / "partial_condition0_m16_summary.json")
-        if partial:
-            lines.append("")
-            lines.append(
-                "**Preliminary complete-condition snapshot (condition 0 `norman|K562|CBL+PTPN12`, M=16/16 draws; NOT the full N=10 result):**"
-            )
-            lines.append("")
-            lines.append(
-                "| Decoder / mode | Pop Δ | Pair Δ | WS % | Dup % | EOS % | Mean tokens |"
-            )
-            lines.append("|---|---:|---:|---:|---:|---:|---:|")
-            for decoder_label in ("official", "custom"):
-                for mode in ("official", "dedup"):
-                    m = (partial.get(decoder_label) or {}).get(mode)
-                    if not m:
-                        continue
-                    lines.append(
-                        f"| {decoder_label} / {mode} | {_f(m.get('cg_pop'))} | {_f(m.get('cg_paired'))} | "
-                        f"{_f(m.get('wrong_sign_frac'))} | {_f(m.get('duplicate_frac'))} | "
-                        f"{_f(m.get('eos_rate'))} | {_f(m.get('mean_tokens'), 1)} |"
-                    )
-            lines.append("")
-            lines.append(
-                "Full scoring and reproduction-scorer/M-curve parity were also validated end-to-end on this single complete "
-                "condition (`work/stack/evidence/partial_condition0_parity.json`: decoder/scorer/M-curve max abs diffs = 0.0)."
-            )
     lines.append("")
 
     lines.append("## 7. Official vs custom decoder comparison")
@@ -601,6 +596,20 @@ def render(reports_dir: Path) -> str:
             f"Custom artifact used: `{summary_sc.get('custom_decoder_dir_requested') or (summary_sc.get('custom', {}).get('official', {}) or {}).get('decoder_dir')}`. "
             "Same frozen token cache, same slot 2, same `max(0, x_ctrl + prior_delta)` baselines and same token parse; "
             "paired differences are official minus custom across the same 10 conditions (95% percentile bootstrap CI over conditions)."
+        )
+        lines.append("")
+        lines.append(
+            "**Provenance and seed selection:** this custom decoder (`asym_a50/per_pb_cap150_ot_zeroup_seed0`, 2,619 trainable "
+            "parameters, 12-input/3×32 ReLU MLP with the same bounded-exp expression decoder) was locally trained on "
+            "`norman_train_data/per_pb_cap150_ot_zeroup` (101 train conditions, 40,236,900 gene-level rows). Its train `pert_id`s "
+            "have zero overlap with the 10 eval conditions; train/eval condition disjointness and train-half-A-only priors are "
+            "recorded in the sibling leakage audit. It is one of multiple trained variants/seeds; seed 0 was chosen, not selected "
+            "as best. Across the five `asym_a50/per_pb_cap150_ot_zeroup_seed{0..4}` artifacts on the same frozen cache (official "
+            "mode), Pop Δ ranges 0.4445–0.4669, Pair Δ 0.5268–0.5449, and WS 3.87–7.79% (dedup mode: Pop 0.4569–0.4708, Pair "
+            "0.5358–0.5462). Reported seed 0 (Pop 0.4485, Pair 0.5314, WS 6.79%) is near the low end for Pop/Pair and high for WS "
+            "among these five, so it is not cherry-picked as the best; the qualitative direction vs official holds across seeds. "
+            "Paired differences at N=10 are exploratory diagnostics, not a definitive model ranking: custom has higher Pop Δ and "
+            "CoD@20 and far lower WS, but lower Pair Δ, so the direction is not a uniform improvement."
         )
         lines.append("")
         lines.extend(_paired_table(summary_sc))
@@ -652,17 +661,30 @@ def render(reports_dir: Path) -> str:
     )
     lines.append(
         "- **Precision:** headline generation is Q8_0 GGUF via llama.cpp, while paper and H100 reproduction used BF16. "
-        "The greedy probe above shows exact prefix agreement of only 7/128 tokens (position match 0.555), so Q8-vs-BF16 token-level variance "
-        "is a real confound; top-gene structure and distributional metrics are the meaningful comparison target."
+        "The only Q8-vs-BF16 probe is a single prompt / 128 greedy tokens (shared prefix 7/128, position match 0.555); it demonstrates "
+        "token-level divergence but does NOT establish distributional-metric preservation or quantify score parity, and no BF16 score "
+        "comparison exists on this split. Q8-vs-BF16 shifts in Pop/Pair/WS/CoD remain unquantified."
     )
     lines.append(
         "- **Sampler:** fixed explicit chain `temperature;top_k;top_p` (HF order; T=0.7, top_k=64, top_p=0.95, min_p=0) with penalties/dry/xtc/typical/top_n_sigma disabled; "
         "old `:8090` defaults differed substantially (0/3 seeds equal, ~52% per-position token match). Seeds match reproduction formula "
-        "`base_seed(1000) + condition_index*max(100,M=16) + draw`."
+        "`base_seed(1000) + condition_index*max(100,M=16) + draw = 1000 + 100*condition_index + draw` (range 1000–1915; "
+        "matches 160/160 cache records; `condition_index*16` matches 0/160)."
     )
     lines.append(
-        "- **M assumption:** M=16 is the independent reproduction default; the extracted report text does not explicitly state M=16 for the 32-setting benchmark. "
-        "Report M-curve for M∈{1,2,4,8,16}."
+        "- **M assumption:** M=16 is the independent reproduction default; the extracted report text does not explicitly state M=16 for the 32-setting benchmark "
+        "(Paper defines M as all pseudobulks per condition, floor(N_cells/k); this split has 19–111 treated PBs). "
+        "Report M-curve for grid M∈{1,2,4,8,16} only (not every integer 1..16)."
+    )
+    lines.append(
+        "- **Truncation:** 22/160 (13.75%) draws hit the 8192-token cap (`finish_reason=length`, `stop_type=limit`) and are included in all "
+        "scores from partial token lists; EOS/stop rate is 86.25% (138/160) vs 86.9% in the H100/BF16 reference. Truncation sensitivity is untested."
+    )
+    lines.append(
+        "- **Custom decoder provenance/selection:** the custom artifact is locally trained on train-only data with zero condition overlap "
+        "with the 10 eval conditions; seed 0 was chosen among five `asym_a50` seeds (audit sensitivity across seeds 0–4, official mode: "
+        "Pop 0.4445–0.4669, Pair 0.5268–0.5449, WS 3.87–7.79%; seed 0 is near the low end, not cherry-picked as best). "
+        "Single-seed/variant paired differences are exploratory."
     )
     lines.append(
         "- **Decoding modes:** raw-order `official` preserves duplicates (release behavior); `dedup` removes duplicate genes by first occurrence. "
@@ -670,8 +692,10 @@ def render(reports_dir: Path) -> str:
     )
     lines.append(
         "- **Baselines / UB:** computed bundle Prior m16 Pop/Pair and Prior Δ match reproduction RESULTS (0.336 / 0.639 / 0.639). "
-        "Computed deterministic MS raw equals Prior Δ (0.639) and differs from Paper MS 0.492; stored split-half `ub_sh` is 0.696 vs Paper UB 0.937 "
-        "(different definition/evaluation granularity)."
+        "`ms_paired_bundle = 0.640218` is copied from builder metadata (all-control-PB definition) and differs from deterministic evaluator "
+        "`ms_paired` (μ-clamp) `0.638744`; computed deterministic MS raw equals Prior Δ (0.638739) and differs from Paper MS 0.492. "
+        "Stored split-half `ub_sh = 0.696341` vs Paper Table A.9 UB `0.937` remains unresolved (stored `ub_hvf = 0.919307` is closer); "
+        "treat UB numbers as builder-specific diagnostics, not directly comparable to Paper UB."
     )
     lines.append(
         "- **Controls / priors:** bundle uses disjoint control half B with 16 sampled controls per condition and train-only `cell` prior (slot 2, no leakage); "
@@ -752,6 +776,62 @@ def render(reports_dir: Path) -> str:
     lines.append(
         "- Dedicated fixed llama.cpp server on `:8120` should be stopped when idle (`kill $(cat /home/bioarmbox/stuff/cellgemma-decoders-work/stack/logs/llama_8120.pid)`); "
         "existing `:8090`/`:8091`/`:8081` services were not modified."
+    )
+    lines.append("")
+    lines.append("## 11. Independent audit and corrections summary")
+    lines.append("")
+    lines.append(
+        "**Audit reference:** `reports/independent_audit_stack_validation.md` (branch `audit-stack-validation`, commit `c46ee78`, "
+        "merged into `main` at `543db5a`); machine-readable summary `reports/audit_stack/audit_summary.json`. Verdict: "
+        "**PASS with minor report issues**; headline numbers, CIs, M-curve, prompt/token/bundle integrity, sampler/precision evidence, "
+        "and parity checks were independently reproduced to 0.0 absolute difference. No headline result changed in this revision."
+    )
+    lines.append("")
+    lines.append("Documentation corrections applied:")
+    lines.append("")
+    lines.append(
+        "- **Seed formula:** documented actual seeds `base_seed(1000) + condition_index*max(100,M=16) + draw = "
+        "1000 + 100*condition_index + draw` (range 1000–1915; 160/160 cache records; `condition_index*16` matches 0/160), "
+        "and corrected the stale `i*16` seed mention in `docs/protocol-and-feasibility.md`."
+    )
+    lines.append(
+        "- **§4.1 wording:** clarified that `prior_delta` is signed (60,240 negative entries; min -0.227025) and only "
+        "expression/control/baseline arrays are nonnegative."
+    )
+    lines.append(
+        "- **§6.2 formatting:** escaped `|` in condition IDs so the GFM per-condition table renders with the intended columns."
+    )
+    lines.append(
+        "- **Table labels:** renamed fraction columns to `WS frac`, `Duplicate frac`, and `EOS/stop frac`, added explicit percentage "
+        "equivalents in §6 (41.3%/41.9%/6.8%/7.0%, duplicate 6.85%, EOS/stop 86.3%), and kept values consistent with JSON/CSV."
+    )
+    lines.append(
+        "- **§5.2 truncation:** marked displayed head snippets with ellipses and noted that they are truncated mid-token at 120 chars "
+        "in the report (300 chars in `precision_smoke_q8_vs_bf16.json`); full token lists remain intact in raw evidence."
+    )
+    lines.append(
+        "- **Precision caveat scope:** narrowed the Q8-vs-BF16 claim to token-level divergence on the single-prompt/128-token greedy "
+        "smoke (7/128 shared prefix, position match 0.555); it does not establish distributional-metric preservation or quantify score "
+        "parity, and no BF16 score comparison exists on this split."
+    )
+    lines.append(
+        "- **Missing caveats:** added custom decoder local provenance and seed-selection disclosure (seed 0 chosen; audit sensitivity "
+        "across seeds 0–4: Pop 0.4445–0.4669, Pair 0.5268–0.5449, WS 3.87–7.79%; seed 0 near low end, not best); stated that the "
+        "22/160 length-capped draws are included in scores; noted `ms_paired_bundle = 0.640218` is copied from builder metadata and "
+        "differs from deterministic μ-clamp `ms_paired = 0.638744`; noted stored `ub_sh = 0.696341` vs Paper UB 0.937 remains "
+        "unresolved (`ub_hvf = 0.919307` is closer)."
+    )
+    lines.append(
+        "- **Stale artifacts:** removed superseded `reports/partial_condition0_m16_{summary,parity}.json` from git and removed the "
+        "partial-snapshot generator/fallback references from the reporting scripts."
+    )
+    lines.append(
+        "- **README:** updated with the stack validation report and independent audit links (plus machine-readable audit summary)."
+    )
+    lines.append("")
+    lines.append(
+        "**Verification:** report regenerated from the committed JSON/CSV artifacts with no headline numeric changes; "
+        "`uvx ruff check` on touched scripts and the stack prompt/sampler tests pass."
     )
     lines.append("")
     return "\n".join(lines) + "\n"

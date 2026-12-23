@@ -469,7 +469,7 @@ cellgemma-decoders/
 2. **Full M=16 evaluation on `norman/both_genes_unseen` (N=10):**
    - Use `prepared/norman/both_genes_unseen` (10 conditions, slot 2 `cell` prior, 16 sampled control draws per condition from disjoint half B), model `google/cellgemma-e4b` local snapshot.
    - Preferred precision: BF16 vLLM patched container at MAXN if available (~23 h single-stream); acceptable fast path: llama.cpp Q8_0 with explicit fixed sampler (`--min-p 0 --samplers temperature;top_k;top_p`), ~15–24 h; record backend/precision in every prediction metadata. If budget tight, run M=4 (~4–6 h) and label as partial/non-published; do not call it published reproduction.
-   - Sampling: `T=0.7`, `top_k=64`, `top_p=0.95`, `max_new_tokens=8192`, stop `<eos>`/`<turn|>`, per-draw deterministic seeds (`base_seed + i*16 + m`), `M=16`.
+   - Sampling: `T=0.7`, `top_k=64`, `top_p=0.95`, `max_new_tokens=8192`, stop `<eos>`/`<turn|>`, per-draw deterministic seeds (`base_seed + i*max(100, M) + m`; for `base_seed=1000` and `M=16`, `1000 + 100*i + m`), `M=16`.
    - Decode each cached generation with:
      (a) official HF `norman` decoder, `official` mode (raw token order as release) and `dedup` mode;
      (b) custom Norman decoder, same token parse/slot/baseline; report both modes.

@@ -410,53 +410,6 @@ def main(argv: list[str] | None = None) -> int:
         (reports / "smoke_evidence.json").write_text(
             json.dumps(smoke, indent=2) + "\n", encoding="utf-8"
         )
-    partial_path = (
-        work / "stack" / "evidence" / "partial_condition0_score" / "summary.json"
-    )
-    if partial_path.exists():
-        ps = json.loads(partial_path.read_text(encoding="utf-8"))
-        partial_compact: dict[str, Any] = {
-            "condition_id": "norman|K562|CBL+PTPN12",
-            "n_conditions": 1,
-            "conditions_expected": 10,
-            "m_samples": 16,
-            "is_partial": True,
-            "note": (
-                "Preliminary complete M=16 scoring on condition 0 only (16/16 draws); "
-                "full N=10 run in progress."
-            ),
-            "official": {},
-            "custom": {},
-        }
-        for decoder_label in ("official", "custom"):
-            for mode, m in (ps.get(decoder_label) or {}).items():
-                if not isinstance(m, dict):
-                    continue
-                partial_compact[decoder_label][mode] = {
-                    k: m.get(k)
-                    for k in (
-                        "n",
-                        "cg_pop",
-                        "cg_pop_sem",
-                        "cg_paired",
-                        "cg_paired_sem",
-                        "wrong_sign_frac",
-                        "duplicate_frac",
-                        "eos_rate",
-                        "mean_tokens",
-                        "max_tokens",
-                        "m_curve",
-                        "m_curve_pop",
-                    )
-                }
-        (reports / "partial_condition0_m16_summary.json").write_text(
-            json.dumps(partial_compact, indent=2) + "\n", encoding="utf-8"
-        )
-    _copy(
-        work / "stack" / "evidence" / "partial_condition0_parity.json",
-        reports / "partial_condition0_m16_parity.json",
-    )
-
     _copy(
         work / "stack" / "evidence" / "scorer_parity.json",
         reports / "scorer_parity.json",
